@@ -28,7 +28,7 @@
         @media (min-width: breakpoints.$desktop) {
             flex: 0 0 auto;
             flex-direction: row;
-            align-items: flex-end;
+            align-items: flex-start;
             padding: 3rem 0;
         }
     }
@@ -42,6 +42,7 @@
     &__button {
         @media (min-width: breakpoints.$desktop) {
             flex: 0 0 15.5rem;
+            margin-top: 1.625rem;
         }
     }
 }

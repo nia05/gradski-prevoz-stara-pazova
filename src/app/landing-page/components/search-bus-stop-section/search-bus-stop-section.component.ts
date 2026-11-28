@@ -7,6 +7,7 @@ import { splitAroundMatch } from '../../../shared/utils';
 import { TextAroundMatch } from '../../../shared/utils.model';
 import { getBusStopLink } from '../../../app.routes.links';
 import { IconPath } from '../../../shared/icon-path.model';
+import { ALLOWED_SEARCH_CHARACTER } from './search-bus-stop-section.constants';
 
 @Component({
   selector: 'app-search-bus-stop-section',
@@ -22,12 +23,17 @@ export class SearchBusStopSectionComponent {
   protected readonly iconPath = IconPath;
   protected readonly searchTerm = signal('');
   protected readonly selectedBusStop = signal<BusStop | null>(null);
+  protected readonly isAllowedCharactersHintVisible = signal(false);
 
   protected readonly matchingBusStops = computed(() => this.busLines.searchBusStops(this.searchTerm()));
   protected readonly isDropdownOpen = computed(() => this.searchTerm() !== '' && !this.selectedBusStop());
 
-  protected updateSearchTerm(value: string): void {
-    this.searchTerm.set(value);
+  protected updateSearchTerm(typedText: string): void {
+    const allowedCharacters = [...typedText].filter(character => ALLOWED_SEARCH_CHARACTER.test(character));
+    const allowedText = allowedCharacters.join('');
+    this.searchInput().nativeElement.value = allowedText;
+    this.isAllowedCharactersHintVisible.set(allowedText !== typedText);
+    this.searchTerm.set(allowedText);
     this.selectedBusStop.set(null);
   }
 

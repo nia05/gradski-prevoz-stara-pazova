@@ -96,6 +96,27 @@ describe('SearchBusStopSectionComponent', () => {
     expect(getResults()).toEqual(['Ćirila i Metodija 1 | Stara Pazova']);
   });
 
+  it('does not let characters that no bus stop name has be typed', () => {
+    type('Centar!?@#,;');
+    expect(getInput().value).toBe('Centar');
+    expect(getResults()).toEqual(['Centar | Nova Pazova']);
+  });
+
+  it('tells which characters are allowed when a different one is typed, until typing goes on', () => {
+    expect(fixture.nativeElement.querySelector('.search__hint')).toBeNull();
+
+    type('Centar!');
+    expect(fixture.nativeElement.querySelector('.search__hint')).not.toBeNull();
+
+    type('Centar 1');
+    expect(fixture.nativeElement.querySelector('.search__hint')).toBeNull();
+  });
+
+  it('keeps Serbian letters, numbers and the characters used in bus stop names', () => {
+    type('Ćirila i Metodija 1 - (d)/.');
+    expect(getInput().value).toBe('Ćirila i Metodija 1 - (d)/.');
+  });
+
   it('says so when nothing matches', () => {
     type('Beograd');
     expect(getResults()).toEqual(['Nema stajališta za „Beograd“']);
