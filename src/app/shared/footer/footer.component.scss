@@ -1,0 +1,15 @@
+:host {
+    display: contents;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem var(--page-padding-inline);
+    font-family: var(--text-body-2-family);
+    font-size: var(--text-body-2-size);
+    letter-spacing: var(--text-body-2-tracking);
+    color: var(--color-white);
+    background-color: var(--color-grey-70);
+    box-shadow: var(--shadow);
+}
