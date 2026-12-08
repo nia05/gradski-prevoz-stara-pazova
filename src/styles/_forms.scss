@@ -8,7 +8,7 @@
 
 .search__label {
   font-family: var(--text-subtitle-1-family);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-semibold);
   font-size: var(--text-subtitle-1-size);
   letter-spacing: var(--text-subtitle-1-tracking);
   line-height: 1.375rem;
@@ -45,6 +45,19 @@
     background-color: var(--color-white);
     outline: 0.0625rem solid var(--color-dark-blue);
     outline-offset: 0.25rem;
+  }
+
+  &.search__bar--error {
+    border-color: var(--color-pink);
+  }
+
+  &.search__bar--error:focus-within {
+    border-color: var(--color-grey-20);
+    outline-color: var(--color-pink);
+  }
+
+  &.search__bar--error .search__input {
+    color: var(--color-pink);
   }
 
   &:has(.search__input:disabled),

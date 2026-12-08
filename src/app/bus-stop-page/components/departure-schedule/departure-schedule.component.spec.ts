@@ -41,10 +41,4 @@ describe('DepartureScheduleComponent', () => {
     expect(getTexts('.departure-schedule__time--past')).toEqual(['05:00', '05:45', '06:30']);
     expect(getTexts('.departure-schedule__time--next')).toEqual(['11:20']);
   });
-
-  it('shows a message when there are no departures', () => {
-    fixture.componentRef.setInput('departureTimes', []);
-    fixture.detectChanges();
-    expect(getTexts('.departure-schedule__empty')).toEqual(['Ovog dana nema polazaka sa ovog stajališta.']);
-  });
 });

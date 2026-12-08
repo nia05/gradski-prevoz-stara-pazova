@@ -2,7 +2,7 @@
     <div class="search-bus-stop__box">
         <div class="search">
             <label class="search__label" for="stop-search">Gde čekaš autobus?</label>
-            <div class="search__bar">
+            <div class="search__bar" [class.search__bar--error]="isAllowedCharactersHintVisible()">
                 <input #searchInput class="search__input" id="stop-search" type="search"
                     placeholder="Unesi naziv stajališta"
                     aria-describedby="stop-search-hint"

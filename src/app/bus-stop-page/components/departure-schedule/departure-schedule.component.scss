@@ -6,13 +6,6 @@
         padding-block: 1.5rem;
     }
 
-    &__empty {
-        font-family: var(--text-body-1-family);
-        font-size: var(--text-body-1-size);
-        letter-spacing: var(--text-body-1-tracking);
-        color: var(--color-grey);
-    }
-
     &__columns {
         display: flex;
         flex-direction: column;
