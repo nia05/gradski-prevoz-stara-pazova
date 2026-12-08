@@ -1,6 +1,64 @@
 {
   "news": [
     {
+      "id": 5,
+      "title": "Izmenjen red vožnje na liniji 8 kroz Podunavlje: Novi termini polazaka od 7. decembra",
+      "date": "2026-12-04",
+      "image": "images/news/autobus-javni-prevoz.jpg",
+      "imageAlt": "Putnici ulaze u plavi autobus javnog prevoza na stajalištu",
+      "source": {
+        "name": "RTV Stara Pazova",
+        "url": "https://www.rtvstarapazova.rs/sr/vest.php?id=23347"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Putnike koji koriste javni prevoz na području Podunavlja očekuju izmene u redu vožnje na liniji broj 8, koja povezuje Surduk, Belegiš, Stare Banovce i Nove Banovce."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kako je saopšteno iz Opštine Stara Pazova, izmenjeni red vožnje javnog linijskog prevoza putnika primenjuje se od 7. decembra 2026. godine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Izmene se odnose na četiri polaska radnim danima, a novi termini su sledeći:"
+        },
+        {
+          "type": "paragraph",
+          "text": "Polazak broj 2, smer B – umesto u 7.00, polaziće u 6.50 časova."
+        },
+        {
+          "type": "paragraph",
+          "text": "Polazak broj 3, smer A – umesto u 7.50, polaziće u 7.25 časova."
+        },
+        {
+          "type": "paragraph",
+          "text": "Polazak broj 3, smer B – umesto u 8.30, polaziće u 8.15 časova."
+        },
+        {
+          "type": "paragraph",
+          "text": "Polazak broj 10, smer B – umesto u 20.00, polaziće u 20.45 časova."
+        },
+        {
+          "type": "paragraph",
+          "text": "Iz Opštine Stara Pazova podsećaju putnike da važeći red vožnje za sve linije mogu preuzeti na zvaničnom sajtu opštine, u odeljku o saobraćaju."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kompletan red vožnje dostupan je na sledećem linku:"
+        },
+        {
+          "type": "links",
+          "links": [
+            {
+              "text": "https://starapazova.rs/rs/privreda/saobracaj-2.html",
+              "url": "https://starapazova.rs/rs/privreda/saobracaj-2.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": 2,
       "title": "Linija 6 ne može do Železničke stanice zbog nepropisno parkiranih vozila",
       "date": "2026-10-06",

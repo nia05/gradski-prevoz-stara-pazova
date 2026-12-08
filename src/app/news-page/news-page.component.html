@@ -12,7 +12,10 @@
     </section>
 
     <article class="news-page__content">
-        <img class="news-page__image" [src]="news.image" [alt]="news.imageAlt">
+        <figure class="news-page__figure">
+            <img class="news-page__image" [src]="news.image" [alt]="news.imageAlt">
+            <figcaption class="news-page__image-source">Izvor: {{ news.source.name }}</figcaption>
+        </figure>
 
         <div class="news-page__text">
             @for (newsContent of news.content; track $index) {
