@@ -1,0 +1,38 @@
+:root {
+  --surface-page: #fbfdff;
+  --surface-secondary: #f6f7f8;
+  --surface-secondary-2: #e9ebee;
+  --surface-toolbar: #0c264b;
+  --surface-action: #2b5086;
+  --surface-action-hover: #183866;
+  --surface-disabled: #d3d8dd;
+  --surface-default-2: #416aa5;
+
+  --text-headings: #262b31;
+  --text-body: #383e46;
+  --text-caption: #636a74;
+  --text-disabled: #7e8690;
+  --text-on-action: #f6f7f8;
+  --text-on-line-badge: #ffffff;
+  --text-on-disabled: #4c535c;
+  --text-error: #962d2c;
+  --text-link: #2350c8;
+
+  --border-secondary-2: #d3d8dd;
+  --border-action-2: #4c535c;
+  --border-focus: #2b5086;
+  --border-error: #b3423f;
+
+  --shadow-card: 0.0625rem 0.125rem 0.625rem 0 rgba(15, 23, 41, 0.08);
+  --shadow-dropdown: 0 0.375rem 1rem 0 rgba(15, 23, 41, 0.12);
+  --shadow-pill: 0 0.125rem 0.5rem 0 rgba(15, 23, 41, 0.12);
+  --shadow-focus-ring: 0 0 0 0.1875rem rgba(43, 80, 134, 0.25);
+  --shadow-pressed: inset 0 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.25);
+
+  --radius-8: 0.5rem;
+  --radius-12: 0.75rem;
+  --radius-16: 1rem;
+  --radius-24: 1.5rem;
+
+  --font-open-sans: 'Open Sans', sans-serif;
+}
