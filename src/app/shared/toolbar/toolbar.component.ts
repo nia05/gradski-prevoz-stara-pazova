@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { APP_TITLE, HOME_LINK } from '../../app.routes.constants';
-import { IconPath } from '../icon-path.model';
+import { IconPath } from '../../shared/icon-path.model';
 
 @Component({
   selector: 'app-toolbar',
