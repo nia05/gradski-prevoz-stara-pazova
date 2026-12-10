@@ -1,0 +1,35 @@
+@use '../../../../styles/typography';
+
+.line-network-card {
+    padding: 0.75rem;
+    border-radius: var(--radius-16);
+    background-color: var(--surface-page);
+    box-shadow: var(--shadow-card);
+
+    &__preview {
+        position: relative;
+        height: 12.5rem;
+        overflow: hidden;
+        border-radius: var(--radius-12);
+        background-color: color-mix(in srgb, var(--surface-default-2) 5%, var(--surface-secondary));
+    }
+
+    &__map {
+        position: absolute;
+        top: -0.5881rem;
+        left: 3.4213rem;
+        width: 13.4706rem;
+        height: 12.9229rem;
+    }
+
+    &__label {
+        position: absolute;
+        top: 9.25rem;
+        left: 1rem;
+        padding: 0.5rem;
+        border-radius: var(--radius-8);
+        background-color: var(--surface-page);
+        @include typography.body-s;
+        color: var(--text-headings);
+    }
+}
