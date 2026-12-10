@@ -1,0 +1,52 @@
+@use '../../../styles/typography';
+
+@mixin ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.news-card {
+    display: flex;
+    gap: 1rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-16);
+    background-color: var(--surface-page);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+
+    &__image {
+        flex-shrink: 0;
+        align-self: stretch;
+        width: 7.5rem;
+        border-radius: var(--radius-12);
+        background-color: var(--surface-secondary-2);
+        object-fit: cover;
+    }
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+        padding: 0.25rem 0;
+    }
+
+    &__title {
+        @include typography.heading-h6;
+        @include ellipsis;
+        color: var(--text-headings);
+    }
+
+    &__summary {
+        @include typography.body-s;
+        @include ellipsis;
+        color: var(--text-caption);
+    }
+
+    &__date {
+        @include typography.body-s;
+        color: var(--text-caption);
+    }
+}
