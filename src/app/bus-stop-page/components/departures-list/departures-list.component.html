@@ -1,0 +1,31 @@
+<section class="departures" aria-label="Polasci">
+    <div class="departures-list">
+        <div class="departures-list__heading">
+            <span class="departures-list__hour-heading">
+                Sat
+            </span>
+            <span class="departures-list__times-heading">
+                Polasci
+            </span>
+        </div>
+
+        @for (hourDepartures of departuresByHour(); track hourDepartures.hour) {
+            <div class="departures-list__row">
+                <span class="departures-list__hour">
+                    {{ hourDepartures.hour }}
+                </span>
+                <span class="departures-list__times">
+                    @for (time of hourDepartures.times; track time) {
+                        <span
+                            class="departures-list__time"
+                            [class.departures-list__time--past]="isToday() && time < currentTime()"
+                            [class.departures-list__time--next]="isToday() && time === nextDepartureTime()"
+                        >
+                            {{ time }}
+                        </span>
+                    }
+                </span>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,62 @@
+@use '../../../../styles/typography';
+
+.departures-list {
+    padding: 0 0.5rem;
+
+    &__heading {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 0.25rem 0;
+        border-bottom: 0.0625rem solid var(--border-secondary-2);
+        @include typography.heading-h6;
+        color: var(--text-headings);
+        text-align: center;
+    }
+
+    &__hour-heading,
+    &__hour {
+        flex-shrink: 0;
+        width: 2.5rem;
+    }
+
+    &__times-heading {
+        width: 4.5rem;
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 0.25rem 0;
+    }
+
+    &__hour {
+        @include typography.body-s;
+        color: var(--text-headings);
+        text-align: center;
+    }
+
+    &__times {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    &__time {
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-8);
+        @include typography.body-l;
+        color: var(--text-body);
+
+        &--past {
+            color: var(--text-disabled);
+        }
+
+        &--next {
+            background-color: var(--surface-notification);
+            color: var(--text-headings);
+        }
+    }
+}
