@@ -1,0 +1,48 @@
+@use '../../styles/typography';
+
+.bus-stop-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1rem 1.5rem;
+
+    &__back-link {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        text-decoration: none;
+        @include typography.body-s;
+        color: var(--text-caption);
+    }
+}
+
+.bus-stop-dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    padding: 0;
+    border: none;
+    box-shadow: var(--shadow-sheet);
+    background-color: var(--surface-page);
+    border-radius: var(--radius-16) var(--radius-16) 0 0;
+
+    &[open] {
+        animation: slide-up 300ms ease-out;
+    }
+
+    &::backdrop {
+        background-color: var(--surface-backdrop);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &[open] {
+            animation: none;
+        }
+    }
+}
+
+@keyframes slide-up {
+    from {
+        translate: 0 100%;
+    }
+}

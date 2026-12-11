@@ -1,0 +1,33 @@
+<main class="bus-stop-page">
+    <a class="bus-stop-page__back-link" [routerLink]="homeLink">
+        <img [src]="iconPath.ArrowBack" alt="Strelica nazad">
+        Nazad na početnu stranu
+    </a>
+
+    @if (direction(); as direction) {
+        @if (busStop(); as busStop) {
+            <app-bus-stop-header
+                [busStopName]="busStop.name"
+                [busLineNumber]="busLineNumber()"
+                [directionName]="direction.towards"
+                [canChangeDirection]="canChangeDirection()"
+                [nextDeparture]="nextDeparture()"
+                (busStopCardOpen)="openBusStopCard()"
+                (directionChange)="changeDirection()"
+            />
+
+            <app-day-tabs [(selectedDayType)]="selectedDayType" />
+
+            <app-departures-list
+                [departuresByHour]="departuresByHour()"
+                [isToday]="isTodaySelected()"
+                [currentTime]="currentTime()"
+                [nextDepartureTime]="nextDepartureTime()"
+            />
+
+            <dialog class="bus-stop-dialog" #busStopDialog closedby="any" aria-label="Detalji stajališta">
+                <app-bus-stop-card [busStop]="busStop" (closeCard)="closeBusStopCard()" />
+            </dialog>
+        }
+    }
+</main>
