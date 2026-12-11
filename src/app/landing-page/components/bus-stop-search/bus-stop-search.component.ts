@@ -45,6 +45,10 @@ export class BusStopSearchComponent {
     };
   }
 
+  protected updateSearchTerm(searchTerm: string): void {
+    this.searchTerm.set(searchTerm);
+  }
+
   protected selectBusStop(busStop: BusStop): void {
     this.searchTerm.set('');
     this.selectedBusStop.set(busStop);
