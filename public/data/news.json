@@ -3,6 +3,7 @@
     {
       "id": 5,
       "title": "Izmenjen red vožnje na liniji 8 kroz Podunavlje: Novi termini polazaka od 7. decembra",
+      "summary": "Linija 8 od 7. decembra ima nove termine polazaka.",
       "date": "2026-12-04",
       "image": "images/news/autobus-javni-prevoz.jpg",
       "imageAlt": "Putnici ulaze u plavi autobus javnog prevoza na stajalištu",
@@ -61,6 +62,7 @@
     {
       "id": 2,
       "title": "Linija 6 ne može do Železničke stanice zbog nepropisno parkiranih vozila",
+      "summary": "Linija 6 i dalje staje kod Železničke stanice, ali je put često blokiran parkiranim vozilima.",
       "date": "2026-10-06",
       "image": "images/news/novi-autobusi.jpg",
       "imageAlt": "Novi plavi autobusi parkirani na parkingu",
@@ -90,6 +92,7 @@
     {
       "id": 4,
       "title": "Izmena stajališta na prigradskoj liniji 2 zbog radova na nadvožnjaku",
+      "summary": "Stajalište „Centar Vojka“ privremeno je premešteno ispred Osnovne škole.",
       "date": "2026-08-22",
       "image": "images/news/novi-autobusi.jpg",
       "imageAlt": "Novi plavi autobusi parkirani na parkingu",
@@ -111,6 +114,7 @@
     {
       "id": 1,
       "title": "Javni prevoz u opštini Stara Pazova: Pogledajte koje su linije i gde naći red vožnje",
+      "summary": "Od 6. jula 2026. radi novi gradski i prigradski javni prevoz.",
       "date": "2026-08-02",
       "image": "images/news/novi-autobusi.jpg",
       "imageAlt": "Novi plavi autobusi parkirani na parkingu",
@@ -198,6 +202,7 @@
     {
       "id": 3,
       "title": "Počelo obeležavanje autobuskih stajališta za budući javni prevoz",
+      "summary": "Počelo je obeležavanje autobuskih stajališta za budući javni prevoz.",
       "date": "2026-06-07",
       "image": "images/news/autobusko-stajaliste.jpg",
       "imageAlt": "Saobraćajni znak za autobusko stajalište i žuta oznaka BUS na putu",

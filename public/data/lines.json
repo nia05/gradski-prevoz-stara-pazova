@@ -3,6 +3,7 @@
     {
       "number": 1,
       "name": "Stara Pazova – Nova Pazova",
+      "description": null,
       "type": "suburban",
       "validFrom": "2026-10-05",
       "registerNumber": 1,
@@ -11,6 +12,7 @@
           "code": "A",
           "from": "Stara Pazova – Stara Pazova AS",
           "to": "Nova Pazova – Aerodrom glavni ulaz - okretnica",
+          "towards": "Prema Novoj Pazovi",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": "16ZCxq1DVdhYmXJiUe8Gms4_FKBi4wfs",
@@ -727,6 +729,7 @@
           "code": "B",
           "from": "Nova Pazova – Aerodrom glavni ulaz - okretnica",
           "to": "Stara Pazova – Stara Pazova AS",
+          "towards": "Prema Staroj Pazovi",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": "104nj86S2TYdsofhvHNLaZg5MZcemMII",
@@ -1443,7 +1446,8 @@
     },
     {
       "number": 2,
-      "name": "Stara Pazova – Vojka – Krnješevci",
+      "name": "Stara Pazova – Krnješevci",
+      "description": "preko Vojke",
       "type": "suburban",
       "validFrom": "2026-10-05",
       "registerNumber": 2,
@@ -1452,6 +1456,7 @@
           "code": "A",
           "from": "Stara Pazova – Stara Pazova AS",
           "to": "Krnješevci – Industrijska zona - okretnica",
+          "towards": "Prema Krnješevcima",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -2257,6 +2262,7 @@
           "code": "B",
           "from": "Krnješevci – Industrijska zona - okretnica",
           "to": "Stara Pazova – Stara Pazova AS",
+          "towards": "Prema Staroj Pazovi",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -3063,6 +3069,7 @@
     {
       "number": 3,
       "name": "Stara Pazova – Golubinci",
+      "description": null,
       "type": "suburban",
       "validFrom": "2026-08-28",
       "registerNumber": 3,
@@ -3071,6 +3078,7 @@
           "code": "A",
           "from": "Stara Pazova – Stara Pazova AS",
           "to": "Golubinci – Putinačka 2.",
+          "towards": "Prema Golubincima",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -3539,6 +3547,7 @@
           "code": "B",
           "from": "Golubinci – Putinačka 2.",
           "to": "Stara Pazova – Stara Pazova AS",
+          "towards": "Prema Staroj Pazovi",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -4007,7 +4016,8 @@
     },
     {
       "number": 4,
-      "name": "Stara Pazova – Stari Banovci – Belegiš – Surduk",
+      "name": "Stara Pazova – Surduk",
+      "description": "preko Starih Banovaca i Belegiša",
       "type": "suburban",
       "validFrom": "2026-08-28",
       "registerNumber": 4,
@@ -4016,6 +4026,7 @@
           "code": "A",
           "from": "Stara Pazova – Stara Pazova AS",
           "to": "Surduk – Okretnica",
+          "towards": "Prema Surduku",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -5013,6 +5024,7 @@
           "code": "B",
           "from": "Surduk – Okretnica",
           "to": "Stara Pazova – Stara Pazova AS",
+          "towards": "Prema Staroj Pazovi",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -5925,7 +5937,8 @@
     },
     {
       "number": 5,
-      "name": "Stara Pazova – Nova Pazova – Stari Banovci – Novi Banovci",
+      "name": "Stara Pazova – Novi Banovci",
+      "description": "preko Nove Pazove i Starih Banovaca",
       "type": "suburban",
       "validFrom": "2026-08-28",
       "registerNumber": 5,
@@ -5934,6 +5947,7 @@
           "code": "A",
           "from": "Stara Pazova – Stara Pazova AS",
           "to": "Novi Banovci – Izlaz",
+          "towards": "Prema Novim Banovcima",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -6642,6 +6656,7 @@
           "code": "B",
           "from": "Novi Banovci – Izlaz",
           "to": "Stara Pazova – Stara Pazova AS",
+          "towards": "Prema Staroj Pazovi",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -7411,15 +7426,17 @@
     },
     {
       "number": 6,
-      "name": "Stara Pazova",
+      "name": "Gradska linija Stara Pazova",
+      "description": "Kružna linija",
       "type": "urban",
       "validFrom": "2026-10-05",
       "registerNumber": 6,
       "directions": [
         {
-          "code": "B",
+          "code": "A",
           "from": "Stara Pazova AS",
           "to": "Železnička stanica St. Pazova",
+          "towards": "Kružna linija",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -7464,6 +7481,7 @@
               "id": "stara-pazova-stara-pazova-centar-d",
               "town": "Stara Pazova",
               "name": "Stara Pazova centar",
+              "towards": "Prema Nestleu",
               "km": 4.2
             },
             {
@@ -7476,6 +7494,7 @@
               "id": "stara-pazova-vuka-karadzica-ppo-d",
               "town": "Stara Pazova",
               "name": "Vuka Karadžića/PPO",
+              "towards": "Prema Nestleu",
               "km": 5.9
             },
             {
@@ -7512,6 +7531,7 @@
               "id": "stara-pazova-vuka-karadzica-ppo-l",
               "town": "Stara Pazova",
               "name": "Vuka Karadžića/PPO",
+              "towards": "Prema Železničkoj stanici",
               "km": 9.8
             },
             {
@@ -7524,6 +7544,7 @@
               "id": "stara-pazova-stara-pazova-centar-l",
               "town": "Stara Pazova",
               "name": "Stara Pazova centar",
+              "towards": "Prema Železničkoj stanici",
               "km": 11.2
             },
             {
@@ -8658,15 +8679,17 @@
     },
     {
       "number": 7,
-      "name": "Nova Pazova",
+      "name": "Gradska linija Nova Pazova",
+      "description": "Kružna linija",
       "type": "urban",
       "validFrom": "2026-08-28",
       "registerNumber": 7,
       "directions": [
         {
-          "code": "B",
+          "code": "A",
           "from": "Bazeni - d",
           "to": "Bazeni - d",
+          "towards": "Kružna linija",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -9717,7 +9740,8 @@
     },
     {
       "number": 8,
-      "name": "Surduk – Belegiš – Stari Banovci – Novi Banovci",
+      "name": "Surduk – Novi Banovci",
+      "description": "preko Belegiša i Starih Banovaca",
       "type": "suburban",
       "validFrom": "2026-12-07",
       "registerNumber": 8,
@@ -9726,6 +9750,7 @@
           "code": "A",
           "from": "Surduk – Okretnica",
           "to": "Novi Banovci – Izlaz",
+          "towards": "Prema Novim Banovcima",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
@@ -10527,6 +10552,7 @@
           "code": "B",
           "from": "Novi Banovci – Izlaz",
           "to": "Surduk – Okretnica",
+          "towards": "Prema Surduku",
           "skippedBusStopIds": [],
           "routeChangeNewsId": null,
           "mapId": null,
