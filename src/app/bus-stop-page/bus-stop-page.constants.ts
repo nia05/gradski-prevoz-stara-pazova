@@ -1,12 +1,3 @@
-import { DayType } from '../core/bus-lines/bus-lines.model';
-import { DayTab } from './bus-stop-page.model';
-
-export const DAY_TABS: DayTab[] = [
-  { dayType: DayType.Weekday, label: 'Radni dan' },
-  { dayType: DayType.Saturday, label: 'Subota' },
-  { dayType: DayType.Sunday, label: 'Nedelja' },
-];
-
 export const SUNDAY_DAY_NUMBER = 0;
 export const SATURDAY_DAY_NUMBER = 6;
 
