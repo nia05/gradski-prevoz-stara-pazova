@@ -1,0 +1,32 @@
+<div class="bus-stop-timetable-form">
+    <app-bus-line-select
+        [busLines]="busLines()"
+        [selectedBusLine]="selectedBusLine()"
+        (busLineChange)="selectBusLine($event)"
+    />
+
+    @if (selectedBusLine(); as busLine) {
+        @let direction = selectedDirection()!;
+
+        @if (canChangeDirection()) {
+            <div class="direction-toggle">
+                <div class="direction-toggle__text">
+                    <span class="direction-toggle__label">Smer</span>
+                    <span class="direction-toggle__towards">{{ direction.towards }}</span>
+                </div>
+                <button class="direction-toggle__button" type="button" (click)="changeDirection()">
+                    <img [src]="iconPath.Swap" alt="">
+                    Promeni smer
+                </button>
+            </div>
+        }
+
+        <app-bus-stop-search
+            [busLineNumber]="busLine.number"
+            [busStops]="direction.busStops"
+            [(selectedBusStop)]="selectedBusStop"
+        />
+    }
+
+    <button class="bus-stop-timetable-form__submit" type="button" [disabled]="!selectedBusStop()">Prikaži polaske</button>
+</div>
