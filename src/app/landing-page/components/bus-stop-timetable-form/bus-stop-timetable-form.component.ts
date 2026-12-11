@@ -1,21 +1,23 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { BusLinesService } from '../../../core/bus-lines/bus-lines.service';
 import { BusLine, BusStop, Direction, DirectionCode } from '../../../core/bus-lines/bus-lines.model';
-import { IconPath } from '../../../shared/icon-path.model';
+import { DirectionToggleComponent } from '../../../shared/direction-toggle/direction-toggle.component';
+import { getBusStopLink } from '../../../app.routes.links';
 import { BusLineSelectComponent } from '../bus-line-select/bus-line-select.component';
 import { BusStopSearchComponent } from '../bus-stop-search/bus-stop-search.component';
 
 @Component({
   selector: 'app-bus-stop-timetable-form',
-  imports: [BusLineSelectComponent, BusStopSearchComponent],
+  imports: [BusLineSelectComponent, BusStopSearchComponent, DirectionToggleComponent],
   templateUrl: './bus-stop-timetable-form.component.html',
   styleUrl: './bus-stop-timetable-form.component.scss'
 })
 export class BusStopTimetableFormComponent {
   protected readonly busLines = inject(BusLinesService).busLines;
+  private readonly router = inject(Router);
 
-  protected readonly iconPath = IconPath;
   protected readonly selectedBusLine = signal<BusLine | null>(null);
   protected readonly selectedDirection = signal<Direction | null>(null);
   protected readonly selectedBusStop = signal<BusStop | null>(null);
@@ -36,5 +38,9 @@ export class BusStopTimetableFormComponent {
     );
     this.selectedDirection.set(oppositeDirection);
     this.selectedBusStop.set(sameBusStopInOppositeDirection ?? null);
+  }
+
+  protected showDepartures(): void {
+    this.router.navigate(getBusStopLink(this.selectedBusLine()!.number, this.selectedDirection()!.code, this.selectedBusStop()!.id));
   }
 }

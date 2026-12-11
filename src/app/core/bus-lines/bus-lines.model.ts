@@ -8,6 +8,12 @@ export enum DirectionCode {
   B = 'B',
 }
 
+export enum DayType {
+  Weekday = 'weekday',
+  Saturday = 'saturday',
+  Sunday = 'sunday',
+}
+
 export interface BusStop {
   id: string;
   town: string;
