@@ -5,7 +5,7 @@
     </div>
 
     <ul class="news-section__list">
-        @for (news of latestNews(); track news.id) {
+        @for (news of homePageNews(); track news.id) {
             <li>
                 <app-news-card
                     [newsId]="news.id"
