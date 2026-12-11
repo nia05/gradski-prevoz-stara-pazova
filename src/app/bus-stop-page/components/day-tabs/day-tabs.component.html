@@ -4,7 +4,7 @@
             class="day-tabs__tab"
             type="button"
             [attr.aria-pressed]="dayTab.dayType === selectedDayType()"
-            (click)="selectedDayType.set(dayTab.dayType)"
+            (click)="selectDayType(dayTab.dayType)"
         >
             {{ dayTab.label }}
         </button>

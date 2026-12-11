@@ -13,4 +13,8 @@ export class DayTabsComponent {
 
   protected readonly dayTabs = DAY_TABS;
   protected readonly selectedDayTabPosition = computed(() => this.dayTabs.findIndex(dayTab => dayTab.dayType === this.selectedDayType()));
+
+  protected selectDayType(dayType: DayType): void {
+    this.selectedDayType.set(dayType);
+  }
 }
