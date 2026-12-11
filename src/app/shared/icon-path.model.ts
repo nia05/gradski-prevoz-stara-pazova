@@ -1,5 +1,6 @@
 export enum IconPath {
   Alert = 'icons/alert.svg',
+  ArrowBack = 'icons/arrow-back.svg',
   Bus = 'icons/bus.svg',
   BusWhite = 'icons/bus-white.svg',
   ChevronDown = 'icons/chevron-down.svg',
