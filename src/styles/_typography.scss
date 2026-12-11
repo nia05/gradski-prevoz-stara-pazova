@@ -1,0 +1,39 @@
+@mixin text-style($size, $line-height, $weight: 400, $letter-spacing: 0) {
+  font-family: var(--font-open-sans);
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+@mixin heading-h4 {
+  @include text-style(1.5rem, 2rem, 600, -0.015625rem);
+}
+
+@mixin heading-h5 {
+  @include text-style(1.25rem, 1.75rem, 600);
+}
+
+@mixin heading-h6 {
+  @include text-style(1rem, 1.5rem, 600);
+}
+
+@mixin body-m {
+  @include text-style(1rem, 1.5rem);
+}
+
+@mixin body-s {
+  @include text-style(0.875rem, 1.25rem);
+}
+
+@mixin button-l {
+  @include text-style(1rem, 1.5rem, 600);
+}
+
+@mixin button-m {
+  @include text-style(0.875rem, 1.25rem, 600);
+}
+
+@mixin button-s {
+  @include text-style(0.75rem, 1rem, 600);
+}

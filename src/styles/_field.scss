@@ -1,0 +1,95 @@
+@use 'typography';
+
+@mixin field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@mixin field-label {
+  @include typography.body-s;
+  color: var(--text-body);
+}
+
+@mixin field-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 3rem;
+  padding: 0 0.5rem 0 0.75rem;
+  border: 0.0625rem solid var(--border-secondary-2);
+  border-radius: var(--radius-8);
+  background-color: var(--surface-page);
+  @include typography.body-m;
+  color: var(--text-headings);
+  text-align: left;
+
+  &:hover {
+    border-color: var(--border-action-2);
+  }
+}
+
+@mixin field-box-focused {
+  border-color: var(--border-focus);
+  box-shadow: inset 0 0 0 0.0625rem var(--border-focus), var(--shadow-focus-ring);
+}
+
+@mixin field-box-error {
+  border-color: var(--border-error);
+  box-shadow: inset 0 0 0 0.0625rem var(--border-error);
+}
+
+@mixin field-icon-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+}
+
+@mixin dropdown-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem;
+  border: 0.0625rem solid var(--border-secondary-2);
+  border-radius: var(--radius-8);
+  background-color: var(--surface-page);
+  box-shadow: var(--shadow-dropdown);
+}
+
+@mixin dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-8);
+  text-align: left;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--surface-secondary-2);
+    outline: none;
+  }
+}
+
+@mixin option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@mixin option-title {
+  @include typography.body-m;
+  color: var(--text-headings);
+}
+
+@mixin option-caption {
+  @include typography.body-s;
+  color: var(--text-caption);
+}
