@@ -1,0 +1,12 @@
+<div class="day-tabs" [style.--selected-day-tab-position]="selectedDayTabPosition()">
+    @for (dayTab of dayTabs; track dayTab.dayType) {
+        <button
+            class="day-tabs__tab"
+            type="button"
+            [attr.aria-pressed]="dayTab.dayType === selectedDayType()"
+            (click)="selectedDayType.set(dayTab.dayType)"
+        >
+            {{ dayTab.label }}
+        </button>
+    }
+</div>

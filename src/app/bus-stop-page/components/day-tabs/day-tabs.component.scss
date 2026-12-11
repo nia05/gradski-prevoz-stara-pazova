@@ -1,0 +1,47 @@
+@use '../../../../styles/typography';
+
+.day-tabs {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    height: 3rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-24);
+    background-color: var(--surface-secondary-2);
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0.25rem;
+        left: 0.25rem;
+        width: calc((100% - 1rem) / 3);
+        height: 2.5rem;
+        border: 0.0625rem solid var(--border-secondary-2);
+        border-radius: var(--radius-20);
+        background-color: var(--surface-page);
+        box-shadow: var(--shadow-segment);
+        translate: calc(var(--selected-day-tab-position) * (100% + 0.25rem)) 0;
+        transition: translate 250ms ease-in-out;
+    }
+
+    &__tab {
+        position: relative;
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--radius-20);
+        @include typography.body-m;
+        color: var(--text-caption);
+        transition: color 250ms ease-in-out;
+
+        &[aria-pressed="true"] {
+            color: var(--text-headings);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before,
+        &__tab {
+            transition: none;
+        }
+    }
+}
