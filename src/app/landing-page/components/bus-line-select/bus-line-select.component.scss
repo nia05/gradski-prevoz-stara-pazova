@@ -1,0 +1,97 @@
+@use '../../../../styles/field';
+@use '../../../../styles/typography';
+
+.bus-line-select {
+    @include field.field;
+
+    &__label {
+        @include field.field-label;
+    }
+
+    &__box {
+        appearance: base-select;
+        @include field.field-box;
+
+        &:open,
+        &:focus-visible {
+            outline: none;
+            @include field.field-box-focused;
+        }
+
+        &::picker-icon {
+            display: none;
+        }
+
+        &::picker(select) {
+            appearance: base-select;
+            width: anchor-size(width);
+            margin-top: 0.5rem;
+            padding: 0.25rem;
+            border: 0.0625rem solid var(--border-secondary-2);
+            border-radius: var(--radius-8);
+            background-color: var(--surface-page);
+            box-shadow: var(--shadow-dropdown);
+        }
+    }
+
+    &__value,
+    selectedcontent {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+
+    selectedcontent &__option-description {
+        display: none;
+    }
+
+    &__arrow {
+        padding: 0.375rem;
+    }
+
+    &__box:open &__arrow {
+        rotate: 180deg;
+    }
+
+    &__placeholder {
+        display: none;
+    }
+
+    &__box:has(&__placeholder:checked) selectedcontent {
+        color: var(--text-caption);
+    }
+
+    &__option {
+        @include field.dropdown-option;
+
+        &::checkmark {
+            display: none;
+        }
+    }
+
+    &__badge {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: var(--radius-12);
+        @include typography.button-s;
+        color: var(--text-on-line-badge);
+    }
+
+    &__option-text {
+        @include field.option-text;
+    }
+
+    &__option-name {
+        @include field.option-title;
+    }
+
+    &__option-description {
+        @include field.option-caption;
+    }
+}

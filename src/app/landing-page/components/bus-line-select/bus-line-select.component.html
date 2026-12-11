@@ -1,0 +1,39 @@
+<div class="bus-line-select">
+    <label class="bus-line-select__label" for="bus-line-select">Linija</label>
+
+    <select class="bus-line-select__box" id="bus-line-select" #busLineSelect (change)="selectBusLine(+busLineSelect.value)">
+
+        <button class="bus-line-select__value">
+            <selectedcontent></selectedcontent>
+            <img class="bus-line-select__arrow" [src]="iconPath.ChevronDown" alt="">
+        </button> 
+
+        <option class="bus-line-select__placeholder" value="" disabled [selected]="!selectedBusLine()">
+            <img src="icons/bus.svg" alt="">
+            Izaberi liniju
+        </option>
+
+        @for (busLine of busLines(); track busLine.number) {
+            <option
+                class="bus-line-select__option"
+                [value]="busLine.number"
+                [selected]="busLine.number === selectedBusLine()?.number"
+            >
+                <span class="bus-line-select__badge" [style.background-color]="busLineColors[busLine.number]">
+                    {{ busLine.number }}
+                </span>
+
+                <span class="bus-line-select__option-text">
+                    <span class="bus-line-select__option-name"> 
+                        {{ busLine.name }}
+                    </span>
+                    @if (busLine.description) {
+                        <span class="bus-line-select__option-description">
+                            {{ busLine.description }}
+                        </span>
+                    }
+                </span>
+            </option>
+        }
+    </select>
+</div>
