@@ -8,8 +8,12 @@ import { IconPath } from '../icon-path.model';
   styleUrl: './direction-toggle.component.scss'
 })
 export class DirectionToggleComponent {
-  readonly towards = input.required<string>();
+  readonly directionName = input.required<string>();
   readonly directionChange = output();
 
   protected readonly iconPath = IconPath;
+
+  protected changeDirection(): void {
+    this.directionChange.emit();
+  }
 }

@@ -1,10 +1,14 @@
 <div class="direction-toggle">
     <div class="direction-toggle__text">
-        <span class="direction-toggle__label">Smer</span>
-        <span class="direction-toggle__towards">{{ towards() }}</span>
+        <span class="direction-toggle__label">
+            Smer
+        </span>
+        <span class="direction-toggle__name">
+            {{ directionName() }}
+        </span>
     </div>
-    <button class="direction-toggle__button" type="button" (click)="directionChange.emit()">
-        <img [src]="iconPath.Swap" alt="">
+    <button class="direction-toggle__button" type="button" (click)="changeDirection()">
+        <img [src]="iconPath.Swap" alt="Strelice za promenu smera">
         Promeni smer
     </button>
 </div>
