@@ -9,7 +9,7 @@
         @let direction = selectedDirection()!;
 
         @if (canChangeDirection()) {
-            <app-direction-toggle [towards]="direction.towards" (directionChange)="changeDirection()" />
+            <app-direction-toggle [directionName]="direction.towards" (directionChange)="changeDirection()" />
         }
 
         <app-bus-stop-search
@@ -19,5 +19,12 @@
         />
     }
 
-    <button class="bus-stop-timetable-form__submit" type="button" [disabled]="!selectedBusStop()" (click)="showDepartures()">Prikaži polaske</button>
+    <button
+        class="bus-stop-timetable-form__submit"
+        type="button"
+        [disabled]="!selectedBusStop()"
+        (click)="showDepartures()"
+    >
+        Prikaži polaske
+    </button>
 </div>

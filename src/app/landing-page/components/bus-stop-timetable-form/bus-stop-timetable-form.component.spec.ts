@@ -51,10 +51,10 @@ describe('BusStopTimetableFormComponent', () => {
 
   it('shows the direction and switches it', () => {
     selectBusLine(0);
-    expect(getElement('.direction-toggle__towards')?.textContent).toBe('Prema Novoj Pazovi');
+    expect(getElement('.direction-toggle__name')?.textContent?.trim()).toBe('Prema Novoj Pazovi');
     getElement('.direction-toggle__button')!.click();
     fixture.detectChanges();
-    expect(getElement('.direction-toggle__towards')?.textContent).toBe('Prema Staroj Pazovi');
+    expect(getElement('.direction-toggle__name')?.textContent?.trim()).toBe('Prema Staroj Pazovi');
   });
 
   it('has no direction to change for a circular bus line', () => {
