@@ -1,0 +1,99 @@
+@use '../../../../styles/field';
+@use '../../../../styles/typography';
+
+.bus-stop-search {
+    @include field.field;
+
+    &__label {
+        @include field.field-label;
+    }
+
+    &__box {
+        @include field.field-box;
+
+        &:focus-within {
+            @include field.field-box-focused;
+        }
+
+        &--error,
+        &--error:focus-within {
+            @include field.field-box-error;
+        }
+    }
+
+    &__input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text-headings);
+
+        &::placeholder {
+            color: var(--text-caption);
+        }
+
+        &::-webkit-search-cancel-button {
+            appearance: none;
+        }
+    }
+
+    &__selected {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 1rem;
+        min-width: 0;
+    }
+
+    &__selected-town {
+        @include typography.body-s;
+        color: var(--text-caption);
+    }
+
+    &__clear {
+        @include field.field-icon-button;
+        margin-left: auto;
+    }
+
+    &__error {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        @include typography.body-s;
+        color: var(--text-error);
+    }
+
+    &__suggestions {
+        @include field.dropdown-list;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        left: 0;
+        z-index: 1;
+    }
+
+    &__suggestion {
+        @include field.dropdown-option;
+    }
+
+    &__suggestion-text {
+        @include field.option-text;
+    }
+
+    &__suggestion-name {
+        @include typography.body-m;
+        color: var(--text-body);
+
+        strong {
+            font-weight: 600;
+            color: var(--text-headings);
+        }
+    }
+
+    &__suggestion-town {
+        @include field.option-caption;
+    }
+}
