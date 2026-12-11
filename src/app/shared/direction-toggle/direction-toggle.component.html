@@ -1,0 +1,10 @@
+<div class="direction-toggle">
+    <div class="direction-toggle__text">
+        <span class="direction-toggle__label">Smer</span>
+        <span class="direction-toggle__towards">{{ towards() }}</span>
+    </div>
+    <button class="direction-toggle__button" type="button" (click)="directionChange.emit()">
+        <img [src]="iconPath.Swap" alt="">
+        Promeni smer
+    </button>
+</div>

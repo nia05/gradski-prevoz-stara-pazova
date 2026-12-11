@@ -1,0 +1,38 @@
+@use '../../../styles/typography';
+
+.direction-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+    }
+
+    &__label {
+        @include typography.body-s;
+        color: var(--text-body);
+    }
+
+    &__towards {
+        @include typography.heading-h6;
+        color: var(--text-headings);
+    }
+
+    &__button {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 0.5rem;
+        height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: var(--radius-24);
+        background-color: var(--surface-secondary-2);
+        @include typography.button-m;
+        color: var(--text-body);
+    }
+}
