@@ -1,4 +1,8 @@
+import { BusLinesResponse } from './bus-lines.model';
+
 export const BUS_LINES_URL = 'data/lines.json';
+
+export const EMPTY_BUS_LINES_RESPONSE: BusLinesResponse = { lines: [] };
 
 export const BUS_LINE_COLORS: Record<number, string> = {
   1: '#185fa5',

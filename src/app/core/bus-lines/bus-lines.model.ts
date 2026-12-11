@@ -12,6 +12,7 @@ export interface BusStop {
   id: string;
   town: string;
   name: string;
+  towards?: string;
   km: number;
 }
 
