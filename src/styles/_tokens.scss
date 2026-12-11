@@ -8,6 +8,7 @@
   --surface-disabled: #d3d8dd;
   --surface-default-2: #416aa5;
   --surface-notification: #ffc259;
+  --surface-backdrop: rgba(15, 23, 41, 0.24);
 
   --text-headings: #262b31;
   --text-body: #383e46;
@@ -31,13 +32,15 @@
   --shadow-pill: 0 0.125rem 0.5rem 0 rgba(15, 23, 41, 0.12);
   --shadow-focus-ring: 0 0 0 0.1875rem rgba(43, 80, 134, 0.25);
   --shadow-pressed: inset 0 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.25);
-  --shadow-segment: 0 0.0625rem 0.1875rem 0 rgba(15, 23, 41, 0.12);
+  --shadow-segment: 0 0.0625rem 0.09375rem 0 rgba(15, 23, 41, 0.08);
+  --shadow-sheet: 0 -0.25rem 1rem 0 rgba(15, 23, 41, 0.12);
 
   --radius-8: 0.5rem;
   --radius-12: 0.75rem;
   --radius-16: 1rem;
   --radius-20: 1.25rem;
   --radius-24: 1.5rem;
+  --radius-32: 2rem;
 
   --font-open-sans: 'Open Sans', sans-serif;
 }
