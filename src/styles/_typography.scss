@@ -6,6 +6,10 @@
   letter-spacing: $letter-spacing;
 }
 
+@mixin display-l {
+  @include text-style(3rem, 3.5rem, 700, -0.0625rem);
+}
+
 @mixin heading-h4 {
   @include text-style(1.5rem, 2rem, 600, -0.015625rem);
 }
@@ -16,6 +20,10 @@
 
 @mixin heading-h6 {
   @include text-style(1rem, 1.5rem, 600);
+}
+
+@mixin body-l {
+  @include text-style(1.125rem, 1.75rem);
 }
 
 @mixin body-m {

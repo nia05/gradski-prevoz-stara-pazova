@@ -7,6 +7,7 @@
   --surface-action-hover: #183866;
   --surface-disabled: #d3d8dd;
   --surface-default-2: #416aa5;
+  --surface-notification: #ffc259;
 
   --text-headings: #262b31;
   --text-body: #383e46;
@@ -17,7 +18,9 @@
   --text-on-disabled: #4c535c;
   --text-error: #962d2c;
   --text-link: #2350c8;
+  --text-notification: #383e46;
 
+  --border-secondary: #e9ebee;
   --border-secondary-2: #d3d8dd;
   --border-action-2: #4c535c;
   --border-focus: #2b5086;
@@ -28,10 +31,12 @@
   --shadow-pill: 0 0.125rem 0.5rem 0 rgba(15, 23, 41, 0.12);
   --shadow-focus-ring: 0 0 0 0.1875rem rgba(43, 80, 134, 0.25);
   --shadow-pressed: inset 0 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.25);
+  --shadow-segment: 0 0.0625rem 0.1875rem 0 rgba(15, 23, 41, 0.12);
 
   --radius-8: 0.5rem;
   --radius-12: 0.75rem;
   --radius-16: 1rem;
+  --radius-20: 1.25rem;
   --radius-24: 1.5rem;
 
   --font-open-sans: 'Open Sans', sans-serif;
