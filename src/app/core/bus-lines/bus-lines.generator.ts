@@ -6,6 +6,7 @@ export function createBusStop(busStop: Partial<BusStop> = {}): BusStop {
       id: 'stara-pazova-stara-pazova-as',
       town: 'Stara Pazova',
       name: 'Stara Pazova AS',
+      busLineNumbers: [1, 6],
       km: 0,
     },
     busStop
