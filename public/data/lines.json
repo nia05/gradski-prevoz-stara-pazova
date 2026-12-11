@@ -21,48 +21,72 @@
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 0
             },
             {
               "id": "stara-pazova-izlaz-ka-n-pazovi-dunav",
               "town": "Stara Pazova",
               "name": "Izlaz ka N. Pazovi - Dunav",
+              "address": "Karađorđeva 100",
+              "photo": "images/bus-stops/stara-pazova-izlaz-ka-n-pazovi-dunav-a.png",
+              "busLineNumbers": [1],
               "km": 1.42
             },
             {
               "id": "stara-pazova-energoprojekt-d",
               "town": "Stara Pazova",
               "name": "Energoprojekt",
+              "address": "Karađorđeva 154",
+              "photo": "images/bus-stops/stara-pazova-energoprojekt-d.png",
+              "busLineNumbers": [1, 5],
               "km": 2.64
             },
             {
               "id": "nova-pazova-bazeni-d",
               "town": "Nova Pazova",
               "name": "Bazeni",
+              "address": "Cara Dušana 154",
+              "photo": "images/bus-stops/nova-pazova-bazeni-d.jpg",
+              "busLineNumbers": [1, 7],
               "km": 5.03
             },
             {
               "id": "nova-pazova-ulaz",
               "town": "Nova Pazova",
               "name": "Ulaz",
+              "address": "Cara Dušana 95",
+              "photo": "images/bus-stops/nova-pazova-ulaz-a.png",
+              "busLineNumbers": [1],
               "km": 6.22
             },
             {
               "id": "nova-pazova-centar",
               "town": "Nova Pazova",
               "name": "Centar",
+              "address": "Kralja Petra I Karađorđevića 10",
+              "photo": "images/bus-stops/nova-pazova-centar-a.png",
+              "busLineNumbers": [1],
               "km": 7.07
             },
             {
               "id": "nova-pazova-izlaz-elektrometal",
               "town": "Nova Pazova",
               "name": "Izlaz - Elektrometal",
+              "address": "Kralja Petra I Karađorđevića 108",
+              "photo": "images/bus-stops/nova-pazova-izlaz-elektrometal-a.png",
+              "busLineNumbers": [1],
               "km": 7.76
             },
             {
               "id": "nova-pazova-aerodrom-glavni-ulaz-okretnica",
               "town": "Nova Pazova",
               "name": "Aerodrom glavni ulaz - okretnica",
+              "address": "Pukovnika Milenka Pavlovića, preko puta vojnog aerodroma",
+              "photo": "images/bus-stops/nova-pazova-aerodrom-glavni-ulaz-okretnica-a.png",
+              "busLineNumbers": [1],
               "km": 9.68
             }
           ],
@@ -738,48 +762,69 @@
               "id": "nova-pazova-aerodrom-glavni-ulaz-okretnica",
               "town": "Nova Pazova",
               "name": "Aerodrom glavni ulaz - okretnica",
+              "address": "Pukovnika Milenka Pavlovića, preko puta vojnog aerodroma",
+              "photo": "images/bus-stops/nova-pazova-aerodrom-glavni-ulaz-okretnica-b.png",
+              "busLineNumbers": [1],
               "km": 0
             },
             {
               "id": "nova-pazova-izlaz-elektrometal",
               "town": "Nova Pazova",
               "name": "Izlaz - Elektrometal",
+              "address": "Kralja Petra I Karađorđevića 81",
+              "busLineNumbers": [1],
               "km": 1.92
             },
             {
               "id": "nova-pazova-centar",
               "town": "Nova Pazova",
               "name": "Centar",
+              "address": "Cara Dušana 8",
+              "busLineNumbers": [1],
               "km": 2.61
             },
             {
               "id": "nova-pazova-ulaz",
               "town": "Nova Pazova",
               "name": "Ulaz",
+              "address": "Cara Dušana 103",
+              "busLineNumbers": [1],
               "km": 3.46
             },
             {
               "id": "nova-pazova-bazeni-l",
               "town": "Nova Pazova",
               "name": "Bazeni",
+              "address": "Cara Dušana, posle kružnog toka",
+              "photo": "images/bus-stops/nova-pazova-bazeni-l.png",
+              "busLineNumbers": [1, 5],
               "km": 4.65
             },
             {
               "id": "stara-pazova-energoprojekt-l",
               "town": "Stara Pazova",
               "name": "Energoprojekt",
+              "address": "Karađorđeva, preko puta broja 154",
+              "photo": "images/bus-stops/stara-pazova-energoprojekt-l.png",
+              "busLineNumbers": [1],
               "km": 7.04
             },
             {
               "id": "stara-pazova-izlaz-ka-n-pazovi-dunav",
               "town": "Stara Pazova",
               "name": "Izlaz ka N. Pazovi - Dunav",
+              "address": "Karađorđeva 103",
+              "photo": "images/bus-stops/stara-pazova-izlaz-ka-n-pazovi-dunav-b.png",
+              "busLineNumbers": [1],
               "km": 8.26
             },
             {
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 9.68
             }
           ],
@@ -1465,84 +1510,100 @@
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 0
             },
             {
               "id": "stara-pazova-restoran-putnik",
               "town": "Stara Pazova",
               "name": "Restoran Putnik",
+              "busLineNumbers": [2],
               "km": 1.4
             },
             {
               "id": "stara-pazova-lasta",
               "town": "Stara Pazova",
               "name": "Lasta",
+              "busLineNumbers": [2],
               "km": 2.0
             },
             {
               "id": "stara-pazova-diana",
               "town": "Stara Pazova",
               "name": "Diana",
+              "busLineNumbers": [2],
               "km": 2.5
             },
             {
               "id": "vojka-metal-centar-d",
               "town": "Vojka",
               "name": "Metal centar",
+              "busLineNumbers": [2],
               "km": 3.5
             },
             {
               "id": "vojka-ulaz-1",
               "town": "Vojka",
               "name": "Ulaz 1.",
+              "busLineNumbers": [2],
               "km": 3.8
             },
             {
               "id": "vojka-ulaz-2",
               "town": "Vojka",
               "name": "Ulaz 2.",
+              "busLineNumbers": [2],
               "km": 4.2
             },
             {
               "id": "vojka-ulaz-3",
               "town": "Vojka",
               "name": "Ulaz 3.",
+              "busLineNumbers": [2],
               "km": 4.6
             },
             {
               "id": "vojka-centar",
               "town": "Vojka",
               "name": "Centar",
+              "busLineNumbers": [2],
               "km": 5.0
             },
             {
               "id": "vojka-izlaz",
               "town": "Vojka",
               "name": "Izlaz",
+              "busLineNumbers": [2],
               "km": 6.0
             },
             {
               "id": "krnjesevci-ulaz",
               "town": "Krnješevci",
               "name": "Ulaz",
+              "busLineNumbers": [2],
               "km": 11.5
             },
             {
               "id": "krnjesevci-centar",
               "town": "Krnješevci",
               "name": "Centar",
+              "busLineNumbers": [2],
               "km": 12.0
             },
             {
               "id": "krnjesevci-izlaz",
               "town": "Krnješevci",
               "name": "Izlaz",
+              "busLineNumbers": [2],
               "km": 12.5
             },
             {
               "id": "krnjesevci-industrijska-zona-okretnica",
               "town": "Krnješevci",
               "name": "Industrijska zona - okretnica",
+              "busLineNumbers": [2],
               "km": 13.0
             }
           ],
@@ -2271,84 +2332,100 @@
               "id": "krnjesevci-industrijska-zona-okretnica",
               "town": "Krnješevci",
               "name": "Industrijska zona - okretnica",
+              "busLineNumbers": [2],
               "km": 0
             },
             {
               "id": "krnjesevci-izlaz",
               "town": "Krnješevci",
               "name": "Izlaz",
+              "busLineNumbers": [2],
               "km": 0.5
             },
             {
               "id": "krnjesevci-centar",
               "town": "Krnješevci",
               "name": "Centar",
+              "busLineNumbers": [2],
               "km": 1.0
             },
             {
               "id": "krnjesevci-ulaz",
               "town": "Krnješevci",
               "name": "Ulaz",
+              "busLineNumbers": [2],
               "km": 1.5
             },
             {
               "id": "vojka-izlaz",
               "town": "Vojka",
               "name": "Izlaz",
+              "busLineNumbers": [2],
               "km": 7.0
             },
             {
               "id": "vojka-centar",
               "town": "Vojka",
               "name": "Centar",
+              "busLineNumbers": [2],
               "km": 8.0
             },
             {
               "id": "vojka-ulaz-3",
               "town": "Vojka",
               "name": "Ulaz 3.",
+              "busLineNumbers": [2],
               "km": 8.4
             },
             {
               "id": "vojka-ulaz-2",
               "town": "Vojka",
               "name": "Ulaz 2.",
+              "busLineNumbers": [2],
               "km": 8.8
             },
             {
               "id": "vojka-ulaz-1",
               "town": "Vojka",
               "name": "Ulaz 1.",
+              "busLineNumbers": [2],
               "km": 9.2
             },
             {
               "id": "vojka-metal-centar-l",
               "town": "Vojka",
               "name": "Metal centar",
+              "busLineNumbers": [2],
               "km": 9.5
             },
             {
               "id": "stara-pazova-diana",
               "town": "Stara Pazova",
               "name": "Diana",
+              "busLineNumbers": [2],
               "km": 10.5
             },
             {
               "id": "stara-pazova-lasta",
               "town": "Stara Pazova",
               "name": "Lasta",
+              "busLineNumbers": [2],
               "km": 11.0
             },
             {
               "id": "stara-pazova-restoran-putnik",
               "town": "Stara Pazova",
               "name": "Restoran Putnik",
+              "busLineNumbers": [2],
               "km": 12.0
             },
             {
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 13.0
             }
           ],
@@ -3087,42 +3164,51 @@
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 0
             },
             {
               "id": "stara-pazova-cirila-i-metodija-1-l",
               "town": "Stara Pazova",
               "name": "Ćirila i Metodija 1",
+              "busLineNumbers": [3, 6],
               "km": 0.7
             },
             {
               "id": "stara-pazova-lifam-leva",
               "town": "Stara Pazova",
               "name": "Lifam",
+              "busLineNumbers": [3],
               "km": 1.58
             },
             {
               "id": "golubinci-ulaz",
               "town": "Golubinci",
               "name": "Ulaz",
+              "busLineNumbers": [3],
               "km": 8.0
             },
             {
               "id": "golubinci-centar",
               "town": "Golubinci",
               "name": "Centar",
+              "busLineNumbers": [3],
               "km": 9.0
             },
             {
               "id": "golubinci-putinacka-1",
               "town": "Golubinci",
               "name": "Putinačka 1.",
+              "busLineNumbers": [3],
               "km": 9.5
             },
             {
               "id": "golubinci-putinacka-2",
               "town": "Golubinci",
               "name": "Putinačka 2.",
+              "busLineNumbers": [3],
               "km": 10.0
             }
           ],
@@ -3556,42 +3642,51 @@
               "id": "golubinci-putinacka-2",
               "town": "Golubinci",
               "name": "Putinačka 2.",
+              "busLineNumbers": [3],
               "km": 0
             },
             {
               "id": "golubinci-putinacka-1",
               "town": "Golubinci",
               "name": "Putinačka 1.",
+              "busLineNumbers": [3],
               "km": 0.5
             },
             {
               "id": "golubinci-centar",
               "town": "Golubinci",
               "name": "Centar",
+              "busLineNumbers": [3],
               "km": 1.0
             },
             {
               "id": "golubinci-ulaz",
               "town": "Golubinci",
               "name": "Ulaz",
+              "busLineNumbers": [3],
               "km": 2.0
             },
             {
               "id": "stara-pazova-lifam-desna",
               "town": "Stara Pazova",
               "name": "Lifam",
+              "busLineNumbers": [3],
               "km": 8.42
             },
             {
               "id": "stara-pazova-cirila-i-metodija-1-d",
               "town": "Stara Pazova",
               "name": "Ćirila i Metodija 1",
+              "busLineNumbers": [3],
               "km": 9.3
             },
             {
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 10.0
             }
           ],
@@ -4035,138 +4130,163 @@
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 0
             },
             {
               "id": "stara-pazova-stara-pazova-centar-d",
               "town": "Stara Pazova",
               "name": "Stara Pazova centar",
+              "busLineNumbers": [4, 6],
               "km": 0.6
             },
             {
               "id": "stara-pazova-skola-pinki",
               "town": "Stara Pazova",
               "name": "Škola Pinki",
+              "busLineNumbers": [4, 6],
               "km": 1.3
             },
             {
               "id": "stara-pazova-vuka-karadzica-ppo-d",
               "town": "Stara Pazova",
               "name": "Vuka Karadžića/PPO",
+              "busLineNumbers": [4, 6],
               "km": 1.8
             },
             {
               "id": "stara-pazova-kuca-fudbala-d",
               "town": "Stara Pazova",
               "name": "Kuća fudbala",
+              "busLineNumbers": [4],
               "km": 3.1
             },
             {
               "id": "stara-pazova-nestle-d",
               "town": "Stara Pazova",
               "name": "Nestle",
+              "busLineNumbers": [4],
               "km": 4.06
             },
             {
               "id": "stari-banovci-ulaz-iz-pravca-stare-pazove",
               "town": "Stari Banovci",
               "name": "Ulaz iz pravca Stare Pazove",
+              "busLineNumbers": [4],
               "km": 9.01
             },
             {
               "id": "stari-banovci-breg",
               "town": "Stari Banovci",
               "name": "Breg",
+              "busLineNumbers": [4],
               "km": 9.78
             },
             {
               "id": "stari-banovci-centar",
               "town": "Stari Banovci",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 10.54
             },
             {
               "id": "stari-banovci-sljunkara",
               "town": "Stari Banovci",
               "name": "Šljunkara",
+              "busLineNumbers": [4, 8],
               "km": 11.25
             },
             {
               "id": "stari-banovci-staro-groblje",
               "town": "Stari Banovci",
               "name": "Staro groblje",
+              "busLineNumbers": [4, 8],
               "km": 11.71
             },
             {
               "id": "stari-banovci-izlaz-granica-lts",
               "town": "Stari Banovci",
               "name": "Izlaz granica LTS",
+              "busLineNumbers": [4, 8],
               "km": 12.18
             },
             {
               "id": "stari-banovci-petrinci-2-d",
               "town": "Stari Banovci",
               "name": "Petrinci 2.",
+              "busLineNumbers": [4, 8],
               "km": 12.85
             },
             {
               "id": "belegis-petrinci-1-d",
               "town": "Belegiš",
               "name": "Petrinci 1.",
+              "busLineNumbers": [4, 8],
               "km": 13.72
             },
             {
               "id": "belegis-ulaz",
               "town": "Belegiš",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 14.34
             },
             {
               "id": "belegis-breg",
               "town": "Belegiš",
               "name": "Breg",
+              "busLineNumbers": [4, 8],
               "km": 15.08
             },
             {
               "id": "belegis-belegis-1",
               "town": "Belegiš",
               "name": "Belegiš 1.",
+              "busLineNumbers": [4, 8],
               "km": 15.69
             },
             {
               "id": "belegis-centar",
               "town": "Belegiš",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 16.06
             },
             {
               "id": "belegis-izlaz",
               "town": "Belegiš",
               "name": "Izlaz",
+              "busLineNumbers": [4, 8],
               "km": 16.83
             },
             {
               "id": "surduk-ulaz",
               "town": "Surduk",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 21.55
             },
             {
               "id": "surduk-centar",
               "town": "Surduk",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 22.24
             },
             {
               "id": "surduk-cincorija",
               "town": "Surduk",
               "name": "Cincorija",
+              "busLineNumbers": [4, 8],
               "km": 22.9
             },
             {
               "id": "surduk-okretnica",
               "town": "Surduk",
               "name": "Okretnica",
+              "busLineNumbers": [4, 8],
               "km": 23.61
             }
           ],
@@ -5033,138 +5153,163 @@
               "id": "surduk-okretnica",
               "town": "Surduk",
               "name": "Okretnica",
+              "busLineNumbers": [4, 8],
               "km": 0
             },
             {
               "id": "surduk-cincorija",
               "town": "Surduk",
               "name": "Cincorija",
+              "busLineNumbers": [4, 8],
               "km": 0.71
             },
             {
               "id": "surduk-centar",
               "town": "Surduk",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 1.37
             },
             {
               "id": "surduk-ulaz",
               "town": "Surduk",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 2.06
             },
             {
               "id": "belegis-izlaz",
               "town": "Belegiš",
               "name": "Izlaz",
+              "busLineNumbers": [4, 8],
               "km": 6.78
             },
             {
               "id": "belegis-centar",
               "town": "Belegiš",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 7.55
             },
             {
               "id": "belegis-belegis-1",
               "town": "Belegiš",
               "name": "Belegiš 1.",
+              "busLineNumbers": [4, 8],
               "km": 7.92
             },
             {
               "id": "belegis-breg",
               "town": "Belegiš",
               "name": "Breg",
+              "busLineNumbers": [4, 8],
               "km": 8.53
             },
             {
               "id": "belegis-ulaz",
               "town": "Belegiš",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 9.27
             },
             {
               "id": "belegis-petrinci-1-l",
               "town": "Belegiš",
               "name": "Petrinci 1.",
+              "busLineNumbers": [4, 8],
               "km": 9.89
             },
             {
               "id": "stari-banovci-petrinci-2-l",
               "town": "Stari Banovci",
               "name": "Petrinci 2.",
+              "busLineNumbers": [4, 8],
               "km": 10.76
             },
             {
               "id": "stari-banovci-izlaz-granica-lts",
               "town": "Stari Banovci",
               "name": "Izlaz granica LTS",
+              "busLineNumbers": [4, 8],
               "km": 11.43
             },
             {
               "id": "stari-banovci-staro-groblje",
               "town": "Stari Banovci",
               "name": "Staro groblje",
+              "busLineNumbers": [4, 8],
               "km": 11.9
             },
             {
               "id": "stari-banovci-sljunkara",
               "town": "Stari Banovci",
               "name": "Šljunkara",
+              "busLineNumbers": [4, 8],
               "km": 12.36
             },
             {
               "id": "stari-banovci-centar",
               "town": "Stari Banovci",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 13.06
             },
             {
               "id": "stari-banovci-breg",
               "town": "Stari Banovci",
               "name": "Breg",
+              "busLineNumbers": [4],
               "km": 13.83
             },
             {
               "id": "stari-banovci-ulaz-iz-pravca-stare-pazove",
               "town": "Stari Banovci",
               "name": "Ulaz iz pravca Stare Pazove",
+              "busLineNumbers": [4],
               "km": 14.6
             },
             {
               "id": "stara-pazova-nestle-l",
               "town": "Stara Pazova",
               "name": "Nestle",
+              "busLineNumbers": [4],
               "km": 19.55
             },
             {
               "id": "stara-pazova-kuca-fudbala-l",
               "town": "Stara Pazova",
               "name": "Kuća fudbala",
+              "busLineNumbers": [4, 6],
               "km": 20.51
             },
             {
               "id": "stara-pazova-vuka-karadzica-ppo-l",
               "town": "Stara Pazova",
               "name": "Vuka Karadžića/PPO",
+              "busLineNumbers": [4, 6],
               "km": 21.81
             },
             {
               "id": "stara-pazova-skola-pinki",
               "town": "Stara Pazova",
               "name": "Škola Pinki",
+              "busLineNumbers": [4, 6],
               "km": 22.31
             },
             {
               "id": "stara-pazova-stara-pazova-centar-l",
               "town": "Stara Pazova",
               "name": "Stara Pazova centar",
+              "busLineNumbers": [4, 6],
               "km": 23.01
             },
             {
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 23.61
             }
           ],
@@ -5956,90 +6101,109 @@
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 0
             },
             {
               "id": "stara-pazova-izlaz-ka-novoj-pazovi-dunav",
               "town": "Stara Pazova",
               "name": "Izlaz ka Novoj Pazovi - Dunav",
+              "busLineNumbers": [5],
               "km": 1.42
             },
             {
               "id": "stara-pazova-energoprojekt-d",
               "town": "Stara Pazova",
               "name": "Energoprojekt",
+              "address": "Karađorđeva 154",
+              "photo": "images/bus-stops/stara-pazova-energoprojekt-d.png",
+              "busLineNumbers": [1, 5],
               "km": 2.64
             },
             {
               "id": "nova-pazova-banovacki-put-posle-kruznog",
               "town": "Nova Pazova",
               "name": "Banovački put (posle kružnog)",
+              "busLineNumbers": [5],
               "km": 5.03
             },
             {
               "id": "nova-pazova-banovacki-put-mtu-d",
               "town": "Nova Pazova",
               "name": "Banovački put (MTU)",
+              "busLineNumbers": [5],
               "km": 7.35
             },
             {
               "id": "stari-banovci-pere-codanovica-1-d",
               "town": "Stari Banovci",
               "name": "Pere Čodanovića 1",
+              "busLineNumbers": [5],
               "km": 10.85
             },
             {
               "id": "stari-banovci-pere-codanovica-2-d",
               "town": "Stari Banovci",
               "name": "Pere Čodanovića 2",
+              "busLineNumbers": [5],
               "km": 11.35
             },
             {
               "id": "stari-banovci-breg-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Breg - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 11.8
             },
             {
               "id": "stari-banovci-izlaz-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Izlaz - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 12.54
             },
             {
               "id": "banovci-dunav-kablar-1",
               "town": "Banovci-Dunav",
               "name": "Kablar 1.",
+              "busLineNumbers": [5, 8],
               "km": 13.02
             },
             {
               "id": "banovci-dunav-kablar",
               "town": "Banovci-Dunav",
               "name": "Kablar",
+              "busLineNumbers": [5, 8],
               "km": 13.32
             },
             {
               "id": "novi-banovci-ulaz",
               "town": "Novi Banovci",
               "name": "Ulaz",
+              "busLineNumbers": [5, 8],
               "km": 13.97
             },
             {
               "id": "novi-banovci-centar",
               "town": "Novi Banovci",
               "name": "Centar",
+              "busLineNumbers": [5, 8],
               "km": 14.4
             },
             {
               "id": "novi-banovci-vinogradarska",
               "town": "Novi Banovci",
               "name": "Vinogradarska",
+              "busLineNumbers": [5, 8],
               "km": 14.97
             },
             {
               "id": "novi-banovci-izlaz",
               "town": "Novi Banovci",
               "name": "Izlaz",
+              "busLineNumbers": [5, 8],
               "km": 15.6
             }
           ],
@@ -6665,90 +6829,109 @@
               "id": "novi-banovci-izlaz",
               "town": "Novi Banovci",
               "name": "Izlaz",
+              "busLineNumbers": [5, 8],
               "km": 0
             },
             {
               "id": "novi-banovci-vinogradarska",
               "town": "Novi Banovci",
               "name": "Vinogradarska",
+              "busLineNumbers": [5, 8],
               "km": 0.53
             },
             {
               "id": "novi-banovci-centar",
               "town": "Novi Banovci",
               "name": "Centar",
+              "busLineNumbers": [5, 8],
               "km": 1.1
             },
             {
               "id": "novi-banovci-ulaz",
               "town": "Novi Banovci",
               "name": "Ulaz",
+              "busLineNumbers": [5, 8],
               "km": 1.53
             },
             {
               "id": "banovci-dunav-kablar",
               "town": "Banovci-Dunav",
               "name": "Kablar",
+              "busLineNumbers": [5, 8],
               "km": 2.18
             },
             {
               "id": "banovci-dunav-kablar-1",
               "town": "Banovci-Dunav",
               "name": "Kablar 1.",
+              "busLineNumbers": [5, 8],
               "km": 2.48
             },
             {
               "id": "stari-banovci-izlaz-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Izlaz - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 2.96
             },
             {
               "id": "stari-banovci-breg-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Breg - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 3.7
             },
             {
               "id": "stari-banovci-pere-codanovica-2-l",
               "town": "Stari Banovci",
               "name": "Pere Čodanovića 2",
+              "busLineNumbers": [5],
               "km": 4.15
             },
             {
               "id": "stari-banovci-pere-codanovica-1-l",
               "town": "Stari Banovci",
               "name": "Pere Čodanovića 1",
+              "busLineNumbers": [5],
               "km": 4.65
             },
             {
               "id": "nova-pazova-banovacki-put-deleze-l",
               "town": "Nova Pazova",
               "name": "Banovački put (Deleze)",
+              "busLineNumbers": [5],
               "km": 8.15
             },
             {
               "id": "nova-pazova-bazeni-l",
               "town": "Nova Pazova",
               "name": "Bazeni",
+              "address": "Cara Dušana, posle kružnog toka",
+              "photo": "images/bus-stops/nova-pazova-bazeni-l.png",
+              "busLineNumbers": [1, 5],
               "km": 10.47
             },
             {
               "id": "stara-pazova-energoprojekt",
               "town": "Stara Pazova",
               "name": "Energoprojekt",
+              "busLineNumbers": [5],
               "km": 12.86
             },
             {
               "id": "stara-pazova-izlaz-ka-novoj-pazovi-dunav",
               "town": "Stara Pazova",
               "name": "Izlaz ka Novoj Pazovi - Dunav",
+              "busLineNumbers": [5],
               "km": 14.08
             },
             {
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 15.6
             }
           ],
@@ -7445,36 +7628,44 @@
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 0
             },
             {
               "id": "stara-pazova-zeleznicka-stanica-st-pazova",
               "town": "Stara Pazova",
               "name": "Železnička stanica St. Pazova",
+              "busLineNumbers": [6],
               "km": 0
             },
             {
               "id": "stara-pazova-njegoseva-kod-crkve",
               "town": "Stara Pazova",
               "name": "Njegoševa (kod crkve)",
+              "busLineNumbers": [6],
               "km": 0.8
             },
             {
               "id": "stara-pazova-jana-bota",
               "town": "Stara Pazova",
               "name": "Jana Bota",
+              "busLineNumbers": [6],
               "km": 1.5
             },
             {
               "id": "stara-pazova-kralja-petra-prvog-d",
               "town": "Stara Pazova",
               "name": "Kralja Petra Prvog",
+              "busLineNumbers": [6],
               "km": 2.7
             },
             {
               "id": "stara-pazova-kralja-petra-prvog-1-d",
               "town": "Stara Pazova",
               "name": "Kralja Petra Prvog 1",
+              "busLineNumbers": [6],
               "km": 3.4
             },
             {
@@ -7482,12 +7673,14 @@
               "town": "Stara Pazova",
               "name": "Stara Pazova centar",
               "towards": "Prema Nestleu",
+              "busLineNumbers": [4, 6],
               "km": 4.2
             },
             {
               "id": "stara-pazova-skola-pinki",
               "town": "Stara Pazova",
               "name": "Škola Pinki",
+              "busLineNumbers": [4, 6],
               "km": 4.9
             },
             {
@@ -7495,36 +7688,42 @@
               "town": "Stara Pazova",
               "name": "Vuka Karadžića/PPO",
               "towards": "Prema Nestleu",
+              "busLineNumbers": [4, 6],
               "km": 5.9
             },
             {
               "id": "stara-pazova-kuca-fudbala-1-u-zoni",
               "town": "Stara Pazova",
               "name": "Kuća fudbala 1 (u zoni)",
+              "busLineNumbers": [6],
               "km": 6.9
             },
             {
               "id": "stara-pazova-kuca-fudbala-2-u-zoni",
               "town": "Stara Pazova",
               "name": "Kuća fudbala 2 (u zoni)",
+              "busLineNumbers": [6],
               "km": 7.3
             },
             {
               "id": "stara-pazova-nestle-1-u-zoni",
               "town": "Stara Pazova",
               "name": "Nestle 1 (u zoni)",
+              "busLineNumbers": [6],
               "km": 7.7
             },
             {
               "id": "stara-pazova-nestle-l-ka-staroj-pazovi",
               "town": "Stara Pazova",
               "name": "Nestle (ka Staroj Pazovi)",
+              "busLineNumbers": [6],
               "km": 8.2
             },
             {
               "id": "stara-pazova-kuca-fudbala-l",
               "town": "Stara Pazova",
               "name": "Kuća fudbala",
+              "busLineNumbers": [4, 6],
               "km": 9.1
             },
             {
@@ -7532,12 +7731,14 @@
               "town": "Stara Pazova",
               "name": "Vuka Karadžića/PPO",
               "towards": "Prema Železničkoj stanici",
+              "busLineNumbers": [4, 6],
               "km": 9.8
             },
             {
               "id": "stara-pazova-skola-pinki",
               "town": "Stara Pazova",
               "name": "Škola Pinki",
+              "busLineNumbers": [4, 6],
               "km": 10.8
             },
             {
@@ -7545,24 +7746,30 @@
               "town": "Stara Pazova",
               "name": "Stara Pazova centar",
               "towards": "Prema Železničkoj stanici",
+              "busLineNumbers": [4, 6],
               "km": 11.2
             },
             {
               "id": "stara-pazova-stara-pazova-as",
               "town": "Stara Pazova",
               "name": "Stara Pazova AS",
+              "address": "Ćirila i Metodija 22",
+              "photo": "images/bus-stops/stara-pazova-as.png",
+              "busLineNumbers": [1, 2, 3, 4, 5, 6],
               "km": 11.8
             },
             {
               "id": "stara-pazova-cirila-i-metodija-1-l",
               "town": "Stara Pazova",
               "name": "Ćirila i Metodija 1",
+              "busLineNumbers": [3, 6],
               "km": 12.5
             },
             {
               "id": "stara-pazova-zeleznicka-stanica-st-pazova",
               "town": "Stara Pazova",
               "name": "Železnička stanica St. Pazova",
+              "busLineNumbers": [6],
               "km": 13.6
             }
           ],
@@ -8698,78 +8905,95 @@
               "id": "nova-pazova-bazeni-d",
               "town": "Nova Pazova",
               "name": "Bazeni",
+              "address": "Cara Dušana 154",
+              "photo": "images/bus-stops/nova-pazova-bazeni-d.jpg",
+              "busLineNumbers": [1, 7],
               "km": 0
             },
             {
               "id": "nova-pazova-milosa-obilica-1",
               "town": "Nova Pazova",
               "name": "Miloša Obilića 1",
+              "busLineNumbers": [7],
               "km": 1.1
             },
             {
               "id": "nova-pazova-milosa-obilica-2",
               "town": "Nova Pazova",
               "name": "Miloša Obilića 2",
+              "busLineNumbers": [7],
               "km": 1.8
             },
             {
               "id": "nova-pazova-kneza-mihaila-1",
               "town": "Nova Pazova",
               "name": "Kneza Mihaila 1",
+              "busLineNumbers": [7],
               "km": 2.5
             },
             {
               "id": "nova-pazova-kneza-mihaila-2",
               "town": "Nova Pazova",
               "name": "Kneza Mihaila 2",
+              "busLineNumbers": [7],
               "km": 2.8
             },
             {
               "id": "nova-pazova-njegoseva",
               "town": "Nova Pazova",
               "name": "Njegoševa",
+              "busLineNumbers": [7],
               "km": 3.6
             },
             {
               "id": "nova-pazova-njegoseva-1",
               "town": "Nova Pazova",
               "name": "Njegoševa 1",
+              "busLineNumbers": [7],
               "km": 4.2
             },
             {
               "id": "nova-pazova-zeleznicka-stanica-n-pazova",
               "town": "Nova Pazova",
               "name": "Železnička stanica N. Pazova",
+              "busLineNumbers": [7],
               "km": 4.8
             },
             {
               "id": "nova-pazova-cvije-kukolja",
               "town": "Nova Pazova",
               "name": "Cvije Kukolja",
+              "busLineNumbers": [7],
               "km": 5.3
             },
             {
               "id": "nova-pazova-krajiska-kod-groblja",
               "town": "Nova Pazova",
               "name": "Krajiška (kod groblja)",
+              "busLineNumbers": [7],
               "km": 6.0
             },
             {
               "id": "nova-pazova-cetvrta-industrijska",
               "town": "Nova Pazova",
               "name": "Četvrta industrijska",
+              "busLineNumbers": [7],
               "km": 6.4
             },
             {
               "id": "nova-pazova-peta-industrijska",
               "town": "Nova Pazova",
               "name": "Peta industrijska",
+              "busLineNumbers": [7],
               "km": 7.2
             },
             {
               "id": "nova-pazova-bazeni-d",
               "town": "Nova Pazova",
               "name": "Bazeni",
+              "address": "Cara Dušana 154",
+              "photo": "images/bus-stops/nova-pazova-bazeni-d.jpg",
+              "busLineNumbers": [1, 7],
               "km": 8.5
             }
           ],
@@ -9759,138 +9983,161 @@
               "id": "surduk-okretnica",
               "town": "Surduk",
               "name": "Okretnica",
+              "busLineNumbers": [4, 8],
               "km": 0
             },
             {
               "id": "surduk-cincorija",
               "town": "Surduk",
               "name": "Cincorija",
+              "busLineNumbers": [4, 8],
               "km": 1.3
             },
             {
               "id": "surduk-centar",
               "town": "Surduk",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 3.1
             },
             {
               "id": "surduk-ulaz",
               "town": "Surduk",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 4.06
             },
             {
               "id": "belegis-izlaz",
               "town": "Belegiš",
               "name": "Izlaz",
+              "busLineNumbers": [4, 8],
               "km": 9.01
             },
             {
               "id": "belegis-centar",
               "town": "Belegiš",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 9.78
             },
             {
               "id": "belegis-belegis-1",
               "town": "Belegiš",
               "name": "Belegiš 1.",
+              "busLineNumbers": [4, 8],
               "km": 10.54
             },
             {
               "id": "belegis-breg",
               "town": "Belegiš",
               "name": "Breg",
+              "busLineNumbers": [4, 8],
               "km": 11.25
             },
             {
               "id": "belegis-ulaz",
               "town": "Belegiš",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 11.71
             },
             {
               "id": "belegis-petrinci-1-l",
               "town": "Belegiš",
               "name": "Petrinci 1.",
+              "busLineNumbers": [4, 8],
               "km": 12.18
             },
             {
               "id": "stari-banovci-petrinci-2-l",
               "town": "Stari Banovci",
               "name": "Petrinci 2.",
+              "busLineNumbers": [4, 8],
               "km": 12.85
             },
             {
               "id": "stari-banovci-izlaz-granica-lts",
               "town": "Stari Banovci",
               "name": "Izlaz granica LTS",
+              "busLineNumbers": [4, 8],
               "km": 13.72
             },
             {
               "id": "stari-banovci-staro-groblje",
               "town": "Stari Banovci",
               "name": "Staro groblje",
+              "busLineNumbers": [4, 8],
               "km": 14.34
             },
             {
               "id": "stari-banovci-sljunkara",
               "town": "Stari Banovci",
               "name": "Šljunkara",
+              "busLineNumbers": [4, 8],
               "km": 15.08
             },
             {
               "id": "stari-banovci-centar",
               "town": "Stari Banovci",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 15.69
             },
             {
               "id": "stari-banovci-breg-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Breg - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 16.39
             },
             {
               "id": "stari-banovci-izlaz-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Izlaz - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 17.13
             },
             {
               "id": "banovci-dunav-kablar-1",
               "town": "Banovci-Dunav",
               "name": "Kablar 1.",
+              "busLineNumbers": [5, 8],
               "km": 17.61
             },
             {
               "id": "banovci-dunav-kablar",
               "town": "Banovci-Dunav",
               "name": "Kablar",
+              "busLineNumbers": [5, 8],
               "km": 17.91
             },
             {
               "id": "novi-banovci-ulaz",
               "town": "Novi Banovci",
               "name": "Ulaz",
+              "busLineNumbers": [5, 8],
               "km": 18.56
             },
             {
               "id": "novi-banovci-centar",
               "town": "Novi Banovci",
               "name": "Centar",
+              "busLineNumbers": [5, 8],
               "km": 18.99
             },
             {
               "id": "novi-banovci-vinogradarska",
               "town": "Novi Banovci",
               "name": "Vinogradarska",
+              "busLineNumbers": [5, 8],
               "km": 19.56
             },
             {
               "id": "novi-banovci-izlaz",
               "town": "Novi Banovci",
               "name": "Izlaz",
+              "busLineNumbers": [5, 8],
               "km": 20.19
             }
           ],
@@ -10561,138 +10808,161 @@
               "id": "novi-banovci-izlaz",
               "town": "Novi Banovci",
               "name": "Izlaz",
+              "busLineNumbers": [5, 8],
               "km": 0
             },
             {
               "id": "novi-banovci-vinogradarska",
               "town": "Novi Banovci",
               "name": "Vinogradarska",
+              "busLineNumbers": [5, 8],
               "km": 0.63
             },
             {
               "id": "novi-banovci-centar",
               "town": "Novi Banovci",
               "name": "Centar",
+              "busLineNumbers": [5, 8],
               "km": 1.2
             },
             {
               "id": "novi-banovci-ulaz",
               "town": "Novi Banovci",
               "name": "Ulaz",
+              "busLineNumbers": [5, 8],
               "km": 1.63
             },
             {
               "id": "banovci-dunav-kablar",
               "town": "Banovci-Dunav",
               "name": "Kablar",
+              "busLineNumbers": [5, 8],
               "km": 2.28
             },
             {
               "id": "banovci-dunav-kablar-1",
               "town": "Banovci-Dunav",
               "name": "Kablar 1.",
+              "busLineNumbers": [5, 8],
               "km": 2.58
             },
             {
               "id": "stari-banovci-izlaz-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Izlaz - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 3.06
             },
             {
               "id": "stari-banovci-breg-pravac-ka-n-banovcima",
               "town": "Stari Banovci",
               "name": "Breg - pravac ka N. Banovcima",
+              "busLineNumbers": [5, 8],
               "km": 3.8
             },
             {
               "id": "stari-banovci-centar",
               "town": "Stari Banovci",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 4.5
             },
             {
               "id": "stari-banovci-sljunkara",
               "town": "Stari Banovci",
               "name": "Šljunkara",
+              "busLineNumbers": [4, 8],
               "km": 5.11
             },
             {
               "id": "stari-banovci-staro-groblje",
               "town": "Stari Banovci",
               "name": "Staro groblje",
+              "busLineNumbers": [4, 8],
               "km": 5.85
             },
             {
               "id": "stari-banovci-izlaz-granica-lts",
               "town": "Stari Banovci",
               "name": "Izlaz granica LTS",
+              "busLineNumbers": [4, 8],
               "km": 6.47
             },
             {
               "id": "stari-banovci-petrinci-2-d",
               "town": "Stari Banovci",
               "name": "Petrinci 2.",
+              "busLineNumbers": [4, 8],
               "km": 7.34
             },
             {
               "id": "belegis-petrinci-1-d",
               "town": "Belegiš",
               "name": "Petrinci 1.",
+              "busLineNumbers": [4, 8],
               "km": 8.01
             },
             {
               "id": "belegis-ulaz",
               "town": "Belegiš",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 8.48
             },
             {
               "id": "belegis-breg",
               "town": "Belegiš",
               "name": "Breg",
+              "busLineNumbers": [4, 8],
               "km": 8.94
             },
             {
               "id": "belegis-belegis-1",
               "town": "Belegiš",
               "name": "Belegiš 1.",
+              "busLineNumbers": [4, 8],
               "km": 9.65
             },
             {
               "id": "belegis-centar",
               "town": "Belegiš",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 10.41
             },
             {
               "id": "belegis-izlaz",
               "town": "Belegiš",
               "name": "Izlaz",
+              "busLineNumbers": [4, 8],
               "km": 11.18
             },
             {
               "id": "surduk-ulaz",
               "town": "Surduk",
               "name": "Ulaz",
+              "busLineNumbers": [4, 8],
               "km": 16.13
             },
             {
               "id": "surduk-centar",
               "town": "Surduk",
               "name": "Centar",
+              "busLineNumbers": [4, 8],
               "km": 17.09
             },
             {
               "id": "surduk-cincorija",
               "town": "Surduk",
               "name": "Cincorija",
+              "busLineNumbers": [4, 8],
               "km": 18.89
             },
             {
               "id": "surduk-okretnica",
               "town": "Surduk",
               "name": "Okretnica",
+              "busLineNumbers": [4, 8],
               "km": 20.19
             }
           ],
