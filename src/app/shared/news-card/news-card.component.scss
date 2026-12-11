@@ -14,6 +14,15 @@
     background-color: var(--surface-page);
     box-shadow: var(--shadow-card);
     text-decoration: none;
+    transition: background-color 250ms ease-in-out;
+
+    &:hover {
+        background-color: var(--surface-default);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 
     &__image {
         flex-shrink: 0;
