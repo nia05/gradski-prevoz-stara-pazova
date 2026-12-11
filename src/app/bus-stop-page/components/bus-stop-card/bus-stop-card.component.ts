@@ -15,4 +15,8 @@ export class BusStopCardComponent {
 
   protected readonly iconPath = IconPath;
   protected readonly busLineColors = BUS_LINE_COLORS;
+
+  protected closeBusStopCard(): void {
+    this.closeCard.emit();
+  }
 }
