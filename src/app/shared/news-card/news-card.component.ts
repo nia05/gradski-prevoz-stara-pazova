@@ -19,5 +19,7 @@ export class NewsCardComponent {
   readonly newsImage = input.required<string>();
 
   protected readonly newsDateFormat = NEWS_DATE_FORMAT;
-  protected readonly newsLink = computed(() => getNewsLink(this.newsId()));
+  protected readonly newsLink = computed(
+    () => getNewsLink(this.newsId())
+  );
 }

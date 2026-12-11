@@ -12,7 +12,11 @@ export class DayTabsComponent {
   readonly selectedDayType = model.required<DayType>();
 
   protected readonly dayTabs = DAY_TABS;
-  protected readonly selectedDayTabPosition = computed(() => this.dayTabs.findIndex(dayTab => dayTab.dayType === this.selectedDayType()));
+  protected readonly selectedDayTabPosition = computed(
+    () => this.dayTabs.findIndex(
+      dayTab => dayTab.dayType === this.selectedDayType()
+    )
+  );
 
   protected selectDayType(dayType: DayType): void {
     this.selectedDayType.set(dayType);

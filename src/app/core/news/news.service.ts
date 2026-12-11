@@ -10,5 +10,7 @@ export class NewsService {
     defaultValue: EMPTY_NEWS_RESPONSE
   });
 
-  readonly newsList = computed(() => this.newsResource.value().news);
+  readonly newsList = computed(
+    () => this.newsResource.value().news
+  );
 }

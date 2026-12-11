@@ -17,5 +17,7 @@ export class NewsSectionComponent {
 
   protected readonly newsListLink = NEWS_LIST_LINK;
 
-  protected readonly homePageNews = computed(() => this.newsList().slice(0, NEWS_COUNT_ON_HOME_PAGE));
+  protected readonly homePageNews = computed(
+    () => this.newsList().slice(0, NEWS_COUNT_ON_HOME_PAGE)
+  );
 }

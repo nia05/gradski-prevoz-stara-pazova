@@ -18,21 +18,31 @@ export class BusStopSearchComponent {
   protected readonly iconPath = IconPath;
   protected readonly searchTerm = signal('');
 
-  private readonly trimmedLowercaseSearchTerm = computed(() => this.searchTerm().trim().toLowerCase());
+  private readonly trimmedLowercaseSearchTerm = computed(
+    () => this.searchTerm().trim().toLowerCase()
+  );
 
-  protected readonly matchingBusStops = computed(() => {
-    const searchTerm = this.trimmedLowercaseSearchTerm();
-    if (!searchTerm) {
-      return [];
+  protected readonly matchingBusStops = computed(
+    () => {
+      const searchTerm = this.trimmedLowercaseSearchTerm();
+      if (!searchTerm) {
+        return [];
+      }
+      return this.busStops().filter(
+        (busStop, index, busStops) => busStop.name.toLowerCase().includes(searchTerm) && busStops.findIndex(
+          listedBusStop => listedBusStop.id === busStop.id
+        ) === index
+      );
     }
-    return this.busStops().filter((busStop, index, busStops) =>
-      busStop.name.toLowerCase().includes(searchTerm) && busStops.findIndex(listedBusStop => listedBusStop.id === busStop.id) === index
-    );
-  });
+  );
 
-  protected readonly hasInvalidCharacters = computed(() => !BUS_STOP_NAME_CHARACTERS.test(this.searchTerm()));
+  protected readonly hasInvalidCharacters = computed(
+    () => !BUS_STOP_NAME_CHARACTERS.test(this.searchTerm())
+  );
 
-  protected readonly hasNoMatches = computed(() => this.trimmedLowercaseSearchTerm() !== '' && this.matchingBusStops().length === 0);
+  protected readonly hasNoMatches = computed(
+    () => this.trimmedLowercaseSearchTerm() !== '' && this.matchingBusStops().length === 0
+  );
 
   protected highlightSearchTerm(busStopName: string): HighlightedBusStopName {
     const searchTerm = this.trimmedLowercaseSearchTerm();

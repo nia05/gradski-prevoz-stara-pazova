@@ -10,5 +10,7 @@ export class BusLinesService {
     defaultValue: EMPTY_BUS_LINES_RESPONSE
   });
 
-  readonly busLines = computed(() => this.busLinesResource.value().lines);
+  readonly busLines = computed(
+    () => this.busLinesResource.value().lines
+  );
 }

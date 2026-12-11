@@ -22,16 +22,22 @@ export class BusStopTimetableFormComponent {
   protected readonly selectedDirection = signal<Direction | null>(null);
   protected readonly selectedBusStop = signal<BusStop | null>(null);
 
-  protected readonly canChangeDirection = computed(() => (this.selectedBusLine()?.directions.length ?? 0) > 1);
+  protected readonly canChangeDirection = computed(
+    () => (this.selectedBusLine()?.directions.length ?? 0) > 1
+  );
 
   protected selectBusLine(busLine: BusLine): void {
     this.selectedBusLine.set(busLine);
-    this.selectedDirection.set(busLine.directions.find(direction => direction.code === DirectionCode.A) ?? null);
+    this.selectedDirection.set(busLine.directions.find(
+      direction => direction.code === DirectionCode.A
+    ) ?? null);
     this.selectedBusStop.set(null);
   }
 
   protected changeDirection(): void {
-    const oppositeDirection = this.selectedBusLine()!.directions.find(direction => direction !== this.selectedDirection())!;
+    const oppositeDirection = this.selectedBusLine()!.directions.find(
+      direction => direction !== this.selectedDirection()
+    )!;
     const selectedBusStop = this.selectedBusStop();
     const sameBusStopInOppositeDirection = oppositeDirection.busStops.find(
       busStop => busStop.name === selectedBusStop?.name && busStop.town === selectedBusStop?.town

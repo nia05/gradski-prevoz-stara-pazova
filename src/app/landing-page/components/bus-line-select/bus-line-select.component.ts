@@ -18,7 +18,9 @@ export class BusLineSelectComponent {
   protected readonly busLineColors = BUS_LINE_COLORS;
 
   protected selectBusLine(busLineNumber: number): void {
-    const chosenBusLine = this.busLines().find(busLine => busLine.number === busLineNumber);
+    const chosenBusLine = this.busLines().find(
+      busLine => busLine.number === busLineNumber
+    );
     this.busLineChange.emit(chosenBusLine!);
   }
 }
