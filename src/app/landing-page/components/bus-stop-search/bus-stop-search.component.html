@@ -9,10 +9,10 @@
                     {{ busStop.name }}
                 </span>
                 <span class="bus-stop-search__selected-town">
-                    {{ busStop.town }}
+                    {{ busStop.town }}@if (busStop.towards) { · {{ busStop.towards }} }
                 </span>
             </span>
-            <button class="bus-stop-search__clear" type="button" aria-label="Obriši stajalište" (click)="clearBasStop()">
+            <button class="bus-stop-search__clear" type="button" aria-label="Obriši stajalište" (click)="clearBusStop()">
                 <img [src]="iconPath.Clear" alt="">
             </button>
         </div>
@@ -32,7 +32,7 @@
                 (input)="searchTerm.set(searchInput.value)"
             >
             @if (searchTerm()) {
-                <button class="bus-stop-search__clear" type="button" aria-label="Obriši unos" (click)="clearBasStop()">
+                <button class="bus-stop-search__clear" type="button" aria-label="Obriši unos" (click)="clearBusStop()">
                     <img [src]="iconPath.Clear" alt="">
                 </button>
             }
@@ -60,13 +60,9 @@
                         <button class="bus-stop-search__suggestion" type="button" (click)="selectBusStop(busStop)">
                             <img [src]="iconPath.Pin" alt="">
                             <span class="bus-stop-search__suggestion-text">
-                                <span class="bus-stop-search__suggestion-name">
-                                    {{ busStopName.before }}
-                                    <strong>{{ busStopName.match }}</strong>
-                                    {{ busStopName.after }}
-                                </span>
+                                <span class="bus-stop-search__suggestion-name">{{ busStopName.before }}<strong>{{ busStopName.match }}</strong>{{ busStopName.after }}</span>
                                 <span class="bus-stop-search__suggestion-town">
-                                    {{ busStop.town }}
+                                    {{ busStop.town }}@if (busStop.towards) { · {{ busStop.towards }} }
                                 </span>
                             </span>
                         </button>

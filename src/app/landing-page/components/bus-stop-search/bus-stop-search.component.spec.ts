@@ -21,6 +21,7 @@ describe('BusStopSearchComponent', () => {
     component = fixture.componentInstance;
     fixture.componentRef.setInput('busLineNumber', 1);
     fixture.componentRef.setInput('busStops', [busStationBusStop, dunavExitBusStop, elektrometalExitBusStop]);
+    fixture.componentRef.setInput('selectedBusStop', null);
     fixture.detectChanges();
   });
 
@@ -52,20 +53,18 @@ describe('BusStopSearchComponent', () => {
     expect(getTexts('.bus-stop-search__error')).toEqual(['Naziv stajališta može da sadrži samo slova i brojeve.']);
   });
 
-  it('emits the chosen bus stop', () => {
-    spyOn(component.busStopChange, 'emit');
-    typeSearchTerm('AS');
-    fixture.nativeElement.querySelector('.bus-stop-search__suggestion').click();
-    expect(component.busStopChange.emit).toHaveBeenCalledWith(busStationBusStop);
-  });
-
-  it('shows the selected bus stop and clears it', () => {
-    spyOn(component.busStopChange, 'emit');
+  it('selects the chosen bus stop and shows it', () => {
     typeSearchTerm('AS');
     fixture.nativeElement.querySelector('.bus-stop-search__suggestion').click();
     fixture.detectChanges();
+    expect(component.selectedBusStop()).toEqual(busStationBusStop);
     expect(getTexts('.bus-stop-search__selected-name')).toEqual([busStationBusStop.name]);
+  });
+
+  it('clears the selected bus stop', () => {
+    fixture.componentRef.setInput('selectedBusStop', busStationBusStop);
+    fixture.detectChanges();
     fixture.nativeElement.querySelector('.bus-stop-search__clear').click();
-    expect(component.busStopChange.emit).toHaveBeenCalledWith(null);
+    expect(component.selectedBusStop()).toBeNull();
   });
 });

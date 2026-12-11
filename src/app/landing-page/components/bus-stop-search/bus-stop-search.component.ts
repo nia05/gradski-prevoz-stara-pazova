@@ -1,4 +1,4 @@
-import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
+import { Component, computed, input, model, signal } from '@angular/core';
 
 import { BusStop } from '../../../core/bus-lines/bus-lines.model';
 import { IconPath } from '../../../shared/icon-path.model';
@@ -13,14 +13,10 @@ import { BUS_STOP_NAME_CHARACTERS } from './bus-stop-search.constants';
 export class BusStopSearchComponent {
   readonly busLineNumber = input.required<number>();
   readonly busStops = input.required<BusStop[]>();
-  readonly busStopChange = output<BusStop | null>();
+  readonly selectedBusStop = model.required<BusStop | null>();
 
   protected readonly iconPath = IconPath;
   protected readonly searchTerm = signal('');
-  protected readonly selectedBusStop = linkedSignal<BusStop[], BusStop | null>({
-    source: this.busStops,
-    computation: () => null
-  });
 
   private readonly trimmedLowercaseSearchTerm = computed(() => this.searchTerm().trim().toLowerCase());
 
@@ -52,12 +48,10 @@ export class BusStopSearchComponent {
   protected selectBusStop(busStop: BusStop): void {
     this.searchTerm.set('');
     this.selectedBusStop.set(busStop);
-    this.busStopChange.emit(busStop);
   }
 
-  protected clearBasStop(): void {
+  protected clearBusStop(): void {
     this.searchTerm.set('');
     this.selectedBusStop.set(null);
-    this.busStopChange.emit(null);
   }
 }
