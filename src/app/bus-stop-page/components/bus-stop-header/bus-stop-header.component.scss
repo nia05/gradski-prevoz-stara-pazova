@@ -1,0 +1,72 @@
+@use '../../../../styles/typography';
+
+.bus-stop-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    border: 0.0625rem solid var(--border-secondary);
+    border-radius: var(--radius-16);
+    background-color: var(--surface-secondary);
+
+    &__top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    &__title {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+
+    &__location {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: var(--radius-32);
+        background-color: var(--surface-secondary-2);
+    }
+
+    &__name {
+        @include typography.heading-h4;
+        color: var(--text-headings);
+    }
+
+    &__bus-line {
+        @include typography.heading-h6;
+        color: var(--text-caption);
+    }
+}
+
+.next-departure {
+    &__label {
+        @include typography.body-s;
+        color: var(--text-caption);
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    &__time {
+        @include typography.display-l;
+        color: var(--text-headings);
+    }
+
+    &__countdown {
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-8);
+        background-color: var(--surface-notification);
+        @include typography.body-m;
+        color: var(--text-notification);
+    }
+}

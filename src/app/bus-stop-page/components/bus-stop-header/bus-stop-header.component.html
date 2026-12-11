@@ -1,0 +1,41 @@
+<section class="bus-stop-header" aria-labelledby="bus-stop-name">
+    <div class="bus-stop-header__top">
+        <div class="bus-stop-header__title">
+            <h1 class="bus-stop-header__name" id="bus-stop-name">
+                {{ busStopName() }}
+            </h1>
+            <p class="bus-stop-header__bus-line">
+                Linija {{ busLineNumber() }}
+            </p>
+        </div>
+        <button
+            class="bus-stop-header__location"
+            type="button"
+            aria-label="Prikaži detalje stajališta"
+            (click)="openBusStopCard()">
+            <img [src]="iconPath.Location" alt="Lokacija stajališta">
+        </button>
+    </div>
+
+    @if (nextDeparture(); as nextDeparture) {
+        <div class="next-departure">
+            <p class="next-departure__label">
+                Sledeći polazak
+            </p>
+            <p class="next-departure__row">
+                <span class="next-departure__time">
+                    {{ nextDeparture.time }}
+                </span>
+                <span class="next-departure__countdown">
+                    za {{ nextDeparture.minutesLeft }} min
+                </span>
+            </p>
+        </div>
+    }
+
+    @if (canChangeDirection()) {
+        <app-direction-toggle 
+            [directionName]="directionName()" 
+            (directionChange)="changeDirection()" />
+    }
+</section>
