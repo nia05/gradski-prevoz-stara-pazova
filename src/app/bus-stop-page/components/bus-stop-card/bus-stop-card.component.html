@@ -1,0 +1,47 @@
+<div class="bus-stop-card">
+    <div class="bus-stop-card__header">
+        <h2 class="bus-stop-card__name">{{ busStop().name }}</h2>
+        <button class="bus-stop-card__close" type="button" aria-label="Zatvori" (click)="closeCard.emit()">
+            <img [src]="iconPath.Close" alt="Zatvori prozor">
+        </button>
+    </div>
+
+    @if (busStop().photo; as photo) {
+        <img class="bus-stop-card__photo" [src]="photo" [alt]="'Stajalište ' + busStop().name">
+    } @else {
+        <div class="bus-stop-card__no-photo">
+            <img class="bus-stop-card__no-photo-illustration" [src]="iconPath.NoBusStopPhoto" alt]="'Stajalište ' + busStop().name">
+        </div>
+    }
+
+    @if (busStop().address; as address) {
+        <div class="bus-stop-card__address">
+            <img [src]="iconPath.Pin" alt="Lokacija">
+            <p class="bus-stop-card__address-text">
+                <span class="bus-stop-card__address-label">Adresa</span>
+                <span class="bus-stop-card__street">{{ address }}</span>
+                <span class="bus-stop-card__town">{{ busStop().town }}</span>
+            </p>
+        </div>
+    }
+
+    <hr class="bus-stop-card__divider">
+
+    <div class="bus-stop-card__bus-lines">
+        <p class="bus-stop-card__bus-lines-label">Linije koje prolaze kroz stajalište</p>
+        <ul class="bus-stop-card__badges">
+            @for (busLineNumber of busStop().busLineNumbers; track busLineNumber) {
+                <li>
+                    <span
+                        class="bus-stop-card__badge"
+                        role="img"
+                        [style.background-color]="busLineColors[busLineNumber]"
+                        [attr.aria-label]="'Linija ' + busLineNumber"
+                    >
+                        {{ busLineNumber }}
+                    </span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
