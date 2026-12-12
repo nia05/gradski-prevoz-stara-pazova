@@ -1,0 +1,60 @@
+<main class="news-page">
+    <a class="news-page__back-link" [routerLink]="homeLink">
+        <img [src]="iconPath.ArrowBack" alt="Strelica nazad">
+        Nazad na početnu stranu
+    </a>
+
+    <h1 class="news-page__title">
+        Vesti
+    </h1>
+
+    <ul class="news-page__list">
+        @for (news of pageNews(); track news.id) {
+            <li>
+                <app-news-card
+                    [newsId]="news.id"
+                    [newsTitle]="news.title"
+                    [newsSummary]="news.summary"
+                    [newsDate]="news.date"
+                    [newsImage]="news.image"
+                />
+            </li>
+        }
+    </ul>
+
+    @if (pageCount() > 1) {
+        <nav aria-label="Stranice vesti">
+            <ul class="pagination">
+                @for (page of paginationPages(); track page.number) {
+                    @if (page.isAfterSkippedPages) {
+                        <li class="pagination__skipped-pages">
+                            …
+                        </li>
+                    }
+                    <li>
+                        <a
+                            class="pagination__page"
+                            [class.pagination__page--current]="page.isCurrent"
+                            [attr.aria-current]="page.isCurrent ? 'page' : null"
+                            [attr.aria-label]="'Strana ' + page.number"
+                            [routerLink]="newsListLink"
+                            [queryParams]="page.queryParams">
+                            {{ page.number }}
+                        </a>
+                    </li>
+                }
+                @if (hasNextPage()) {
+                    <li>
+                        <a
+                            class="pagination__page"
+                            aria-label="Sledeća strana"
+                            [routerLink]="newsListLink"
+                            [queryParams]="nextPageQueryParams()">
+                            <img [src]="iconPath.ChevronNext" alt="Strelica napred">
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</main>

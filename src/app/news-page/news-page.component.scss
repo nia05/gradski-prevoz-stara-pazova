@@ -1,0 +1,60 @@
+@use '../../styles/typography';
+@use '../../styles/back-link';
+@use '../../styles/news-list';
+
+.news-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+
+    &__back-link {
+        @include back-link.back-link;
+    }
+
+    &__title {
+        @include typography.heading-h4;
+        color: var(--text-headings);
+    }
+
+    &__list {
+        @include news-list.news-list;
+    }
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+
+    &__page,
+    &__skipped-pages {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: var(--radius-24);
+        @include typography.body-m;
+    }
+
+    &__page {
+        color: var(--text-body);
+        text-decoration: none;
+
+        &--current {
+            background-color: var(--surface-secondary-2);
+            color: var(--text-headings);
+        }
+    }
+
+    &__previous-icon {
+        rotate: 180deg;
+    }
+
+    &__skipped-pages {
+        color: var(--text-caption);
+    }
+}
