@@ -42,13 +42,14 @@ describe('NewsPageComponent', () => {
   it('shows ten news on the first page with a link to the next page', () => {
     expect(getTexts('.news-card__title').length).toBe(10);
     expect(getTexts('.pagination__page')).toEqual(['1', '2', '']);
+    expect(fixture.nativeElement.querySelector('[aria-label="Prethodna strana"]')).toBeNull();
     expect(getTexts('.pagination__page--current')).toEqual(['1']);
   });
 
-  it('shows the remaining news on the second page without a next page link', async () => {
+  it('shows the remaining news on the second page with a previous page link and without a next page link', async () => {
     await showPage('2');
 
     expect(getTexts('.news-card__title')).toEqual([lastNews.title]);
-    expect(getTexts('.pagination__page')).toEqual(['1', '2']);
+    expect(getTexts('.pagination__page')).toEqual(['', '1', '2']);
   });
 });
