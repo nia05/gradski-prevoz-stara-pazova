@@ -4,6 +4,7 @@ export enum IconPath {
   Bus = 'icons/bus.svg',
   BusWhite = 'icons/bus-white.svg',
   ChevronDown = 'icons/chevron-down.svg',
+  ChevronNext = 'icons/chevron-next.svg',
   Clear = 'icons/clear.svg',
   Close = 'icons/close.svg',
   LineNetwork = 'icons/line-network.svg',

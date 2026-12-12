@@ -1,0 +1,1 @@
+export const VISIBLE_PAGES_ON_EACH_SIDE = 2;
