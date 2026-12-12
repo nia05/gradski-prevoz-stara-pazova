@@ -7,6 +7,7 @@ export const HOME_PATH = '';
 export const BUS_LINE_PATH = 'linija';
 export const BUS_STOP_PATH = `${BUS_LINE_PATH}/:busLineNumber/:directionCode/:busStopId`;
 export const NEWS_PATH = 'vesti';
+export const NEWS_PAGE_QUERY_PARAM = 'strana';
 export const UNKNOWN_PATH = '**';
 
 export const HOME_LINK: RouteLink = [ROOT_PATH, HOME_PATH];
