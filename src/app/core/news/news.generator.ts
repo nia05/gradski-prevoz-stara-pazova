@@ -9,6 +9,7 @@ export function createNews(news: Partial<News> = {}): News {
       date: '2026-08-02',
       image: 'images/news/novi-autobusi.jpg',
       imageAlt: 'Novi plavi autobusi parkirani na parkingu',
+      imageSource: 'RTV Stara Pazova',
       source: { name: 'RTV Stara Pazova', url: 'https://www.rtvstarapazova.rs/sr/vest.php?id=22342' },
       content: [
         {

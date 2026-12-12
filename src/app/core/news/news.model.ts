@@ -32,6 +32,7 @@ export interface News {
   date: string;
   image: string;
   imageAlt: string;
+  imageSource: string;
   source: NewsSource;
   content: NewsContent[];
 }
