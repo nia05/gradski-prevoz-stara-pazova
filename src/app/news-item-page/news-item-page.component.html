@@ -1,0 +1,54 @@
+<main class="news-item-page">
+    <a class="news-item-page__back-link" [routerLink]="newsListLink">
+        <img [src]="iconPath.ArrowBack" alt="Strelica nazad">
+        Sve vesti
+    </a>
+
+    @if (news(); as news) {
+        <article class="news-item-page__article">
+            <div class="news-item-page__heading">
+                <time class="news-item-page__date" [attr.datetime]="news.date">
+                    {{ news.date | date: newsDateFormat }}
+                </time>
+                <h1 class="news-item-page__title">
+                    {{ news.title }}
+                </h1>
+            </div>
+
+            <div class="news-item-page__photo">
+                <img class="news-item-page__image" [src]="news.image" [alt]="news.imageAlt">
+                <span class="news-item-page__image-source">
+                    Foto: {{ news.imageSource }}
+                </span>
+            </div>
+
+            <div class="news-item-page__content">
+                @for (content of news.content; track $index) {
+                    @switch (content.type) {
+                        @case (newsContentType.Paragraph) {
+                            <p> {{ content.text }} </p>
+                        }
+                        @case (newsContentType.Links) {
+                            <ul class="news-item-page__links">
+                                @for (link of content.links; track link.url) {
+                                    <li>
+                                        <a class="news-item-page__link" [href]="link.url" target="_blank" rel="noopener">
+                                            {{ link.text }}
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    }
+                }
+            </div>
+
+            <p class="news-item-page__source">
+                Izvor:
+                <a class="news-item-page__link" [href]="news.source.url" target="_blank" rel="noopener">
+                    {{ news.source.name }}
+                </a>
+            </p>
+        </article>
+    }
+</main>
