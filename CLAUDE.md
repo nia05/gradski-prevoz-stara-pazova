@@ -6,7 +6,12 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
 
 - `gradski-prevoz-stara-pazova/`: the Angular 19 app (run all npm/ng commands from here)
   - `public/data/timetable.json`: all timetable data, served at `/data/timetable.json`
+  - `public/icons/`: SVG icons exported from Figma
   - `src/app/`: application code
+    - `app.component.*`: app shell (header, `<router-outlet>`, footer), shared by all pages
+    - `home-page/`: home page with the two-step stepper; `step-header/` is the shared step title + progress bar
+    - `departures-page/`: departures screen at `/polasci` (placeholder, not built yet)
+    - `timetable/`: data model, `TimetableService` (loads `timetable.json`) and `line-presentation.ts`
 - `CLAUDE.md`, `README.md`: at the repository root
 
 ## Commands (inside `gradski-prevoz-stara-pazova/`)
@@ -19,13 +24,37 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
 
 - **Code, data, comments, commit messages and docs: English.**
 - **UI text the user sees: Serbian (Latin script).** Example: "Sledeći polazak", "Radni dan", "Subota", "Nedelja i praznici".
-- Proper names (stop names, places, operator) stay exactly as in the source timetables, e.g. "Kuća fudbala - d".
+- Proper names (stop names, places, operator) stay as in the source timetables. The only change in the UI: the road-side suffix `- d` / `- l` is hidden ("Kuća fudbala - d" is shown as "Kuća fudbala").
 
-## Features (scope)
+## Screens (from Figma)
 
-1. **Lines and timetables**: pick a line → direction → day type → list of departures, with times per stop.
-2. **Next departure from a stop**: pick a stop, see the next buses across all lines that serve it.
+| Screen | Route | Status |
+|---|---|---|
+| Home page with stepper | `/` | built |
+| Departures from a stop | `/polasci` | placeholder (empty page) |
+| Line network (map per line) | – | not built |
+| Transport notices | – | not built |
 
+### Home page stepper (2 steps)
+
+1. **Izaberi liniju**: list of the 8 lines (coloured number badge, title, optional subtitle). Tapping a line goes to step 2.
+2. **Smer i stajalište**:
+   - Back button returns to step 1 and clears the stop.
+   - Direction switch with two options (e.g. "Prema Novoj Pazovi" / "Prema Staroj Pazovi"). Hidden for circular lines 6 and 7, which have one direction.
+   - Stop search field: typing shows matching stops of the selected line and direction; picking one fills the field. Changing the direction clears the stop.
+   - "Prikaži polaske" is disabled until a stop is picked. Then it opens `/polasci?line=&direction=&place=&stop=`.
+- Progress: "Korak X od 2" plus two bars under the title.
+- Below the stepper: cards "Mreža linija" and "Obaveštenja o prevozu". They have no links yet; their screens are not built.
+
+### Stop options in the search
+
+- One option per `place` + stop name, with the road-side suffix removed, so both road sides of a stop are one option.
+- Each suggestion shows the stop name on the left and its place on the right (smaller text). The picked stop shows the same way inside the field.
+- The `stop` query parameter is the name without the suffix.
+
+### Line presentation
+
+`timetable/line-presentation.ts` holds UI text per line: title, optional subtitle and direction labels (Serbian). Line colours are CSS variables `--color-line-1` … `--color-line-8` in `src/styles.scss`. Timetable data itself stays in `timetable.json`.
 
 ### Day type
 
@@ -54,13 +83,35 @@ lines[] → { number, name, type ("city" | "suburban"), registrationDate, decisi
 ## Tech and conventions
 
 - Angular 19, standalone components, signals, built-in control flow (`@if`, `@for`).
-- Styling: plain SCSS with CSS custom properties (design tokens for colours, spacing, typography) in `src/styles.scss`. No UI library, no Tailwind.
+- Styling: plain SCSS with CSS custom properties (design tokens for colours, spacing, radius, shadow) in `src/styles.scss`. They mirror the Figma variables under English names (e.g. Figma `boja/tamnoplava` → `--color-navy`). No UI library, no Tailwind.
+- Font: Source Sans 3 (Google Fonts, linked in `src/index.html`).
 - Mobile first: design for ~360–430 px width, then scale up.
 - Accessibility: semantic HTML, visible focus, sufficient contrast, touch targets ≥ 44 px.
 
+## When something is unclear
+
+Always ask. If a requirement, design detail, data question or naming choice is unclear or could be read in more than one way, ask before writing code. Do not guess or fill gaps with assumptions.
+
+## Code principles
+
+- **Keep it simple.** Write the simplest code that solves the current need. No overengineering: no abstractions, generic helpers, layers or configuration "for later". Add them only when there is a real, present reason.
+- **No unused code.** Don't add properties, methods, variables, inputs, imports, CSS classes, files or parameters that nothing uses. Every piece of code must be used somewhere. When a change makes something unused, delete it in the same change. No commented-out code.
+- **DRY (Don't Repeat Yourself).** Don't duplicate logic, markup or styles. When the same thing appears a second time, extract it into a shared function, component or CSS variable. Don't abstract code that only looks similar but means something different.
+- **Readability first.** Code should read top to bottom without needing comments to explain it. Prefer small, focused functions and components and plain control flow over clever one-liners.
+- **Descriptive names.** Every name (property, method, variable, component, file) must say what it is or does, so its purpose is clear without reading the implementation.
+  - Good: `selectedLine`, `nextDepartureFromStop()`, `departuresForDayType`, `isCircularLine`
+  - Bad: `data`, `item`, `val`, `handle()`, `process()`, `x`, `tmp`, `flag`
+  - Booleans start with `is`, `has` or `can` (`isPastDeparture`, `hasConnection`).
+  - Methods start with a verb (`loadTimetable()`, `selectDirection()`).
+  - No abbreviations except well-known ones (`id`, `url`).
+
 ## Design
 
-Screens are designed in Figma and the code follows the Figma design. The Figma link is not added yet; ask for it before building a screen from the design.
+All design lives in Figma: screens, components, states and visual style. Figma is the single source of truth, and the code follows it.
+
+- Do not create designs anywhere else (no mockups, canvases or prototypes outside Figma). Design work is done in Figma.
+- The Figma link is intentionally not stored in this file. Ask the user for it before building or changing a screen.
+- If the code and Figma disagree, ask which one is correct instead of guessing.
 
 ## Deployment
 
