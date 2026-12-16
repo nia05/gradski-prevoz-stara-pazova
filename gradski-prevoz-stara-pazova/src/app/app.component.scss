@@ -1,0 +1,33 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header,
+.app-footer {
+  padding: var(--space-16) var(--space-24);
+  background: var(--color-navy);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.app-name {
+  font-weight: 700;
+  color: var(--color-text-on-dark);
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.app-footer {
+  color: var(--color-text-footer);
+}
