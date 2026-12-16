@@ -1,0 +1,16 @@
+<div class="step-title-row">
+  @if (!isFirstStep()) {
+    <button type="button" class="back-button" (click)="backRequested.emit()">
+      <img src="icons/arrow-back.svg" width="20" height="20" alt="Nazad">
+    </button>
+  }
+  <div class="step-texts">
+    <p class="step-counter">Korak {{ currentStepNumber() }} od {{ totalSteps }}</p>
+    <h2 class="step-title">{{ title() }}</h2>
+  </div>
+</div>
+
+<div class="step-progress" aria-hidden="true">
+  <div class="step-progress-segment is-completed"></div>
+  <div class="step-progress-segment" [class.is-completed]="!isFirstStep()"></div>
+</div>
