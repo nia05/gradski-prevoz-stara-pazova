@@ -1,0 +1,54 @@
+<div class="bus-stop-field">
+  <label class="field-label" for="bus-stop-search">Stajalište</label>
+  <div class="bus-stop-input-box" [class.is-invalid]="isSearchTextUnknownBusStop()">
+    <img [src]="icons.locationPin.url" [alt]="icons.locationPin.alt" width="20" height="20">
+    <input
+      #busStopSearchInput
+      id="bus-stop-search"
+      type="text"
+      class="bus-stop-input"
+      placeholder="Upiši naziv stajališta"
+      autocomplete="off"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls="bus-stop-suggestions"
+      [attr.aria-invalid]="isSearchTextUnknownBusStop() || null"
+      aria-describedby="bus-stop-error"
+      [attr.aria-expanded]="busStopSuggestions().length > 0"
+      [attr.aria-activedescendant]="highlightedSuggestionId()"
+      [value]="searchText()"
+      (input)="updateSearchText(busStopSearchInput.value)"
+      (keydown)="navigateBusStopSuggestionsWithKeyboard($event)"
+    >
+    @if (selectedBusStop(); as selectedBusStop) {
+      <span class="bus-stop-place">{{ selectedBusStop.place }}</span>
+    }
+    @if (searchText()) {
+      <button type="button" class="clear-bus-stop-button" (click)="updateSearchText('')">
+        <img [src]="icons.clear.url" [alt]="icons.clear.alt" width="20" height="20">
+      </button>
+    }
+  </div>
+
+  @if (isSearchTextUnknownBusStop()) {
+    <p class="bus-stop-error" id="bus-stop-error" role="alert">Ne postoji stajalište sa tim nazivom.</p>
+  }
+
+  @if (busStopSuggestions().length) {
+    <ul class="bus-stop-suggestions" id="bus-stop-suggestions" role="listbox" aria-label="Predlozi stajališta">
+      @for (busStopOption of busStopSuggestions(); track busStopOption.place + busStopOption.name; let suggestionIndex = $index) {
+        <li
+          role="option"
+          class="bus-stop-suggestion"
+          [id]="createSuggestionId(suggestionIndex)"
+          [class.is-highlighted]="suggestionIndex === highlightedSuggestionIndex()"
+          [attr.aria-selected]="suggestionIndex === highlightedSuggestionIndex()"
+          (click)="selectBusStop(busStopOption)"
+        >
+          <span>{{ busStopOption.displayName }}</span>
+          <span class="bus-stop-place">{{ busStopOption.place }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>
