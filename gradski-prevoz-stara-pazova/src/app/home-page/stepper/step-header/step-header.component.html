@@ -1,12 +1,12 @@
 <div class="step-title-row">
   @if (!isFirstStep()) {
     <button type="button" class="back-button" (click)="backRequested.emit()">
-      <img src="icons/arrow-back.svg" width="20" height="20" alt="Nazad">
+      <img [src]="icons.arrowBack.url" [alt]="icons.arrowBack.alt" width="20" height="20">
     </button>
   }
   <div class="step-texts">
-    <p class="step-counter">Korak {{ currentStepNumber() }} od {{ totalSteps }}</p>
-    <h2 class="step-title">{{ title() }}</h2>
+    <p class="step-counter">Korak {{ currentStep().number }} od {{ totalSteps }}</p>
+    <h2 class="step-title">{{ currentStep().title }}</h2>
   </div>
 </div>
 
