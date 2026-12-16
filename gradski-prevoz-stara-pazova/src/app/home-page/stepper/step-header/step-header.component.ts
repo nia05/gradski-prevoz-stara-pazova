@@ -1,11 +1,13 @@
 import { Component, computed, input, output } from '@angular/core';
+import { ICONS } from '../../../icons';
 
-export const STEP_NUMBER = {
-  lineSelection: 1,
-  directionAndStop: 2,
+export const STEPS = {
+  lineSelection: { number: 1, title: 'Izaberi liniju' },
+  directionAndBusStop: { number: 2, title: 'Smer i stajalište' },
+  busStop: { number: 2, title: 'Stajalište' },
 } as const;
 
-type StepNumber = (typeof STEP_NUMBER)[keyof typeof STEP_NUMBER];
+type Step = (typeof STEPS)[keyof typeof STEPS];
 
 @Component({
   selector: 'app-step-header',
@@ -13,10 +15,10 @@ type StepNumber = (typeof STEP_NUMBER)[keyof typeof STEP_NUMBER];
   styleUrl: './step-header.component.scss',
 })
 export class StepHeaderComponent {
-  readonly currentStepNumber = input.required<StepNumber>();
-  readonly title = input.required<string>();
+  readonly icons = ICONS;
+  readonly currentStep = input.required<Step>();
   readonly backRequested = output();
 
-  readonly totalSteps = STEP_NUMBER.directionAndStop;
-  readonly isFirstStep = computed(() => this.currentStepNumber() === STEP_NUMBER.lineSelection);
+  readonly totalSteps = STEPS.directionAndBusStop.number;
+  readonly isFirstStep = computed(() => this.currentStep() === STEPS.lineSelection);
 }

@@ -1,10 +1,8 @@
-:host {
+.step-header {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
-}
 
-.step-header {
   &__title-row {
     display: flex;
     align-items: flex-start;

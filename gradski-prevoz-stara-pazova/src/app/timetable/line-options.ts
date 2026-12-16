@@ -40,12 +40,12 @@ export const LINE_OPTIONS: LineOption[] = [
   },
   {
     lineNumber: 6,
-    title: 'Stara Pazova (kružna)',
+    title: 'Stara Pazova',
     subtitle: 'Kružna linija',
   },
   {
     lineNumber: 7,
-    title: 'Nova Pazova (kružna)',
+    title: 'Nova Pazova',
     subtitle: 'Kružna linija',
   },
   {

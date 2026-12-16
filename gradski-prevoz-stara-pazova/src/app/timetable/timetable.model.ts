@@ -11,16 +11,16 @@ export const DIRECTION_CODE = {
   forward: 'A',
   reverse: 'B',
   circular: 'circular',
-};
+} as const;
 
 export type DirectionCode = (typeof DIRECTION_CODE)[keyof typeof DIRECTION_CODE];
 
 export interface Direction {
   code: DirectionCode;
-  stops: Stop[];
+  stops: BusStop[];
 }
 
-export interface Stop {
+export interface BusStop {
   order: number;
   place: string;
   name: string;
