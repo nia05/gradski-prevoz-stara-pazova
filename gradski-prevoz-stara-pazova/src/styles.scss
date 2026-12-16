@@ -1,4 +1,5 @@
 @use 'styles/tokens';
+@use 'styles/mixins';
 
 * {
   box-sizing: border-box;
@@ -20,6 +21,9 @@ input {
 }
 
 button {
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
@@ -49,6 +53,32 @@ ul {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.info-card {
+  height: 228px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-24);
+
+  &__title {
+    margin: 0;
+    min-height: 48px;
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    font-weight: 600;
+  }
+
+  &__arrow {
+    @include mixins.icon-circle;
+    width: var(--size-touch-target);
+    height: var(--size-touch-target);
+    margin-top: auto;
+    align-self: flex-end;
+    box-shadow: var(--shadow-soft);
+  }
 }
 
 .field-label {
