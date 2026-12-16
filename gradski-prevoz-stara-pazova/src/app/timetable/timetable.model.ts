@@ -7,7 +7,13 @@ export interface Line {
   directions: Direction[];
 }
 
-export type DirectionCode = 'A' | 'B' | 'circular';
+export const DIRECTION_CODE = {
+  forward: 'A',
+  reverse: 'B',
+  circular: 'circular',
+};
+
+export type DirectionCode = (typeof DIRECTION_CODE)[keyof typeof DIRECTION_CODE];
 
 export interface Direction {
   code: DirectionCode;
@@ -15,6 +21,7 @@ export interface Direction {
 }
 
 export interface Stop {
+  order: number;
   place: string;
   name: string;
 }
