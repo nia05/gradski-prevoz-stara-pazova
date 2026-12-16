@@ -5,6 +5,9 @@
 }
 
 .app-name {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   font-weight: 700;
   color: var(--color-text-on-dark);
 }

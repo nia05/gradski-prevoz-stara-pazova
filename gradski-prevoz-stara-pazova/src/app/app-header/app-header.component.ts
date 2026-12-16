@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import { ICONS } from '../icons';
 
 @Component({
   selector: 'app-header',
   templateUrl: './app-header.component.html',
   styleUrl: './app-header.component.scss',
 })
-export class AppHeaderComponent {}
+export class AppHeaderComponent {
+  readonly icons = ICONS;
+}
