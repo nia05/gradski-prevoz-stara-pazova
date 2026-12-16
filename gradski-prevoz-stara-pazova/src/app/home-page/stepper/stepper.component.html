@@ -1,0 +1,65 @@
+<section class="step-panel">
+  @if (selectedLine()) {
+    <app-step-header
+      [currentStep]="secondStep()"
+      (backRequested)="selectedLine.set(null)"
+    />
+
+    @if (!isCircularLine()) {
+      <fieldset class="step-panel__direction-field">
+        <legend class="field-label">Smer</legend>
+        <div class="step-panel__direction-switch">
+          @for (directionOption of directionOptions(); track directionOption.code) {
+            <label class="step-panel__direction-option">
+              <input
+                type="radio"
+                [name]="elements.directionRadioGroupName"
+                class="visually-hidden"
+                [value]="directionOption.code"
+                [checked]="directionOption.code === selectedDirection().code"
+                (change)="selectedDirection.set(directionOption)"
+              >
+              {{ directionOption.label }}
+            </label>
+          }
+        </div>
+      </fieldset>
+    }
+
+    <app-bus-stop-search [busStops]="selectedDirectionBusStops()" [(selectedBusStop)]="selectedBusStop" />
+
+    <button
+      type="button"
+      class="step-panel__show-departures-button"
+      [disabled]="!selectedBusStop()"
+      (click)="showDepartures()"
+    >
+      Prikaži polaske
+      @if (selectedBusStop()) {
+        <img [src]="icons.arrowForward.url" [alt]="icons.arrowForward.alt" width="20" height="20">
+      } @else {
+        <img [src]="icons.arrowForwardWhite.url" [alt]="icons.arrowForwardWhite.alt" width="20" height="20">
+      }
+    </button>
+  } @else {
+    <app-step-header [currentStep]="steps.lineSelection" />
+
+    <ul class="step-panel__line-list">
+      @for (lineOption of lineOptions; track lineOption.lineNumber) {
+        <li>
+          <button type="button" class="step-panel__line-button" (click)="selectedLine.set(lineOption)">
+            <span class="step-panel__line-badge" [style.background-color]="createLineColor(lineOption.lineNumber)">
+              {{ lineOption.lineNumber }}
+            </span>
+            <span class="step-panel__line-texts">
+              <span class="step-panel__line-title">{{ lineOption.title }}</span>
+              @if (lineOption.subtitle) {
+                <span class="step-panel__line-subtitle">{{ lineOption.subtitle }}</span>
+              }
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>
