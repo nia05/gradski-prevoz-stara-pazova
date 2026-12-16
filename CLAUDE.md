@@ -8,10 +8,14 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
   - `public/data/timetable.json`: all timetable data, served at `/data/timetable.json`
   - `public/icons/`: SVG icons exported from Figma
   - `src/app/`: application code
-    - `app.component.*`: app shell (header, `<router-outlet>`, footer), shared by all pages
-    - `home-page/`: home page with the two-step stepper; `step-header/` is the shared step title + progress bar
-    - `departures-page/`: departures screen at `/polasci` (placeholder, not built yet)
-    - `timetable/`: data model, `TimetableService` (loads `timetable.json`) and `line-presentation.ts`
+    - `icons.ts`: icon paths with alt texts
+    - `app.component.*`: app shell (`<app-header>`, `<router-outlet>`, `<app-footer>`), shared by all pages
+    - `app-header/`, `app-footer/`: app header (bus icon, app name) and footer; their shared navy bar style is the global `.app-bar` class in `src/styles.scss`
+    - `home-page/`: home page (stepper + info cards)
+      - `line-network-card/`, `notices-card/`: the "Mreža linija" and "Obaveštenja o prevozu" cards; their shared card look is the global `.info-card` class in `src/styles.scss`
+      - `stepper/`: the two-step stepper (line, then direction and stop); `step-header/` is the step title + progress bar; `bus-stop-search/` is the bus stop field with suggestions (combobox)
+    - `departures-page/`: departures screen at `/polasci/:lineId/:direction/:busStopOrder` (placeholder, not built yet); `departures-route.ts` holds its path and parameter names
+    - `timetable/`: data model, `TimetableService` (loads `timetable.json`), `line-options.ts` and `bus-stop-display-names.ts`
 - `CLAUDE.md`, `README.md`: at the repository root
 
 ## Commands (inside `gradski-prevoz-stara-pazova/`)
@@ -24,14 +28,14 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
 
 - **Code, data, comments, commit messages and docs: English.**
 - **UI text the user sees: Serbian (Latin script).** Example: "Sledeći polazak", "Radni dan", "Subota", "Nedelja i praznici".
-- Proper names (stop names, places, operator) stay as in the source timetables. The only change in the UI: the road-side suffix `- d` / `- l` is hidden ("Kuća fudbala - d" is shown as "Kuća fudbala").
+- Proper names (stop names, places, operator) stay as in the source timetables. Changes in the UI only: the road-side suffix `- d` / `- l` is hidden ("Kuća fudbala - d" is shown as "Kuća fudbala"), and abbreviated stop names get clearer display names (see "Stop options in the search").
 
 ## Screens (from Figma)
 
 | Screen | Route | Status |
 |---|---|---|
 | Home page with stepper | `/` | built |
-| Departures from a stop | `/polasci` | placeholder (empty page) |
+| Departures from a stop | `/polasci/:lineId/:direction/:busStopOrder` | placeholder (empty page) |
 | Line network (map per line) | – | not built |
 | Transport notices | – | not built |
 
@@ -40,9 +44,12 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
 1. **Izaberi liniju**: list of the 8 lines (coloured number badge, title, optional subtitle). Tapping a line goes to step 2.
 2. **Smer i stajalište**:
    - Back button returns to step 1 and clears the stop.
-   - Direction switch with two options (e.g. "Prema Novoj Pazovi" / "Prema Staroj Pazovi"). Hidden for circular lines 6 and 7, which have one direction.
-   - Stop search field: typing shows matching stops of the selected line and direction; picking one fills the field. Changing the direction clears the stop.
-   - "Prikaži polaske" is disabled until a stop is picked. Then it opens `/polasci?line=&direction=&place=&stop=`.
+   - Direction switch with two options (e.g. "Prema Novoj Pazovi" / "Prema Staroj Pazovi"). It is a radio group (`fieldset` + hidden radio inputs) styled as a segmented switch. Hidden for circular lines 6 and 7, which have one direction; for them the step title is "Stajalište" instead of "Smer i stajalište".
+   - Stop search field: typing shows matching stops of the selected line and direction; picking one fills the field. It is an ARIA combobox (listbox of options): arrow keys move through suggestions, Enter picks, Escape closes the list. Only stops from `timetable.json` are accepted: a stop is picked from the list, or by typing its exact name (UI name or timetable name) when that name is unique in the direction. Text that matches no stop is an error: red field border (`--color-error`) and the message "Ne postoji stajalište sa tim nazivom." under the field (`role="alert"`, linked with `aria-describedby`), plus `aria-invalid`. This error state is not in Figma yet. Changing the direction clears the stop.
+   - "Prikaži polaske" is disabled until a stop is picked. Then it opens `/polasci/:lineId/:direction/:busStopOrder`, e.g. `/polasci/2/prema-krnjesevcima/12`:
+     - `lineId`: line number.
+     - `direction`: slug of the direction label ("Prema Krnješevcima" → `prema-krnjesevcima`); `kruzna` for circular lines.
+     - `busStopOrder`: the stop's `order` in that direction in `timetable.json` (unique, unlike names: "Centar" is in both Vojka and Krnješevci). When both road sides are one option, the first one's order is used.
 - Progress: "Korak X od 2" plus two bars under the title.
 - Below the stepper: cards "Mreža linija" and "Obaveštenja o prevozu". They have no links yet; their screens are not built.
 
@@ -50,11 +57,11 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
 
 - One option per `place` + stop name, with the road-side suffix removed, so both road sides of a stop are one option.
 - Each suggestion shows the stop name on the left and its place on the right (smaller text). The picked stop shows the same way inside the field.
-- The `stop` query parameter is the name without the suffix.
+- `timetable/bus-stop-display-names.ts` maps abbreviated stop names to clearer UI names ("Stara Pazova AS" → "Autobuska stanica", "N. Pazovi" → "Novoj Pazovi"). The UI shows the clearer name; search matches both names.
 
-### Line presentation
+### Line options
 
-`timetable/line-presentation.ts` holds UI text per line: title, optional subtitle and direction labels (Serbian). Line colours are CSS variables `--color-line-1` … `--color-line-8` in `src/styles.scss`. Timetable data itself stays in `timetable.json`.
+`timetable/line-options.ts` (`LINE_OPTIONS`) holds UI text per line: title, optional subtitle and direction labels (Serbian). Line colours are CSS variables `--color-line-1` … `--color-line-8` in `src/styles/_tokens.scss`. Timetable data itself stays in `timetable.json`.
 
 ### Day type
 
@@ -83,10 +90,13 @@ lines[] → { number, name, type ("city" | "suburban"), registrationDate, decisi
 ## Tech and conventions
 
 - Angular 19, standalone components, signals, built-in control flow (`@if`, `@for`).
-- Styling: plain SCSS with CSS custom properties (design tokens for colours, spacing, radius, shadow) in `src/styles.scss`. They mirror the Figma variables under English names (e.g. Figma `boja/tamnoplava` → `--color-navy`). No UI library, no Tailwind.
+- Styling: plain SCSS with CSS custom properties (design tokens for colours, spacing, radius, shadow, typography, sizes) in `src/styles/_tokens.scss`, loaded by `src/styles.scss` (global base styles). They mirror the Figma variables under English names (e.g. Figma `boja/tamnoplava` → `--color-navy`). No UI library, no Tailwind.
+- CSS classes follow BEM (`block__element--modifier`), one block per component (e.g. `step-panel`, `bus-stop-search`). In SCSS, write each block once and nest its elements and modifiers with `&`: `.step-panel { &__line-list { … } &--modifier { … } }`, never as separate flat rules. Don't style `:host`: the template's root element carries the block class (e.g. `<div class="home-page">`). States use `is-*` classes (`is-highlighted`, `is-invalid`). Global reusable classes (`.app-bar`, `.field-label`, `.visually-hidden`) live in `src/styles.scss`.
 - Font: Source Sans 3 (Google Fonts, linked in `src/index.html`).
 - Mobile first: design for ~360–430 px width, then scale up.
-- Accessibility: semantic HTML, visible focus, sufficient contrast, touch targets ≥ 44 px.
+- Accessibility: visible focus, sufficient contrast, touch targets ≥ 44 px.
+- Semantic HTML, always: pick the element that means what the content is (`header`, `main`, `footer`, `section` with a heading, `h1`–`h6` in order, `ul`/`ol` for lists, `button` for actions, `a` for navigation, `label` for every field, `fieldset`/`legend` for groups). Use `div` for layout boxes and `span` only for inline text. Prefer a native element over ARIA roles.
+- Every `<img>` has a descriptive `alt` text in Serbian, never `alt=""`. For an icon-only button, the icon's `alt` is the button's name (no separate `aria-label`).
 
 ## When something is unclear
 
@@ -97,7 +107,9 @@ Always ask. If a requirement, design detail, data question or naming choice is u
 - **Keep it simple.** Write the simplest code that solves the current need. No overengineering: no abstractions, generic helpers, layers or configuration "for later". Add them only when there is a real, present reason.
 - **No unused code.** Don't add properties, methods, variables, inputs, imports, CSS classes, files or parameters that nothing uses. Every piece of code must be used somewhere. When a change makes something unused, delete it in the same change. No commented-out code.
 - **DRY (Don't Repeat Yourself).** Don't duplicate logic, markup or styles. When the same thing appears a second time, extract it into a shared function, component or CSS variable. Don't abstract code that only looks similar but means something different.
-- **Readability first.** Code should read top to bottom without needing comments to explain it. Prefer small, focused functions and components and plain control flow over clever one-liners.
+  - SCSS: when the same group of declarations appears in more than one place, extract it: a `@mixin` in a shared partial under `src/styles/` (e.g. `src/styles/_mixins.scss`, used with `@use`) when components need it, or a global class in `src/styles.scss` when it is a reusable look applied in templates (like `.app-bar`). Single values go into tokens in `src/styles/_tokens.scss`.
+- **No magic strings.** A string literal that code compares against, routes to or relies on (route paths, codes such as direction codes, route parameter names, file paths, storage keys) lives in one named constant, type or enum, and every use refers to that name. Never repeat such a literal or leave its meaning unexplained. Icon paths and their alt texts live in `src/app/icons.ts` (`ICONS`). UI text passed as a value (component inputs, data that belongs together such as a step number and its title) lives in a named constant. Static UI text (labels, headings, button text, placeholders) and element ids that only the template uses (`id`, `for`, `aria-controls`) are written directly in the template.
+- **Readability first.** Code should read top to bottom without needing comments to explain it. Do not write comments in code (no `//`, no `/** */`); make the names say it instead. Prefer small, focused functions and components and plain control flow over clever one-liners.
 - **Descriptive names.** Every name (property, method, variable, component, file) must say what it is or does, so its purpose is clear without reading the implementation.
   - Good: `selectedLine`, `nextDepartureFromStop()`, `departuresForDayType`, `isCircularLine`
   - Bad: `data`, `item`, `val`, `handle()`, `process()`, `x`, `tmp`, `flag`
