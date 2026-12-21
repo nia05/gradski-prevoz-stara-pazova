@@ -1,7 +1,22 @@
-@mixin icon-circle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-card);
+@mixin clamp-lines($line-count) {
+  display: -webkit-box;
+  -webkit-line-clamp: $line-count;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin thick-border($color) {
+  border-color: $color;
+  outline: 1px solid $color;
+  outline-offset: -2px;
+}
+
+@mixin hover-and-pressed-overlay($base-color: transparent) {
+  &:hover {
+    background: linear-gradient(var(--color-surface-hover), var(--color-surface-hover)), $base-color;
+  }
+
+  &:active {
+    background: linear-gradient(var(--color-surface-pressed), var(--color-surface-pressed)), $base-color;
+  }
 }

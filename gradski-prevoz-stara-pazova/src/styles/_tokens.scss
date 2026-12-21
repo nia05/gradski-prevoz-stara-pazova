@@ -1,19 +1,22 @@
 :root {
   --color-navy: #12305a;
   --color-text-secondary: #46526a;
-  --color-text-placeholder: #5a6577;
+  --color-text-muted: #5a6577;
   --color-text-on-dark: #ffffff;
-  --color-text-footer: #c9d3e3;
   --color-surface-page: #fafafa;
   --color-surface-panel: #f1f2f4;
   --color-surface-card: #ffffff;
-  --color-surface-light-blue: #e4ecf7;
-  --color-track: #dce4f0;
+  --color-surface-hover: rgb(18 48 90 / 6%);
+  --color-surface-pressed: rgb(18 48 90 / 12%);
+  --color-track: #e2e8f2;
   --color-border-field: #7e8aa0;
   --color-border-card: #d5dce6;
+  --color-divider: #e3e8ef;
   --color-disabled: #7e8690;
   --color-error: #b3261e;
-  --gradient-primary-button: linear-gradient(to right, #f2a900, #ffd661);
+  --color-yellow: #eea90c;
+  --color-yellow-hover: #e09d0a;
+  --color-yellow-pressed: #cf9109;
 
   --color-line-1: #1f5faf;
   --color-line-2: #0e7a5f;
@@ -28,24 +31,27 @@
   --space-8: 8px;
   --space-12: 12px;
   --space-16: 16px;
+  --space-20: 20px;
   --space-24: 24px;
   --space-32: 32px;
 
   --radius-8: 8px;
-  --radius-16: 16px;
+  --radius-12: 12px;
   --radius-24: 24px;
   --radius-full: 999px;
 
-  --shadow-soft: 0 1px 2px 0 #12305a0f, 0 4px 12px 0 #12305a14;
+  --shadow-soft: 0 1px 2px 0 #12305a0f, 0 3px 6px 0 #12305a14;
+  --shadow-button: 0 1px 2px 0 #12305a14;
 
   --font-family: 'Source Sans 3', system-ui, sans-serif;
   --font-size-small: 14px;
   --font-size-body: 16px;
   --line-height-body: 24px;
-  --font-size-display: 72px;
-  --line-height-display: 64px;
+  --font-size-title: 24px;
+  --line-height-title: 32px;
 
   --size-touch-target: 44px;
-  --height-list-item: 48px;
+  --size-line-badge: 32px;
+  --size-list-item: 48px;
   --height-field: 52px;
 }
