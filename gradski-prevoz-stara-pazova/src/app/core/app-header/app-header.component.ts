@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ICONS } from '../icons';
+import { ICONS } from '../../shared/constants/icons';
 
 @Component({
   selector: 'app-header',

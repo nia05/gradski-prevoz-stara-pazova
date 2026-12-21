@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AppFooterComponent } from './app-footer/app-footer.component';
-import { AppHeaderComponent } from './app-header/app-header.component';
+import { AppFooterComponent } from './core/app-footer/app-footer.component';
+import { AppHeaderComponent } from './core/app-header/app-header.component';
 
 @Component({
   selector: 'app-root',

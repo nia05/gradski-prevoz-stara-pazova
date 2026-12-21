@@ -1,12 +1,10 @@
 import { Routes } from '@angular/router';
 import { HomePageComponent } from './home-page/home-page.component';
 import { DeparturesPageComponent } from './departures-page/departures-page.component';
-import { DEPARTURES_ROUTE_PATH } from './departures-page/departures-route';
 import { LineNetworkPageComponent } from './line-network-page/line-network-page.component';
-import { LINE_NETWORK_LINE_ROUTE_PATH, LINE_NETWORK_PATH } from './line-network-page/line-network-route';
-import { NewsPageComponent } from './news-page/news-page.component';
-import { NewsArticlePageComponent } from './news-article-page/news-article-page.component';
-import { NEWS_ARTICLE_ROUTE_PATH, NEWS_PATH } from './news-page/news-route';
+import { NewsPageComponent } from './news/news-page/news-page.component';
+import { NewsArticlePageComponent } from './news/news-article-page/news-article-page.component';
+import { DEPARTURES_ROUTE_PATH, LINE_NETWORK_LINE_ROUTE_PATH, LINE_NETWORK_PATH, NEWS_ARTICLE_ROUTE_PATH, NEWS_PATH } from './shared/constants/route-paths';
 
 export const routes: Routes = [
   { path: '', component: HomePageComponent },

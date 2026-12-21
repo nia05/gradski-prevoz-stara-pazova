@@ -5,8 +5,7 @@ import { provideRouter } from '@angular/router';
 import localeSerbianLatin from '@angular/common/locales/sr-Latn';
 
 import { routes } from './app.routes';
-
-const SERBIAN_LATIN_LOCALE_ID = 'sr-Latn';
+import { SERBIAN_LATIN_LOCALE_ID } from './shared/constants/locale';
 
 registerLocaleData(localeSerbianLatin);
 
