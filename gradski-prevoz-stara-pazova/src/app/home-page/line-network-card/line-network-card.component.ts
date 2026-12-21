@@ -1,13 +1,16 @@
 import { Component } from '@angular/core';
-import { ICONS } from '../../icons';
-import { LINE_OPTIONS } from '../../timetable/line-options';
+import { RouterLink } from '@angular/router';
+import { LINE_OPTIONS, createLineColor } from '../../timetable/line-options';
+import { LINE_NETWORK_PATH } from '../../line-network-page/line-network-route';
 
 @Component({
   selector: 'app-line-network-card',
+  imports: [RouterLink],
   templateUrl: './line-network-card.component.html',
   styleUrl: './line-network-card.component.scss',
 })
 export class LineNetworkCardComponent {
-  readonly icons = ICONS;
-  readonly lineCount = LINE_OPTIONS.length;
+  readonly lineOptions = LINE_OPTIONS;
+  readonly createLineColor = createLineColor;
+  readonly lineNetworkPath = LINE_NETWORK_PATH;
 }

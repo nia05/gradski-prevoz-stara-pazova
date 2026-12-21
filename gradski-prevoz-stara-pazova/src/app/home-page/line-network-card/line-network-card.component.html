@@ -1,10 +1,20 @@
-<section class="info-card line-network-card">
-  <h2 class="info-card__title">Mreža linija</h2>
-  <p class="line-network-card__line-count">
-    <span class="line-network-card__line-count-number">{{ lineCount }}</span>
-    <span class="line-network-card__line-count-caption">linija, 11 naselja</span>
-  </p>
-  <span class="info-card__arrow">
-    <img [src]="icons.arrowForward.url" [alt]="icons.arrowForward.alt" width="20" height="20">
-  </span>
+<section class="card line-network-card">
+  <h2 class="card__title">
+    <a class="line-network-card__title-link" [routerLink]="['/', lineNetworkPath]">Mreža linija</a>
+  </h2>
+
+  <ul class="line-network-card__lines">
+    @for (lineOption of lineOptions; track lineOption.lineNumber) {
+      <li>
+        <a
+          class="line-network-card__line-link"
+          [style.color]="createLineColor(lineOption.lineNumber)"
+          [routerLink]="['/', lineNetworkPath, lineOption.lineNumber]"
+        >
+          <span class="visually-hidden">Linija</span>
+          {{ lineOption.lineNumber }}
+        </a>
+      </li>
+    }
+  </ul>
 </section>
