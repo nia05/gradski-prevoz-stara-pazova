@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LINE_OPTIONS, createLineColor } from '../../timetable/line-options';
-import { LINE_NETWORK_PATH } from '../../line-network-page/line-network-route';
+import { LINE_OPTIONS } from '../../shared/constants/line-options';
+import { createLineColor } from '../../shared/utils/line-color';
+import { LINE_NETWORK_PATH } from '../../shared/constants/route-paths';
 
 @Component({
   selector: 'app-line-network-card',
