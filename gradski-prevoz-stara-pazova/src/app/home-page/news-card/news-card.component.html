@@ -1,0 +1,19 @@
+<section class="card news-card">
+  <div class="news-card__header">
+    <h2 class="card__title">Obaveštenja</h2>
+    <a class="news-card__all-news-link" [routerLink]="['/', newsPath]">Sva obaveštenja</a>
+  </div>
+
+  @if (latestNewsArticle(); as newsArticle) {
+    <a class="news-card__article-link" [routerLink]="['/', newsPath, newsArticle.id]">
+      <article class="news-card__article">
+        <div class="news-card__article-texts">
+          <time class="news-card__date" [attr.datetime]="newsArticle.date">{{ newsArticle.date | date: 'd. MMMM y.' }}</time>
+          <h3 class="news-card__article-title">{{ newsArticle.title }}</h3>
+          <p class="news-card__summary">{{ newsArticle.summary }}</p>
+        </div>
+        <img class="news-card__image" [src]="newsArticle.image" [alt]="newsArticle.imageAlt" width="88" height="88">
+      </article>
+    </a>
+  }
+</section>
