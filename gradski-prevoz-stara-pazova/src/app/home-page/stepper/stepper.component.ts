@@ -1,19 +1,22 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { DEPARTURES_PATH } from '../../departures-page/departures-route';
-import { ICONS } from '../../icons';
-import { LINE_OPTIONS, LineOption, createLineColor } from '../../timetable/line-options';
-import { DIRECTION_CODE } from '../../timetable/timetable.model';
 import { TimetableService } from '../../timetable/timetable.service';
-import { CIRCULAR_DIRECTION_LABEL, DirectionOption, createDirectionOption } from './direction-option';
-import { STEPS, StepHeaderComponent } from './step-header/step-header.component';
-import { STEPPER_ELEMENTS } from './stepper-elements';
-import { BusStopOption } from './bus-stop-search/bus-stop-option';
+import { StepHeaderComponent } from './step-header/step-header.component';
+import { LineSelectComponent } from './line-select/line-select.component';
 import { BusStopSearchComponent } from './bus-stop-search/bus-stop-search.component';
+import { DEPARTURES_PATH } from '../../shared/constants/route-paths';
+import { ICONS } from '../../shared/constants/icons';
+import { LineOption } from '../../shared/models/line-option.model';
+import { createLineColor } from '../../shared/utils/line-color';
+import { DIRECTION_CODE, CIRCULAR_DIRECTION_LABEL } from '../../shared/constants/direction';
+import { DirectionOption } from '../../shared/models/direction-option.model';
+import { createDirectionOption } from '../../shared/utils/direction-option';
+import { STEPS } from '../../shared/constants/steps';
+import { BusStopOption } from '../../shared/models/bus-stop-option.model';
 
 @Component({
   selector: 'app-stepper',
-  imports: [StepHeaderComponent, BusStopSearchComponent],
+  imports: [StepHeaderComponent, LineSelectComponent, BusStopSearchComponent],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
 })
@@ -23,17 +26,20 @@ export class StepperComponent {
 
   readonly icons = ICONS;
   readonly createLineColor = createLineColor;
-  readonly steps = STEPS;
-  readonly lineOptions = LINE_OPTIONS;
-  readonly elements = STEPPER_ELEMENTS;
 
   readonly selectedLine = signal<LineOption | null>(null);
+  readonly isSecondStepShown = signal(false);
 
   readonly isCircularLine = computed(() => !this.selectedLine()?.directionLabels);
 
-  readonly secondStep = computed(() => (this.isCircularLine() ? STEPS.busStop : STEPS.directionAndBusStop));
+  readonly currentStep = computed(() => {
+    if (!this.isSecondStepShown()) {
+      return STEPS.lineSelection;
+    }
+    return this.isCircularLine() ? STEPS.busStop : STEPS.directionAndBusStop;
+  });
 
-  readonly directionOptions = computed(() => {
+  private readonly directionOptions = computed(() => {
     const directionLabels = this.selectedLine()?.directionLabels;
     if (!directionLabels) {
       return [createDirectionOption(DIRECTION_CODE.circular, CIRCULAR_DIRECTION_LABEL)];
@@ -59,6 +65,18 @@ export class StepperComponent {
     );
     return selectedTimetableDirection?.stops ?? [];
   });
+
+  showFirstStep(): void {
+    this.isSecondStepShown.set(false);
+    this.selectedBusStop.set(null);
+  }
+
+  switchDirection(): void {
+    const otherDirection = this.directionOptions().find((directionOption) => directionOption !== this.selectedDirection());
+    if (otherDirection) {
+      this.selectedDirection.set(otherDirection);
+    }
+  }
 
   showDepartures(): void {
     this.router.navigate([

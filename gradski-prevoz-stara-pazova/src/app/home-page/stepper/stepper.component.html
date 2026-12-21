@@ -1,65 +1,56 @@
-<section class="step-panel">
-  @if (selectedLine()) {
-    <app-step-header
-      [currentStep]="secondStep()"
-      (backRequested)="selectedLine.set(null)"
-    />
-
-    @if (!isCircularLine()) {
-      <fieldset class="step-panel__direction-field">
-        <legend class="field-label">Smer</legend>
-        <div class="step-panel__direction-switch">
-          @for (directionOption of directionOptions(); track directionOption.code) {
-            <label class="step-panel__direction-option">
-              <input
-                type="radio"
-                [name]="elements.directionRadioGroupName"
-                class="visually-hidden"
-                [value]="directionOption.code"
-                [checked]="directionOption.code === selectedDirection().code"
-                (change)="selectedDirection.set(directionOption)"
-              >
-              {{ directionOption.label }}
-            </label>
-          }
-        </div>
-      </fieldset>
-    }
-
-    <app-bus-stop-search [busStops]="selectedDirectionBusStops()" [(selectedBusStop)]="selectedBusStop" />
-
-    <button
-      type="button"
-      class="step-panel__show-departures-button"
-      [disabled]="!selectedBusStop()"
-      (click)="showDepartures()"
-    >
-      Prikaži polaske
-      @if (selectedBusStop()) {
-        <img [src]="icons.arrowForward.url" [alt]="icons.arrowForward.alt" width="20" height="20">
-      } @else {
-        <img [src]="icons.arrowForwardWhite.url" [alt]="icons.arrowForwardWhite.alt" width="20" height="20">
-      }
+<div class="stepper" [class.is-second-step]="isSecondStepShown()">
+  @if (isSecondStepShown()) {
+    <button type="button" class="stepper__back-button" (click)="showFirstStep()">
+      <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
+      Nazad
     </button>
-  } @else {
-    <app-step-header [currentStep]="steps.lineSelection" />
-
-    <ul class="step-panel__line-list">
-      @for (lineOption of lineOptions; track lineOption.lineNumber) {
-        <li>
-          <button type="button" class="step-panel__line-button" (click)="selectedLine.set(lineOption)">
-            <span class="step-panel__line-badge" [style.background-color]="createLineColor(lineOption.lineNumber)">
-              {{ lineOption.lineNumber }}
-            </span>
-            <span class="step-panel__line-texts">
-              <span class="step-panel__line-title">{{ lineOption.title }}</span>
-              @if (lineOption.subtitle) {
-                <span class="step-panel__line-subtitle">{{ lineOption.subtitle }}</span>
-              }
-            </span>
-          </button>
-        </li>
-      }
-    </ul>
   }
-</section>
+
+  <section class="card stepper__card">
+    <app-step-header [currentStep]="currentStep()" />
+
+    @if (isSecondStepShown() && selectedLine(); as selectedLine) {
+      <p class="stepper__selected-line">
+        <span class="line-badge" [style.background-color]="createLineColor(selectedLine.lineNumber)">
+          {{ selectedLine.lineNumber }}
+        </span>
+        {{ selectedLine.title }}
+      </p>
+
+      @if (!isCircularLine()) {
+        <div class="stepper__direction">
+          <dl class="stepper__direction-texts">
+            <dt class="field-label">Smer</dt>
+            <dd class="stepper__direction-label" aria-live="polite">{{ selectedDirection().label }}</dd>
+          </dl>
+          <button type="button" class="stepper__change-direction-button" (click)="switchDirection()">
+            <img [src]="icons.swap.url" [alt]="icons.swap.alt" width="20" height="20">
+            Promeni
+          </button>
+        </div>
+      }
+
+      <app-bus-stop-search [busStops]="selectedDirectionBusStops()" [(selectedBusStop)]="selectedBusStop" />
+
+      <button
+        type="button"
+        class="stepper__primary-button"
+        [disabled]="!selectedBusStop()"
+        (click)="showDepartures()"
+      >
+        Pokaži polaske
+      </button>
+    } @else {
+      <app-line-select [(selectedLine)]="selectedLine" />
+
+      <button
+        type="button"
+        class="stepper__primary-button"
+        [disabled]="!selectedLine()"
+        (click)="isSecondStepShown.set(true)"
+      >
+        Dalje
+      </button>
+    }
+  </section>
+</div>

@@ -1,111 +1,88 @@
-.step-panel {
+@use '../../../styles/mixins';
+
+.stepper {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
-  padding: var(--space-16);
-  border-radius: var(--radius-24);
-  background: var(--color-surface-panel);
+  gap: var(--space-4);
+  padding-top: var(--space-16);
 
-  &__line-list {
-    padding: var(--space-8);
-    border-radius: var(--radius-16);
-    background: var(--color-surface-card);
-    box-shadow: var(--shadow-soft);
+  &.is-second-step {
+    padding-top: 0;
   }
 
-  &__line-button {
-    width: 100%;
-    min-height: 56px;
+  &__back-button {
+    @include mixins.hover-and-pressed-overlay;
+    align-self: flex-start;
+    min-height: var(--size-list-item);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-12) var(--space-16) var(--space-12) var(--space-12);
+    border-radius: var(--radius-8);
+    font-weight: 500;
+  }
+
+  &__card {
+    gap: var(--space-16);
+  }
+
+  &__selected-line {
+    margin: 0;
     display: flex;
     align-items: center;
     gap: var(--space-12);
-    padding: var(--space-8);
+    padding: var(--space-8) var(--space-16);
     border-radius: var(--radius-8);
-    text-align: left;
+    background: var(--color-surface-panel);
+    font-weight: 500;
   }
 
-  &__line-badge {
-    flex: 0 0 32px;
-    height: 32px;
+  &__direction {
     display: flex;
     align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-full);
-    font-weight: 800;
-    color: var(--color-text-on-dark);
+    justify-content: space-between;
+    gap: var(--space-8);
   }
 
-  &__line-texts {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &__line-title {
-    font-weight: 700;
-  }
-
-  &__line-subtitle {
-    color: var(--color-text-secondary);
-  }
-
-  &__direction-field {
-    min-width: 0;
+  &__direction-texts {
     margin: 0;
-    padding: 0;
-    border: 0;
-
-    legend {
-      padding: 0 0 var(--space-8);
-    }
   }
 
-  &__direction-switch {
-    display: flex;
-    gap: var(--space-4);
-    padding: var(--space-4);
-    border-radius: var(--radius-full);
-    background: var(--color-track);
+  &__direction-label {
+    margin: 0;
   }
 
-  &__direction-option {
-    flex: 1;
-    min-height: var(--size-touch-target);
+  &__change-direction-button {
+    min-height: var(--size-list-item);
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: var(--space-8);
-    border-radius: var(--radius-full);
-    font-weight: 600;
-    text-align: center;
-    color: var(--color-text-secondary);
-    cursor: pointer;
-
-    &:has(:checked) {
-      background: var(--color-surface-card);
-      box-shadow: var(--shadow-soft);
-      color: var(--color-navy);
-    }
-
-    &:has(:focus-visible) {
-      outline: 3px solid var(--color-navy);
-      outline-offset: 2px;
-    }
+    gap: var(--space-8);
+    padding-left: var(--space-8);
+    font-weight: 500;
   }
 
-  &__show-departures-button {
+  &__primary-button {
     height: var(--height-field);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-8);
     padding: 0 var(--space-24);
-    border-radius: var(--radius-full);
-    background: var(--gradient-primary-button);
-    box-shadow: var(--shadow-soft);
-    font-weight: 800;
+    border-radius: var(--radius-8);
+    background: var(--color-yellow);
+    box-shadow: var(--shadow-button);
+    font-weight: 500;
+
+    &:hover {
+      background: var(--color-yellow-hover);
+    }
+
+    &:active {
+      background: var(--color-yellow-pressed);
+    }
 
     &:disabled {
       background: var(--color-disabled);
+      box-shadow: none;
       color: var(--color-text-on-dark);
       cursor: default;
     }
