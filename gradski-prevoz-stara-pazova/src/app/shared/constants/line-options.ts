@@ -1,13 +1,4 @@
-export interface LineOption {
-  lineNumber: number;
-  title: string;
-  subtitle?: string;
-  directionLabels?: { forward: string; reverse: string };
-}
-
-export function createLineColor(lineNumber: number): string {
-  return `var(--color-line-${lineNumber})`;
-}
+import { LineOption } from '../models/line-option.model';
 
 export const LINE_OPTIONS: LineOption[] = [
   {
