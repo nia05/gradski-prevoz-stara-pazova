@@ -5,15 +5,11 @@
     [class.has-clear-button]="searchText()"
     [class.is-invalid]="isSearchTextInvalid()"
   >
-    @if (searchText()) {
-      <img [src]="icons.locationPin.url" [alt]="icons.locationPin.alt" width="20" height="20">
-    }
     <input
       #busStopSearchInput
       id="bus-stop-search"
       type="text"
       class="bus-stop-search__input"
-      [class.is-sized-to-text]="selectedBusStop()"
       placeholder="Unesi ime stajališta"
       autocomplete="off"
       role="combobox"
