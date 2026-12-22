@@ -1,0 +1,27 @@
+<div class="departures-page">
+  <a class="departures-page__back-link" routerLink="/">
+    <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
+    Nazad
+  </a>
+
+  @if (lineOption(); as lineOption) {
+    @if (busStopOption(); as busStopOption) {
+      <app-bus-stop-card
+        [lineOption]="lineOption"
+        [busStopOption]="busStopOption"
+        [directionLabel]="directionLabel()"
+        [nextDeparture]="nextDeparture()"
+        (switchDirection)="switchDirection()"
+      />
+
+      @if (departureTimesByDayType(); as departureTimesByDayType) {
+        <app-departures-timetable
+          class="departures-page__timetable"
+          [departureTimesByDayType]="departureTimesByDayType"
+          [todayDayType]="todayDayType()"
+          [currentTime]="currentTime()"
+        />
+      }
+    }
+  }
+</div>
