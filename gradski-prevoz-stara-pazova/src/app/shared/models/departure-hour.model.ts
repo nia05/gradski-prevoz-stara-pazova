@@ -1,4 +1,10 @@
 export interface DepartureHour {
   hour: string;
-  times: string[];
+  departureTimes: DepartureTime[];
+}
+
+export interface DepartureTime {
+  time: string;
+  minutes: string;
+  isPast: boolean;
 }

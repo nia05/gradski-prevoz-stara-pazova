@@ -7,5 +7,4 @@ export const ICONS = {
   hideEarlierDepartures: { url: 'icons/chevron-up-navy.svg', alt: 'Strelica za skrivanje ranijih polazaka' },
   swap: { url: 'icons/swap.svg', alt: 'Strelice za promenu smera' },
   clear: { url: 'icons/clear.svg', alt: 'Obriši stajalište' },
-  mapPin: { url: 'icons/map-pin.svg', alt: 'Oznaka lokacije' },
 } as const;
