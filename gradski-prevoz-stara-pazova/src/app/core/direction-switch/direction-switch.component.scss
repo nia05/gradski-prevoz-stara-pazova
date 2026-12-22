@@ -1,3 +1,5 @@
+@use '../../../styles/mixins';
+
 .direction-switch {
   display: flex;
   align-items: center;
@@ -13,11 +15,17 @@
   }
 
   &__button {
+    @include mixins.hover-and-pressed-overlay;
     min-height: var(--size-list-item);
     display: flex;
     align-items: center;
     gap: var(--space-8);
-    padding-left: var(--space-8);
+    padding: 0 var(--space-8);
+    border-radius: var(--radius-8);
     font-weight: 500;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
   }
 }
