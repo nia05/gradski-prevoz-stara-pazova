@@ -1,41 +1,53 @@
 <div class="bus-stop-search">
   <label class="field-label" for="bus-stop-search">Stajalište</label>
-  <div class="bus-stop-search__input-box" [class.is-invalid]="isSearchTextUnknownBusStop()">
+  <div
+    class="bus-stop-search__input-box"
+    [class.has-clear-button]="searchText()"
+    [class.is-invalid]="isSearchTextInvalid()"
+  >
     <img [src]="icons.locationPin.url" [alt]="icons.locationPin.alt" width="20" height="20">
     <input
       #busStopSearchInput
       id="bus-stop-search"
       type="text"
       class="bus-stop-search__input"
-      placeholder="Upiši naziv stajališta"
+      placeholder="Stajalište ili mesto pored njega"
       autocomplete="off"
       role="combobox"
       aria-autocomplete="list"
       aria-controls="bus-stop-suggestions"
-      [attr.aria-invalid]="isSearchTextUnknownBusStop() || null"
+      [attr.aria-invalid]="isSearchTextInvalid() || null"
       aria-describedby="bus-stop-error"
       [attr.aria-expanded]="busStopSuggestions().length > 0"
       [attr.aria-activedescendant]="highlightedSuggestionId()"
       [value]="searchText()"
       (input)="updateSearchText(busStopSearchInput.value)"
       (keydown)="navigateBusStopSuggestionsWithKeyboard($event)"
+      (focus)="isInputFocused.set(true)"
+      (blur)="isInputFocused.set(false)"
     >
     @if (selectedBusStop(); as selectedBusStop) {
-      <span class="bus-stop-search__place">{{ selectedBusStop.place }}</span>
+      <span class="bus-stop-search__selected-place">{{ selectedBusStop.place }}</span>
     }
     @if (searchText()) {
-      <button type="button" class="bus-stop-search__clear-button" (click)="updateSearchText('')">
+      <button
+        type="button"
+        class="bus-stop-search__clear-button"
+        (click)="updateSearchText(''); busStopSearchInput.focus()"
+      >
         <img [src]="icons.clear.url" [alt]="icons.clear.alt" width="20" height="20">
       </button>
     }
   </div>
 
-  @if (isSearchTextUnknownBusStop()) {
-    <p class="bus-stop-search__error" id="bus-stop-error" role="alert">Ne postoji stajalište sa tim nazivom.</p>
+  @if (hasCharacterNotInBusStopNames()) {
+    <p class="bus-stop-search__error" id="bus-stop-error" role="alert">Naziv stajališta ne sadrži taj znak.</p>
+  } @else if (isBusStopMissing()) {
+    <p class="bus-stop-search__error" id="bus-stop-error" role="alert">Izaberi stajalište iz liste.</p>
   }
 
   @if (busStopSuggestions().length) {
-    <ul class="bus-stop-search__suggestions" id="bus-stop-suggestions" role="listbox" aria-label="Predlozi stajališta">
+    <ul class="bus-stop-search__dropdown bus-stop-search__suggestions" id="bus-stop-suggestions" role="listbox" aria-label="Predlozi stajališta">
       @for (busStopOption of busStopSuggestions(); track busStopOption.place + busStopOption.name; let suggestionIndex = $index) {
         <li
           role="option"
@@ -43,12 +55,25 @@
           [id]="createSuggestionId(suggestionIndex)"
           [class.is-highlighted]="suggestionIndex === highlightedSuggestionIndex()"
           [attr.aria-selected]="suggestionIndex === highlightedSuggestionIndex()"
+          (mousedown)="$event.preventDefault()"
           (click)="selectBusStop(busStopOption)"
         >
-          <span>{{ busStopOption.displayName }}</span>
-          <span class="bus-stop-search__place">{{ busStopOption.place }}</span>
+          <span class="bus-stop-search__suggestion-name-row">
+            <span class="bus-stop-search__suggestion-name">{{ busStopOption.name }}</span>
+            <span class="bus-stop-search__suggestion-detail">{{ busStopOption.place }}</span>
+          </span>
+          @if (busStopOption.description) {
+            <span class="bus-stop-search__suggestion-detail">{{ busStopOption.description }}</span>
+          }
         </li>
       }
     </ul>
+  }
+
+  @if (hasNoMatchingBusStops()) {
+    <div class="bus-stop-search__dropdown bus-stop-search__no-results" role="status">
+      <p class="bus-stop-search__no-results-title">Nema stajališta za „{{ searchText().trim() }}“</p>
+      <p class="bus-stop-search__no-results-hint">Proveri naziv ili upiši mesto pored stajališta.</p>
+    </div>
   }
 </div>

@@ -1,7 +1,11 @@
 import { Component, computed, input, linkedSignal, model, signal } from '@angular/core';
-import { ICONS } from '../../../icons';
-import { BusStop } from '../../../timetable/timetable.model';
-import { BusStopOption, createBusStopOptions } from './bus-stop-option';
+import { ICONS } from '../../../shared/constants/icons';
+import { BusStop } from '../../../shared/models/timetable.model';
+import { getNextOptionIndex, getPreviousOptionIndex, scrollOptionIntoView } from '../../../shared/utils/listbox-navigation';
+import { BusStopOption } from '../../../shared/models/bus-stop-option.model';
+import { createBusStopOptions } from '../../../shared/utils/bus-stop-options';
+import { CHARACTER_NOT_IN_BUS_STOP_NAMES } from '../../../shared/constants/bus-stop-name-characters';
+import { SERBIAN_LATIN_LOCALE_ID } from '../../../shared/constants/locale';
 
 @Component({
   selector: 'app-bus-stop-search',
@@ -16,6 +20,7 @@ export class BusStopSearchComponent {
 
   readonly searchText = linkedSignal({ source: this.busStops, computation: () => '' });
   readonly highlightedSuggestionIndex = signal(-1);
+  readonly isInputFocused = signal(false);
   private readonly isSuggestionListClosedWithEscape = signal(false);
 
   private readonly busStopOptions = computed(() => createBusStopOptions(this.busStops()));
@@ -30,13 +35,30 @@ export class BusStopSearchComponent {
     );
   });
 
-  readonly busStopSuggestions = computed(() =>
-    this.selectedBusStop() || this.isSuggestionListClosedWithEscape() ? [] : this.matchingBusStopOptions(),
+  private readonly isSearchTextEntered = computed(() => this.searchText().trim() !== '');
+
+  readonly hasCharacterNotInBusStopNames = computed(() => CHARACTER_NOT_IN_BUS_STOP_NAMES.test(this.searchText()));
+
+  private readonly isSuggestionListOpen = computed(
+    () =>
+      this.isInputFocused() &&
+      !this.hasCharacterNotInBusStopNames() &&
+      this.isSearchTextEntered() &&
+      !this.selectedBusStop() &&
+      !this.isSuggestionListClosedWithEscape(),
   );
 
-  readonly isSearchTextUnknownBusStop = computed(
-    () => this.searchText().trim() !== '' && this.matchingBusStopOptions().length === 0,
+  readonly busStopSuggestions = computed(() => (this.isSuggestionListOpen() ? this.matchingBusStopOptions() : []));
+
+  readonly hasNoMatchingBusStops = computed(
+    () => this.isSuggestionListOpen() && this.matchingBusStopOptions().length === 0,
   );
+
+  readonly isBusStopMissing = computed(
+    () => !this.isInputFocused() && this.isSearchTextEntered() && !this.selectedBusStop(),
+  );
+
+  readonly isSearchTextInvalid = computed(() => this.hasCharacterNotInBusStopNames() || this.isBusStopMissing());
 
   readonly highlightedSuggestionId = computed(() => {
     const highlightedIndex = this.highlightedSuggestionIndex();
@@ -57,7 +79,7 @@ export class BusStopSearchComponent {
   }
 
   selectBusStop(busStopOption: BusStopOption): void {
-    this.searchText.set(busStopOption.displayName);
+    this.searchText.set(busStopOption.name);
     this.setSelectedBusStop(busStopOption);
   }
 
@@ -67,15 +89,14 @@ export class BusStopSearchComponent {
       return;
     }
     const highlightedIndex = this.highlightedSuggestionIndex();
-    const lastIndex = busStopSuggestions.length - 1;
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
-        this.highlightSuggestion(highlightedIndex < lastIndex ? highlightedIndex + 1 : 0);
+        this.highlightSuggestion(getNextOptionIndex(highlightedIndex, busStopSuggestions.length));
         break;
       case 'ArrowUp':
         event.preventDefault();
-        this.highlightSuggestion(highlightedIndex > 0 ? highlightedIndex - 1 : lastIndex);
+        this.highlightSuggestion(getPreviousOptionIndex(highlightedIndex, busStopSuggestions.length));
         break;
       case 'Enter':
         if (highlightedIndex >= 0) {
@@ -98,14 +119,14 @@ export class BusStopSearchComponent {
 
   private highlightSuggestion(suggestionIndex: number): void {
     this.highlightedSuggestionIndex.set(suggestionIndex);
-    document.getElementById(this.createSuggestionId(suggestionIndex))?.scrollIntoView({ block: 'nearest' });
+    scrollOptionIntoView(this.createSuggestionId(suggestionIndex));
   }
 }
 
 function getSearchableNames(busStopOption: BusStopOption): string[] {
-  return [busStopOption.displayName, busStopOption.name].map(trimAndLowercase);
+  return [busStopOption.name, busStopOption.description ?? ''].map(trimAndLowercase);
 }
 
 function trimAndLowercase(text: string): string {
-  return text.trim().toLocaleLowerCase('sr');
+  return text.trim().toLocaleLowerCase(SERBIAN_LATIN_LOCALE_ID);
 }
