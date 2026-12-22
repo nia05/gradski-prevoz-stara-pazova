@@ -3,39 +3,27 @@
   flex-direction: column;
   gap: var(--space-12);
 
-  &__title-row {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-12);
-  }
-
-  &__back-button {
-    flex: 0 0 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-full);
-    background: var(--color-surface-card);
-    box-shadow: var(--shadow-soft);
-  }
-
   &__texts {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
   }
 
+  &__step-row {
+    display: flex;
+    gap: var(--space-20);
+  }
+
+  &__step-title {
+    flex: 1;
+    margin: 0;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
   &__counter {
     margin: 0;
     color: var(--color-text-secondary);
-  }
-
-  &__title {
-    margin: 0;
-    font-size: 24px;
-    line-height: 32px;
-    font-weight: 700;
   }
 
   &__progress {
