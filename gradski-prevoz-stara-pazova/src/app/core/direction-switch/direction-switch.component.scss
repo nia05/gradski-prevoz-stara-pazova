@@ -1,0 +1,23 @@
+.direction-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+
+  &__texts {
+    margin: 0;
+  }
+
+  &__label {
+    margin: 0;
+  }
+
+  &__button {
+    min-height: var(--size-list-item);
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding-left: var(--space-8);
+    font-weight: 500;
+  }
+}

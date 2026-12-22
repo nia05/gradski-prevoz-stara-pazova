@@ -1,0 +1,10 @@
+<div class="direction-switch">
+  <dl class="direction-switch__texts">
+    <dt class="field-label">Smer</dt>
+    <dd class="direction-switch__label" aria-live="polite">{{ directionLabel() }}</dd>
+  </dl>
+  <button type="button" class="direction-switch__button" (click)="switchDirection.emit()">
+    <img [src]="icons.swap.url" [alt]="icons.swap.alt" width="20" height="20">
+    Promeni
+  </button>
+</div>
