@@ -5,6 +5,7 @@
     type="button"
     class="line-select__field"
     [class.is-open]="isOptionListOpen()"
+    [class.has-selected-line]="selectedLine()"
     role="combobox"
     aria-controls="line-options"
     [attr.aria-expanded]="isOptionListOpen()"
@@ -19,7 +20,7 @@
       </span>
       <span class="line-select__selected-title">{{ selectedLine.title }}</span>
     } @else {
-      <span class="line-select__placeholder">Izaberi liniju</span>
+      <span class="line-select__placeholder">Npr. Stara Pazova - Nova Pazova</span>
     }
     @if (isOptionListOpen()) {
       <img [src]="icons.chevronUp.url" [alt]="icons.chevronUp.alt" width="20" height="20">

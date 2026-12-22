@@ -1,32 +1,32 @@
 .step-header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-16);
 
   &__texts {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
   }
 
-  &__step-row {
-    display: flex;
-    gap: var(--space-20);
-  }
-
-  &__step-title {
-    flex: 1;
-    margin: 0;
-    font-weight: 500;
-    color: var(--color-text-muted);
-  }
-
-  &__counter {
+  &__description {
     margin: 0;
     color: var(--color-text-secondary);
   }
 
   &__progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__counter {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  &__progress-bar {
     display: flex;
     gap: var(--space-4);
   }

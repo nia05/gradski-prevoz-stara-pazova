@@ -1,14 +1,14 @@
 <div class="step-header">
   <div class="step-header__texts">
-    <h2 class="card__title">Red vožnje</h2>
-    <div class="step-header__step-row">
-      <p class="step-header__step-title">{{ currentStep().title }}</p>
-      <p class="step-header__counter">Korak {{ currentStep().number }} od {{ totalSteps }}</p>
-    </div>
+    <h2 class="card__title">Polasci sa stajališta</h2>
+    <p class="step-header__description">Saznaj kada ide sledeći autobus sa tvog stajališta.</p>
   </div>
 
-  <div class="step-header__progress" aria-hidden="true">
-    <div class="step-header__progress-segment is-completed"></div>
-    <div class="step-header__progress-segment" [class.is-completed]="!isFirstStep()"></div>
+  <div class="step-header__progress">
+    <p class="step-header__counter">Korak {{ currentStep().number }} od {{ totalSteps }}</p>
+    <div class="step-header__progress-bar" aria-hidden="true">
+      <div class="step-header__progress-segment is-completed"></div>
+      <div class="step-header__progress-segment" [class.is-completed]="!isFirstStep()"></div>
+    </div>
   </div>
 </div>

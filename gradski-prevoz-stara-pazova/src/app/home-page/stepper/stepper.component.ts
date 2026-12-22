@@ -32,12 +32,9 @@ export class StepperComponent {
 
   readonly isCircularLine = computed(() => !this.selectedLine()?.directionLabels);
 
-  readonly currentStep = computed(() => {
-    if (!this.isSecondStepShown()) {
-      return STEPS.lineSelection;
-    }
-    return this.isCircularLine() ? STEPS.busStop : STEPS.directionAndBusStop;
-  });
+  readonly currentStep = computed(() =>
+    this.isSecondStepShown() ? STEPS.directionAndBusStop : STEPS.lineSelection,
+  );
 
   private readonly directionOptions = computed(() => {
     const directionLabels = this.selectedLine()?.directionLabels;
