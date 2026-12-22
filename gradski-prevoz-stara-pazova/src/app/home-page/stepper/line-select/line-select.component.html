@@ -1,0 +1,58 @@
+<div class="line-select">
+  <label class="field-label" for="line-select">Linija</label>
+  <button
+    id="line-select"
+    type="button"
+    class="line-select__field"
+    [class.is-open]="isOptionListOpen()"
+    role="combobox"
+    aria-controls="line-options"
+    [attr.aria-expanded]="isOptionListOpen()"
+    [attr.aria-activedescendant]="highlightedOptionId()"
+    (click)="toggleOptionList()"
+    (keydown)="navigateLineOptionsWithKeyboard($event)"
+    (blur)="closeOptionList()"
+  >
+    @if (selectedLine(); as selectedLine) {
+      <span class="line-badge" [style.background-color]="createLineColor(selectedLine.lineNumber)">
+        {{ selectedLine.lineNumber }}
+      </span>
+      <span class="line-select__selected-title">{{ selectedLine.title }}</span>
+    } @else {
+      <span class="line-select__placeholder">Izaberi liniju</span>
+    }
+    @if (isOptionListOpen()) {
+      <img [src]="icons.chevronUp.url" [alt]="icons.chevronUp.alt" width="20" height="20">
+    } @else {
+      <img [src]="icons.chevronDown.url" [alt]="icons.chevronDown.alt" width="20" height="20">
+    }
+  </button>
+
+  @if (isOptionListOpen()) {
+    <div class="line-select__menu">
+      <ul class="line-select__options" id="line-options" role="listbox" aria-label="Linije">
+        @for (lineOption of lineOptions; track lineOption.lineNumber; let optionIndex = $index) {
+          <li
+            role="option"
+            class="line-select__option"
+            [id]="createOptionId(optionIndex)"
+            [class.is-highlighted]="optionIndex === highlightedOptionIndex()"
+            [attr.aria-selected]="lineOption === selectedLine()"
+            (mousedown)="$event.preventDefault()"
+            (click)="selectLine(lineOption)"
+          >
+            <span class="line-badge line-select__option-badge" [style.background-color]="createLineColor(lineOption.lineNumber)">
+              {{ lineOption.lineNumber }}
+            </span>
+            <span class="line-select__option-texts">
+              <span class="line-select__option-title">{{ lineOption.title }}</span>
+              @if (lineOption.subtitle) {
+                <span class="line-select__option-subtitle">{{ lineOption.subtitle }}</span>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

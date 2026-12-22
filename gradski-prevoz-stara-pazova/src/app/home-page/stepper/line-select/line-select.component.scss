@@ -1,0 +1,96 @@
+@use '../../../../styles/mixins';
+
+.line-select {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+
+  &__field {
+    height: var(--height-field);
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: 0 var(--space-16);
+    border: 1px solid var(--color-border-field);
+    border-radius: var(--radius-8);
+    background: var(--color-surface-card);
+    text-align: left;
+
+    &:focus-visible,
+    &.is-open {
+      @include mixins.thick-border(var(--color-navy));
+    }
+  }
+
+  &__selected-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__placeholder {
+    flex: 1;
+    color: var(--color-text-muted);
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + var(--space-4));
+    left: 0;
+    right: 0;
+    z-index: 1;
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-8);
+    background: var(--color-surface-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  &__options {
+    max-height: 250px;
+    overflow-y: auto;
+  }
+
+  &__option {
+    @include mixins.hover-and-pressed-overlay;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    padding: var(--space-8) var(--space-4);
+    border-bottom: 1px solid var(--color-divider);
+    cursor: pointer;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &.is-highlighted {
+      border-radius: var(--radius-8);
+      outline: 2px solid var(--color-navy);
+      outline-offset: -2px;
+    }
+  }
+
+  &__option-badge {
+    --size-line-badge: 36px;
+  }
+
+  &__option-texts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__option-title {
+    font-weight: 500;
+  }
+
+  &__option-subtitle {
+    color: var(--color-text-muted);
+  }
+}
