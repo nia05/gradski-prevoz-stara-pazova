@@ -20,3 +20,17 @@
     background: linear-gradient(var(--color-surface-pressed), var(--color-surface-pressed)), $base-color;
   }
 }
+
+@mixin rounded-first-and-last-row($list-radius) {
+  $row-radius: calc(#{$list-radius} - 1px);
+
+  &:first-child {
+    border-top-left-radius: $row-radius;
+    border-top-right-radius: $row-radius;
+  }
+
+  &:last-child {
+    border-bottom-left-radius: $row-radius;
+    border-bottom-right-radius: $row-radius;
+  }
+}
