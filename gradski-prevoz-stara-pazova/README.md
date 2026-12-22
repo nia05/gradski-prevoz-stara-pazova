@@ -1,59 +1,50 @@
-# GradskiPrevozStaraPazova
+# Gradski prevoz Stara Pazova
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.6.
+A mobile-first web app for checking bus timetables in the municipality of Stara Pazova, Serbia. This is a UX portfolio project.
 
-## Development server
+The official timetables are published as scanned PDF tables, one file per line. They are hard to read on a phone and give no quick answer to the question riders actually have: *when is the next bus from my stop?* This app turns them into a fast, readable mobile experience.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- **Lines and timetables**: browse all 8 lines by direction and day type (weekday, Saturday and Sunday).
+- **Next departure**: pick a stop and see the next buses from every line that serves it.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The interface is in Serbian (Latin script).
 
-## Code scaffolding
+## Lines
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| # | Line | Type |
+|---|------|------|
+| 1 | Stara Pazova - Nova Pazova (airport) | suburban |
+| 2 | Stara Pazova - Vojka - Krnješevci | suburban |
+| 3 | Stara Pazova - Golubinci | suburban |
+| 4 | Stara Pazova - Stari Banovci - Belegiš - Surduk | suburban |
+| 5 | Stara Pazova - Nova Pazova - Stari Banovci - Novi Banovci | suburban |
+| 6 | Stara Pazova city line | city |
+| 7 | Nova Pazova city line | city |
+| 8 | Surduk - Belegiš - Stari Banovci - Novi Banovci | suburban |
 
-```bash
-ng generate component component-name
-```
+## Data
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Timetables were transcribed from the PDFs published on the website of the Municipality of Stara Pazova (operator: ASP Strela-Obrenovac DOO). They are stored in [`public/data/timetable.json`](gradski-prevoz-stara-pazova/public/data/timetable.json). Obvious typos in the source tables were corrected; every correction is listed in the `corrections` field of that file.
 
-```bash
-ng generate --help
-```
+This is an unofficial project. Always check the official timetable for the latest information.
 
-## Building
+## Tech stack
 
-To build the project run:
+- Angular 19 (standalone components, signals)
+- SCSS with CSS custom properties
+- Design in Figma
+- Hosting: GitHub Pages
 
-```bash
-ng build
-```
+## Running locally
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Requires Node.js 18.19+ (developed on 22).
 
 ```bash
-ng e2e
+cd gradski-prevoz-stara-pazova
+npm install
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Then open http://localhost:4200.
