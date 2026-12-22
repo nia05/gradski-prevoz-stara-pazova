@@ -11,23 +11,14 @@
 
     @if (isSecondStepShown() && selectedLine(); as selectedLine) {
       <p class="stepper__selected-line">
-        <span class="line-badge" [style.background-color]="createLineColor(selectedLine.lineNumber)">
+        <span class="line-badge" [style.background-color]="selectedLine.lineNumber | lineColor">
           {{ selectedLine.lineNumber }}
         </span>
         {{ selectedLine.title }}
       </p>
 
       @if (!isCircularLine()) {
-        <div class="stepper__direction">
-          <dl class="stepper__direction-texts">
-            <dt class="field-label">Smer</dt>
-            <dd class="stepper__direction-label" aria-live="polite">{{ selectedDirection().label }}</dd>
-          </dl>
-          <button type="button" class="stepper__change-direction-button" (click)="switchDirection()">
-            <img [src]="icons.swap.url" [alt]="icons.swap.alt" width="20" height="20">
-            Promeni
-          </button>
-        </div>
+        <app-direction-switch [directionLabel]="selectedDirection().label" (switchDirection)="switchDirection()" />
       }
 
       <app-bus-stop-search [busStops]="selectedDirectionBusStops()" [(selectedBusStop)]="selectedBusStop" />
@@ -47,7 +38,7 @@
         type="button"
         class="stepper__primary-button"
         [disabled]="!selectedLine()"
-        (click)="isSecondStepShown.set(true)"
+        (click)="showSecondStep()"
       >
         Dalje
       </button>

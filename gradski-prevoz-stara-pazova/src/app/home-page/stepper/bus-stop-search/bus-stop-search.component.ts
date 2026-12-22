@@ -18,6 +18,7 @@ export class BusStopSearchComponent {
 
   readonly icons = ICONS;
 
+  readonly suggestionIdPrefix = 'bus-stop-suggestion-';
   readonly searchText = linkedSignal({ source: this.busStops, computation: () => '' });
   readonly highlightedSuggestionIndex = signal(-1);
   readonly isInputFocused = signal(false);
@@ -35,7 +36,8 @@ export class BusStopSearchComponent {
     );
   });
 
-  private readonly isSearchTextEntered = computed(() => this.searchText().trim() !== '');
+  readonly trimmedSearchText = computed(() => this.searchText().trim());
+  private readonly isSearchTextEntered = computed(() => this.trimmedSearchText() !== '');
 
   readonly hasCharacterNotInBusStopNames = computed(() => CHARACTER_NOT_IN_BUS_STOP_NAMES.test(this.searchText()));
 
@@ -62,11 +64,12 @@ export class BusStopSearchComponent {
 
   readonly highlightedSuggestionId = computed(() => {
     const highlightedIndex = this.highlightedSuggestionIndex();
-    return highlightedIndex >= 0 ? this.createSuggestionId(highlightedIndex) : null;
+    return highlightedIndex >= 0 ? this.suggestionIdPrefix + highlightedIndex : null;
   });
 
-  createSuggestionId(suggestionIndex: number): string {
-    return `bus-stop-suggestion-${suggestionIndex}`;
+  clearSearchText(busStopSearchInput: HTMLInputElement): void {
+    this.updateSearchText('');
+    busStopSearchInput.focus();
   }
 
   updateSearchText(searchText: string): void {
@@ -119,7 +122,7 @@ export class BusStopSearchComponent {
 
   private highlightSuggestion(suggestionIndex: number): void {
     this.highlightedSuggestionIndex.set(suggestionIndex);
-    scrollOptionIntoView(this.createSuggestionId(suggestionIndex));
+    scrollOptionIntoView(this.suggestionIdPrefix + suggestionIndex);
   }
 }
 

@@ -8,7 +8,7 @@
       <li>
         <a
           class="line-network-card__line-link"
-          [style.color]="createLineColor(lineOption.lineNumber)"
+          [style.color]="lineOption.lineNumber | lineColor"
           [routerLink]="['/', lineNetworkPath, lineOption.lineNumber]"
         >
           <span class="visually-hidden">Linija</span>

@@ -32,7 +32,7 @@
       <button
         type="button"
         class="bus-stop-search__clear-button"
-        (click)="updateSearchText(''); busStopSearchInput.focus()"
+        (click)="clearSearchText(busStopSearchInput)"
       >
         <img [src]="icons.clear.url" [alt]="icons.clear.alt" width="20" height="20">
       </button>
@@ -51,7 +51,7 @@
         <li
           role="option"
           class="bus-stop-search__suggestion"
-          [id]="createSuggestionId(suggestionIndex)"
+          [id]="suggestionIdPrefix + suggestionIndex"
           [class.is-highlighted]="suggestionIndex === highlightedSuggestionIndex()"
           [attr.aria-selected]="suggestionIndex === highlightedSuggestionIndex()"
           (mousedown)="$event.preventDefault()"
@@ -71,7 +71,7 @@
 
   @if (hasNoMatchingBusStops()) {
     <div class="bus-stop-search__dropdown bus-stop-search__no-results" role="status">
-      <p class="bus-stop-search__no-results-title">Nema stajališta za „{{ searchText().trim() }}“</p>
+      <p class="bus-stop-search__no-results-title">Nema stajališta za „{{ trimmedSearchText() }}“</p>
       <p class="bus-stop-search__no-results-hint">Proveri naziv ili upiši mesto pored stajališta.</p>
     </div>
   }
