@@ -38,6 +38,10 @@ export class LineSelectComponent {
     this.isOptionListOpen.set(false);
   }
 
+  keepButtonFocused(event: MouseEvent): void {
+    event.preventDefault();
+  }
+
   selectLine(line: Line): void {
     this.selectedLine.set(line);
     this.closeOptionList();

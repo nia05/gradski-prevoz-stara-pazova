@@ -1,13 +1,18 @@
 @use '../../../styles/mixins';
 
 .departures-timetable {
+  @include mixins.card;
   gap: var(--space-16);
+
+  &__title {
+    @include mixins.card-title;
+  }
 
   &__days {
     display: flex;
     gap: var(--space-4);
     padding: var(--space-4);
-    border-radius: var(--radius-24);
+    border-radius: var(--radius-8);
     background: var(--color-surface-panel);
   }
 
@@ -19,7 +24,7 @@
     align-items: center;
     justify-content: center;
     padding: 0 var(--space-8);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-4);
     font-weight: 500;
     color: var(--color-text-secondary);
 
@@ -33,7 +38,6 @@
 
     &.is-selected {
       background: var(--color-surface-card);
-      box-shadow: var(--shadow-tab);
       color: var(--color-navy);
     }
   }
@@ -86,17 +90,20 @@
   &__minute {
     font-size: var(--font-size-timetable-minute);
     line-height: var(--line-height-timetable);
+    font-weight: 600;
 
     &.is-past {
+      font-weight: 400;
       color: var(--color-text-muted);
     }
 
     &.is-next {
       padding: var(--space-4) var(--space-8);
       border-radius: var(--radius-8);
-      background: var(--color-yellow-light);
+      background: var(--color-surface-hero);
       margin: 0 calc(-1 * var(--space-8));
       font-weight: 800;
+      color: var(--color-text-on-dark);
     }
   }
 

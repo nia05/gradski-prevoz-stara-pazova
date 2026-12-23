@@ -1,40 +1,42 @@
-<section class="card bus-stop-card" aria-labelledby="bus-stop-name">
-  <div class="bus-stop-card__stop-info">
+<div class="bus-stop-card">
+  <div class="bus-stop-card__stop">
+    <h1 id="bus-stop-name" class="page-hero__title">{{ busStop().name }}</h1>
+    <p class="page-hero__description">{{ busStop().place }}</p>
+  </div>
+
+  <div class="bus-stop-card__next-departure">
     <p class="bus-stop-card__line">
-      <span class="line-badge" [style.background-color]="line().number | lineColor">
+      <span class="bus-stop-card__line-badge" [style.background-color]="line().number | lineColor">
         <span class="visually-hidden">Linija</span>
         {{ line().number }}
       </span>
-      {{ line().title }}
-    </p>
-    <h2 id="bus-stop-name" class="card__title">{{ busStop().name }}</h2>
-    <p class="bus-stop-card__place-and-direction">
-      {{ busStop().place }}
-      @if (directionLabel(); as directionLabel) {
-        <span class="bus-stop-card__separator" aria-hidden="true">|</span>
-        <span class="visually-hidden">, smer:</span>
-        {{ directionLabel }}
-      }
-    </p>
-  </div>
-
-  @if (nextDeparture(); as nextDeparture) {
-    <p class="bus-stop-card__countdown">
-      <span class="visually-hidden">Sledeći polazak:</span>
-      <time class="bus-stop-card__departure-time" [attr.datetime]="nextDeparture.time">{{ nextDeparture.time }}</time>
-      <span class="bus-stop-card__time-until-departure">
-        @if (nextDeparture.timeUntilDeparture; as timeUntilDeparture) {
-          Za @if (timeUntilDeparture.hours > 0) {{{ timeUntilDeparture.hours }} h } {{ timeUntilDeparture.minutes }} min
-        } @else {
-          sutra
+      <span class="bus-stop-card__line-texts">
+        <span class="bus-stop-card__line-title">{{ line().title }}</span>
+        @if (directionLabel(); as directionLabel) {
+          <span class="visually-hidden">, smer:</span>
+          <span class="bus-stop-card__direction">{{ directionLabel }}</span>
         }
       </span>
     </p>
-  }
+
+    @if (nextDeparture(); as nextDeparture) {
+      <p class="bus-stop-card__countdown">
+        <span class="visually-hidden">Sledeći polazak:</span>
+        <time class="bus-stop-card__departure-time" [attr.datetime]="nextDeparture.time">{{ nextDeparture.time }}</time>
+        <span class="bus-stop-card__time-until-departure">
+          @if (nextDeparture.timeUntilDeparture; as timeUntilDeparture) {
+            Za @if (timeUntilDeparture.hours > 0) {{{ timeUntilDeparture.hours }} h } {{ timeUntilDeparture.minutes }} min
+          } @else {
+            sutra
+          }
+        </span>
+      </p>
+    }
+  </div>
 
   <div class="bus-stop-card__actions">
     @if (directionLabel()) {
-      <button type="button" class="bus-stop-card__switch-direction-button" (click)="switchDirection.emit()">
+      <button type="button" class="bus-stop-card__switch-direction-button" (click)="emitSwitchDirection()">
         Promeni smer
       </button>
     }
@@ -42,4 +44,4 @@
       Stajalište na mapi
     </a>
   </div>
-</section>
+</div>

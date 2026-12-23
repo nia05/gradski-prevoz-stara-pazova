@@ -19,4 +19,8 @@ export class BusStopCardComponent {
   readonly switchDirection = output();
 
   readonly lineNetworkPath = LINE_NETWORK_PATH;
+
+  emitSwitchDirection(): void {
+    this.switchDirection.emit();
+  }
 }

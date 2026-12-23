@@ -1,7 +1,12 @@
 @use '../../../styles/mixins';
 
 .line-network-card {
+  @include mixins.card;
   gap: var(--space-16);
+
+  &__title {
+    @include mixins.card-title;
+  }
 
   &__title-link {
     color: inherit;
@@ -22,15 +27,16 @@
   }
 
   &__line-link {
-    @include mixins.hover-and-pressed-overlay(var(--color-track));
+    @include mixins.hover-and-pressed-overlay(var(--line-color));
     width: var(--size-list-item);
     height: var(--size-list-item);
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-full);
-    background: var(--color-track);
+    background: var(--line-color);
     font-weight: 800;
+    color: var(--color-text-on-dark);
     text-decoration: none;
   }
 }

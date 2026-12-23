@@ -1,16 +1,11 @@
 @use '../../styles/mixins';
 
 .departures-page {
+  @include mixins.page-width;
   display: flex;
   flex-direction: column;
-  padding: 0 var(--space-16) var(--space-32);
 
   &__back-link {
     @include mixins.back-button;
-    margin-bottom: var(--space-4);
-  }
-
-  &__timetable {
-    margin-top: var(--space-16);
   }
 }

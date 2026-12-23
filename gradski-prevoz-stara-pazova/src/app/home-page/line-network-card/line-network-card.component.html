@@ -1,5 +1,5 @@
-<section class="card line-network-card">
-  <h2 class="card__title">
+<section class="line-network-card">
+  <h2 class="line-network-card__title">
     <a class="line-network-card__title-link" [routerLink]="['/', lineNetworkPath]">Mapa linija i stajališta</a>
   </h2>
 
@@ -8,7 +8,7 @@
       <li>
         <a
           class="line-network-card__line-link"
-          [style.color]="line.number | lineColor"
+          [style.--line-color]="line.number | lineColor"
           [routerLink]="['/', lineNetworkPath, line.number]"
         >
           <span class="visually-hidden">Linija</span>

@@ -1,4 +1,6 @@
 <header class="app-header">
-  <img [src]="icons.bus.url" [alt]="icons.bus.alt" width="32" height="32">
-  <h1 class="app-header__name">Gradski prevoz Stara Pazova</h1>
+  <a class="app-header__link" [routerLink]="homePath">
+    <img [src]="icons.bus.url" [alt]="icons.bus.alt" width="28" height="28">
+    Gradski prevoz Stara Pazova
+  </a>
 </header>

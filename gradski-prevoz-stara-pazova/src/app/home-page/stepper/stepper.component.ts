@@ -1,9 +1,7 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { StepHeaderComponent } from './step-header/step-header.component';
 import { LineSelectComponent } from './line-select/line-select.component';
 import { BusStopSearchComponent } from './bus-stop-search/bus-stop-search.component';
-import { DirectionSwitchComponent } from '../../core/direction-switch/direction-switch.component';
 import { DEPARTURES_PATH } from '../../shared/constants/route-paths';
 import { ICONS } from '../../shared/constants/icons';
 import { STEPS } from '../../shared/constants/steps';
@@ -12,7 +10,7 @@ import { LineColorPipe } from '../../shared/pipes/line-color.pipe';
 
 @Component({
   selector: 'app-stepper',
-  imports: [StepHeaderComponent, LineSelectComponent, BusStopSearchComponent, DirectionSwitchComponent, LineColorPipe],
+  imports: [LineSelectComponent, BusStopSearchComponent, LineColorPipe],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
 })
@@ -20,6 +18,7 @@ export class StepperComponent {
   private readonly router = inject(Router);
 
   readonly icons = ICONS;
+  readonly totalSteps = STEPS.directionAndBusStop.number;
 
   readonly selectedLine = signal<Line | null>(null);
   readonly isSecondStepShown = signal(false);

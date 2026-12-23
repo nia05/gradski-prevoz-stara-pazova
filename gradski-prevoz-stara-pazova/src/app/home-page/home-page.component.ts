@@ -7,6 +7,5 @@ import { NewsCardComponent } from './news-card/news-card.component';
   selector: 'app-home-page',
   imports: [StepperComponent, LineNetworkCardComponent, NewsCardComponent],
   templateUrl: './home-page.component.html',
-  styleUrl: './home-page.component.scss',
 })
 export class HomePageComponent {}

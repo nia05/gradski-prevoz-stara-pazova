@@ -20,7 +20,7 @@ export class BusStopSearchComponent {
 
   readonly searchText = linkedSignal({ source: this.busStops, computation: () => '' });
   readonly highlightedSuggestionIndex = signal(-1);
-  readonly isInputFocused = signal(false);
+  private readonly isInputFocused = signal(false);
   private readonly isSuggestionListClosedWithEscape = signal(false);
 
   readonly trimmedSearchText = computed(() => this.searchText().trim());
@@ -50,8 +50,9 @@ export class BusStopSearchComponent {
 
   readonly busStopSuggestions = computed(() => (this.isSuggestionListOpen() ? this.matchingBusStops() : []));
   readonly hasNoMatchingBusStops = computed(() => this.isSuggestionListOpen() && this.matchingBusStops().length === 0);
-  readonly isBusStopMissing = computed(() => !this.isInputFocused() && this.searchQuery() !== '' && !this.selectedBusStop());
-  readonly isSearchTextInvalid = computed(() => this.hasCharacterNotInBusStopNames() || this.isBusStopMissing());
+  readonly isBusStopNotSelected = computed(() => !this.isInputFocused() && this.searchQuery() !== '' && !this.selectedBusStop());
+  readonly isBusStopNotFound = computed(() => this.isBusStopNotSelected() && this.matchingBusStops().length === 0);
+  readonly isSearchTextInvalid = computed(() => this.hasCharacterNotInBusStopNames() || this.isBusStopNotSelected());
 
   readonly highlightedSuggestionId = computed(
     () => this.highlightedSuggestionIndex() >= 0 ? this.suggestionIdPrefix + this.highlightedSuggestionIndex() : null
@@ -63,6 +64,14 @@ export class BusStopSearchComponent {
       (busStop: BusStop) => getNames(busStop).includes(this.searchQuery())
     );
     this.setSelectedBusStop(exactMatches.length === 1 ? exactMatches[0] : null);
+  }
+
+  setInputFocused(isFocused: boolean): void {
+    this.isInputFocused.set(isFocused);
+  }
+
+  keepInputFocused(event: MouseEvent): void {
+    event.preventDefault();
   }
 
   clearSearchText(busStopSearchInput: HTMLInputElement): void {

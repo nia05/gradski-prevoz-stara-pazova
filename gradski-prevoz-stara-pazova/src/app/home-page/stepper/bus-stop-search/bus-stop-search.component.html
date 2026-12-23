@@ -8,22 +8,21 @@
     <input
       #busStopSearchInput
       id="bus-stop-search"
-      type="text"
       class="bus-stop-search__input"
       placeholder="Unesi ime stajališta"
       autocomplete="off"
       role="combobox"
       aria-autocomplete="list"
       aria-controls="bus-stop-suggestions"
-      [attr.aria-invalid]="isSearchTextInvalid() || null"
+      [attr.aria-invalid]="isSearchTextInvalid()"
       aria-describedby="bus-stop-error"
       [attr.aria-expanded]="busStopSuggestions().length > 0"
       [attr.aria-activedescendant]="highlightedSuggestionId()"
       [value]="searchText()"
       (input)="updateSearchText(busStopSearchInput.value)"
       (keydown)="navigateBusStopSuggestionsWithKeyboard($event)"
-      (focus)="isInputFocused.set(true)"
-      (blur)="isInputFocused.set(false)"
+      (focus)="setInputFocused(true)"
+      (blur)="setInputFocused(false)"
     >
     @if (selectedBusStop(); as selectedBusStop) {
       <span class="bus-stop-search__selected-place">{{ selectedBusStop.place }}</span>
@@ -40,13 +39,15 @@
   </div>
 
   @if (hasCharacterNotInBusStopNames()) {
-    <p class="bus-stop-search__error" id="bus-stop-error" role="alert">Naziv stajališta ne sadrži taj znak.</p>
-  } @else if (isBusStopMissing()) {
+    <p class="bus-stop-search__error" id="bus-stop-error" role="alert">Naziv stajališta može da sadrži samo slova, brojeve, razmak, tačku i crticu.</p>
+  } @else if (isBusStopNotFound()) {
+    <p class="bus-stop-search__error" id="bus-stop-error" role="alert">Ne postoji stajalište sa tim nazivom.</p>
+  } @else if (isBusStopNotSelected()) {
     <p class="bus-stop-search__error" id="bus-stop-error" role="alert">Izaberi stajalište iz liste.</p>
   }
 
   @if (busStopSuggestions().length) {
-    <ul class="bus-stop-search__dropdown bus-stop-search__suggestions" id="bus-stop-suggestions" role="listbox" aria-label="Predlozi stajališta">
+    <ul class="bus-stop-search__suggestions" id="bus-stop-suggestions" role="listbox" aria-label="Predlozi stajališta">
       @for (busStop of busStopSuggestions(); track busStop.place + busStop.name; let suggestionIndex = $index) {
         <li
           role="option"
@@ -54,7 +55,7 @@
           [id]="suggestionIdPrefix + suggestionIndex"
           [class.is-highlighted]="suggestionIndex === highlightedSuggestionIndex()"
           [attr.aria-selected]="suggestionIndex === highlightedSuggestionIndex()"
-          (mousedown)="$event.preventDefault()"
+          (mousedown)="keepInputFocused($event)"
           (click)="selectBusStop(busStop)"
         >
           <span class="bus-stop-search__suggestion-name-row">
@@ -70,8 +71,8 @@
   }
 
   @if (hasNoMatchingBusStops()) {
-    <div class="bus-stop-search__dropdown bus-stop-search__no-results" role="status">
-      <p class="bus-stop-search__no-results-title">Nema stajališta za „{{ trimmedSearchText() }}“</p>
+    <div class="bus-stop-search__no-results" role="status">
+      <p class="bus-stop-search__no-results-title">Nismo pronašli stajalište „{{ trimmedSearchText() }}“</p>
       <p class="bus-stop-search__no-results-hint">Proveri naziv ili upiši mesto pored stajališta.</p>
     </div>
   }

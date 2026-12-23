@@ -1,47 +1,70 @@
-<div class="stepper" [class.is-second-step]="isSecondStepShown()">
-  @if (isSecondStepShown()) {
-    <button type="button" class="stepper__back-button" (click)="showFirstStep()">
-      <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
-      Nazad
-    </button>
-  }
-
-  <section class="card stepper__card">
-    <app-step-header [currentStep]="currentStep()" />
-
-    @if (isSecondStepShown() && selectedLine(); as selectedLine) {
-      <p class="stepper__selected-line">
-        <span class="line-badge" [style.background-color]="selectedLine.number | lineColor">
-          {{ selectedLine.number }}
-        </span>
-        {{ selectedLine.title }}
-      </p>
-
-      @if (!isCircularLine() && selectedDirection(); as selectedDirection) {
-        <app-direction-switch [directionLabel]="selectedDirection.label" (switchDirection)="switchDirection()" />
-      }
-
-      <app-bus-stop-search [busStops]="selectedDirection()?.busStops ?? []" [(selectedBusStop)]="selectedBusStop" />
-
-      <button
-        type="button"
-        class="stepper__primary-button"
-        [disabled]="!selectedBusStop()"
-        (click)="showDepartures()"
-      >
-        Pokaži polaske
-      </button>
-    } @else {
-      <app-line-select [(selectedLine)]="selectedLine" />
-
-      <button
-        type="button"
-        class="stepper__primary-button"
-        [disabled]="!selectedLine()"
-        (click)="showSecondStep()"
-      >
-        Dalje
+<section class="page-hero" aria-labelledby="stepper-title">
+  <div class="stepper" [class.is-second-step]="isSecondStepShown()">
+    @if (isSecondStepShown()) {
+      <button type="button" class="stepper__back-button" (click)="showFirstStep()">
+        <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
+        Nazad
       </button>
     }
-  </section>
-</div>
+
+    <div class="stepper__body">
+      <div class="stepper__texts">
+        <h1 id="stepper-title" class="page-hero__title">Polasci sa stajališta</h1>
+        <p class="page-hero__description">Saznaj kada ide sledeći autobus sa tvog stajališta.</p>
+      </div>
+
+      <div class="stepper__card">
+        <div class="stepper__progress">
+          <p class="stepper__counter">Korak {{ currentStep().number }} od {{ totalSteps }}</p>
+          <div class="stepper__progress-bar" aria-hidden="true">
+            <div class="stepper__progress-segment is-completed"></div>
+            <div class="stepper__progress-segment" [class.is-completed]="isSecondStepShown()"></div>
+          </div>
+        </div>
+
+        @if (isSecondStepShown() && selectedLine(); as selectedLine) {
+          <p class="stepper__selected-line">
+            <span class="stepper__selected-line-badge" [style.background-color]="selectedLine.number | lineColor">
+              {{ selectedLine.number }}
+            </span>
+            {{ selectedLine.title }}
+          </p>
+
+          @if (!isCircularLine() && selectedDirection(); as selectedDirection) {
+            <div class="stepper__direction">
+              <dl class="stepper__direction-texts">
+                <dt class="field-label">Smer</dt>
+                <dd class="stepper__direction-label" aria-live="polite">{{ selectedDirection.label }}</dd>
+              </dl>
+              <button type="button" class="stepper__switch-direction-button" (click)="switchDirection()">Promeni smer</button>
+            </div>
+          }
+
+          <app-bus-stop-search [busStops]="selectedDirection()?.busStops ?? []" [(selectedBusStop)]="selectedBusStop" />
+        } @else {
+          <app-line-select [(selectedLine)]="selectedLine" />
+        }
+      </div>
+
+      @if (isSecondStepShown()) {
+        <button
+          type="button"
+          class="stepper__primary-button"
+          [disabled]="!selectedBusStop()"
+          (click)="showDepartures()"
+        >
+          Pokaži polaske
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="stepper__primary-button"
+          [disabled]="!selectedLine()"
+          (click)="showSecondStep()"
+        >
+          Dalje
+        </button>
+      }
+    </div>
+  </div>
+</section>

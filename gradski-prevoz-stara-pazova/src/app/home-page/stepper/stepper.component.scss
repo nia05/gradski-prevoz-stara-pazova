@@ -1,21 +1,64 @@
 @use '../../../styles/mixins';
 
 .stepper {
+  @include mixins.page-width;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding-top: var(--space-16);
-
-  &.is-second-step {
-    padding-top: 0;
-  }
 
   &__back-button {
     @include mixins.back-button;
   }
 
-  &__card {
+  &__body {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-16);
+    padding-top: var(--space-16);
+  }
+
+  &.is-second-step &__body {
+    padding-top: var(--space-12);
+  }
+
+  &__texts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: 0 var(--space-4);
+  }
+
+  &__card {
+    @include mixins.card;
+    gap: var(--space-16);
+  }
+
+  &__progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__counter {
+    margin: 0;
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  &__progress-bar {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  &__progress-segment {
+    flex: 1;
+    height: var(--size-progress-bar);
+    border-radius: var(--radius-full);
+    background: var(--color-track);
+
+    &.is-completed {
+      background: var(--color-navy);
+    }
   }
 
   &__selected-line {
@@ -29,13 +72,38 @@
     font-weight: 500;
   }
 
+  &__selected-line-badge {
+    @include mixins.line-badge;
+  }
+
+  &__direction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  &__direction-texts {
+    margin: 0;
+  }
+
+  &__direction-label {
+    margin: 0;
+  }
+
+  &__switch-direction-button {
+    @include mixins.secondary-button-on-dark;
+    flex-shrink: 0;
+    height: var(--size-touch-target);
+    border-radius: var(--radius-8);
+  }
+
   &__primary-button {
     @include mixins.primary-button;
 
     &:disabled {
-      border-color: var(--color-disabled);
-      background: var(--color-disabled);
-      box-shadow: none;
+      opacity: var(--opacity-disabled);
+      background: var(--color-surface-on-dark-hover);
       color: var(--color-text-on-dark);
       cursor: default;
     }

@@ -5,7 +5,7 @@ import { TimetableService } from '../timetable/timetable.service';
 import { BusStopCardComponent } from './bus-stop-card/bus-stop-card.component';
 import { DeparturesTimetableComponent } from './departures-timetable/departures-timetable.component';
 import { ICONS } from '../shared/constants/icons';
-import { DEPARTURES_PATH, ROUTE_PARAM } from '../shared/constants/route-paths';
+import { DEPARTURES_PATH, HOME_PATH, ROUTE_PARAM } from '../shared/constants/route-paths';
 import { CLOCK_REFRESH_INTERVAL_MS } from '../shared/constants/clock';
 import { BusStop, Direction, Line } from '../shared/models/timetable.model';
 import { getDayType } from '../shared/utils/day-type';
@@ -28,6 +28,7 @@ export class DeparturesPageComponent {
   }
 
   readonly icons = ICONS;
+  readonly homePath = HOME_PATH;
 
   private readonly now = signal(new Date());
   readonly currentTime = computed(() => formatClockTime(this.now()));
@@ -67,7 +68,7 @@ export class DeparturesPageComponent {
     if (opposite) {
       this.router.navigate([DEPARTURES_PATH, this.lineNumber(), opposite.directionSlug, opposite.order]);
     } else {
-      this.router.navigate(['/']);
+      this.router.navigate([HOME_PATH]);
     }
   }
 }

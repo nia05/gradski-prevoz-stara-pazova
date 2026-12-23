@@ -15,7 +15,7 @@
     (blur)="closeOptionList()"
   >
     @if (selectedLine(); as selectedLine) {
-      <span class="line-badge" [style.background-color]="selectedLine.number | lineColor">
+      <span class="line-select__selected-badge" [style.background-color]="selectedLine.number | lineColor">
         {{ selectedLine.number }}
       </span>
       <span class="line-select__selected-title">{{ selectedLine.title }}</span>
@@ -39,10 +39,10 @@
             [id]="optionIdPrefix + optionIndex"
             [class.is-highlighted]="optionIndex === highlightedOptionIndex()"
             [attr.aria-selected]="line === selectedLine()"
-            (mousedown)="$event.preventDefault()"
+            (mousedown)="keepButtonFocused($event)"
             (click)="selectLine(line)"
           >
-            <span class="line-badge line-select__option-badge" [style.background-color]="line.number | lineColor">
+            <span class="line-select__option-badge" [style.background-color]="line.number | lineColor">
               {{ line.number }}
             </span>
             <span class="line-select__option-texts">

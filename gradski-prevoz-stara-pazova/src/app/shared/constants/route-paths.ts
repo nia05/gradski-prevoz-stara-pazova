@@ -1,3 +1,4 @@
+export const HOME_PATH = '/';
 export const DEPARTURES_PATH = 'polasci';
 export const LINE_NETWORK_PATH = 'mreza-linija';
 export const NEWS_PATH = 'obavestenja';

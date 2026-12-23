@@ -1,25 +1,28 @@
-<div class="departures-page">
-  <a class="departures-page__back-link" routerLink="/">
-    <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
-    Nazad
-  </a>
+@if (line(); as line) {
+  @if (busStop(); as busStop) {
+    <section class="page-hero" aria-labelledby="bus-stop-name">
+      <div class="departures-page">
+        <a class="departures-page__back-link" [routerLink]="homePath">
+          <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
+          Nazad
+        </a>
 
-  @if (line(); as line) {
-    @if (busStop(); as busStop) {
-      <app-bus-stop-card
-        [line]="line"
-        [busStop]="busStop"
-        [directionLabel]="directionLabel()"
-        [nextDeparture]="nextDeparture()"
-        (switchDirection)="switchDirection()"
-      />
+        <app-bus-stop-card
+          [line]="line"
+          [busStop]="busStop"
+          [directionLabel]="directionLabel()"
+          [nextDeparture]="nextDeparture()"
+          (switchDirection)="switchDirection()"
+        />
+      </div>
+    </section>
 
+    <div class="page-content">
       <app-departures-timetable
-        class="departures-page__timetable"
         [busStop]="busStop"
         [todayDayType]="todayDayType()"
         [currentTime]="currentTime()"
       />
-    }
+    </div>
   }
-</div>
+}
