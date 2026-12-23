@@ -1,8 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LINE_NETWORK_PATH } from '../../shared/constants/route-paths';
-import { LineOption } from '../../shared/models/line-option.model';
-import { BusStopOption } from '../../shared/models/bus-stop-option.model';
+import { BusStop, Line } from '../../shared/models/timetable.model';
 import { NextDeparture } from '../../shared/models/next-departure.model';
 import { LineColorPipe } from '../../shared/pipes/line-color.pipe';
 
@@ -13,8 +12,8 @@ import { LineColorPipe } from '../../shared/pipes/line-color.pipe';
   styleUrl: './bus-stop-card.component.scss',
 })
 export class BusStopCardComponent {
-  readonly lineOption = input.required<LineOption>();
-  readonly busStopOption = input.required<BusStopOption>();
+  readonly line = input.required<Line>();
+  readonly busStop = input.required<BusStop>();
   readonly directionLabel = input.required<string | null>();
   readonly nextDeparture = input.required<NextDeparture | null>();
   readonly switchDirection = output();
