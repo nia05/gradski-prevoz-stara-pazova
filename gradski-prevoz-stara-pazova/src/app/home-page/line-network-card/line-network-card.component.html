@@ -4,15 +4,15 @@
   </h2>
 
   <ul class="line-network-card__lines">
-    @for (lineOption of lineOptions; track lineOption.lineNumber) {
+    @for (line of lines(); track line.number) {
       <li>
         <a
           class="line-network-card__line-link"
-          [style.color]="lineOption.lineNumber | lineColor"
-          [routerLink]="['/', lineNetworkPath, lineOption.lineNumber]"
+          [style.color]="line.number | lineColor"
+          [routerLink]="['/', lineNetworkPath, line.number]"
         >
           <span class="visually-hidden">Linija</span>
-          {{ lineOption.lineNumber }}
+          {{ line.number }}
         </a>
       </li>
     }

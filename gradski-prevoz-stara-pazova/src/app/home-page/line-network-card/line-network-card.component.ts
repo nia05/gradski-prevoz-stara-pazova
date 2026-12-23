@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LINE_OPTIONS } from '../../shared/constants/line-options';
+import { TimetableService } from '../../timetable/timetable.service';
 import { LineColorPipe } from '../../shared/pipes/line-color.pipe';
 import { LINE_NETWORK_PATH } from '../../shared/constants/route-paths';
 
@@ -11,6 +11,6 @@ import { LINE_NETWORK_PATH } from '../../shared/constants/route-paths';
   styleUrl: './line-network-card.component.scss',
 })
 export class LineNetworkCardComponent {
-  readonly lineOptions = LINE_OPTIONS;
+  readonly lines = inject(TimetableService).lines;
   readonly lineNetworkPath = LINE_NETWORK_PATH;
 }
