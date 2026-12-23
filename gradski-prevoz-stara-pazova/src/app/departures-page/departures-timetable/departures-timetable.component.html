@@ -1,0 +1,63 @@
+<section class="card departures-timetable" aria-labelledby="departures-timetable-title">
+  <h2 id="departures-timetable-title" class="card__title">Red vožnje</h2>
+
+  <div class="departures-timetable__days">
+    @for (dayTab of dayTabs; track dayTab.dayType) {
+      <button
+        type="button"
+        class="departures-timetable__day"
+        [class.is-selected]="dayTab.dayType === selectedDayType()"
+        [attr.aria-pressed]="dayTab.dayType === selectedDayType()"
+        (click)="selectDayType(dayTab.dayType)"
+      >
+        {{ dayTab.label }}
+      </button>
+    }
+  </div>
+
+  @if (earlierDepartureTimes().length > 0) {
+    <button
+      type="button"
+      class="departures-timetable__earlier-toggle"
+      [attr.aria-expanded]="isEarlierDeparturesListShown()"
+      (click)="toggleEarlierDeparturesList()"
+    >
+      @if (isEarlierDeparturesListShown()) {
+        Sakrij ranije polaske
+        <img [src]="icons.hideEarlierDepartures.url" [alt]="icons.hideEarlierDepartures.alt" width="20" height="20">
+      } @else {
+        Raniji polasci ({{ earlierDepartureTimes().length }})
+        <img [src]="icons.showEarlierDepartures.url" [alt]="icons.showEarlierDepartures.alt" width="20" height="20">
+      }
+    </button>
+  }
+
+  @if (departureHours().length > 0) {
+    <ul class="departures-timetable__hours">
+      @for (departureHour of departureHours(); track departureHour.hour) {
+        <li class="departures-timetable__hour-row">
+          <span class="departures-timetable__hour" aria-hidden="true">{{ departureHour.hour }}</span>
+          <span class="departures-timetable__minutes">
+            @for (departureTime of departureHour.departureTimes; track departureTime.time) {
+              <time
+                class="departures-timetable__minute"
+                [class.is-next]="departureTime.time === nextDepartureTime()"
+                [class.is-past]="departureTime.isPast"
+                [attr.datetime]="departureTime.time"
+              >
+                <span aria-hidden="true">{{ departureTime.minutes }}</span>
+                <span class="visually-hidden">
+                  {{ departureTime.time }}@if (departureTime.time === nextDepartureTime()) {, sledeći polazak}
+                </span>
+              </time>
+            }
+          </span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (hasNoMoreDeparturesToday()) {
+    <p class="departures-timetable__no-departures">Danas više nema polazaka.</p>
+  }
+</section>
