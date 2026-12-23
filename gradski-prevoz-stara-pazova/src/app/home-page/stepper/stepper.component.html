@@ -11,17 +11,17 @@
 
     @if (isSecondStepShown() && selectedLine(); as selectedLine) {
       <p class="stepper__selected-line">
-        <span class="line-badge" [style.background-color]="selectedLine.lineNumber | lineColor">
-          {{ selectedLine.lineNumber }}
+        <span class="line-badge" [style.background-color]="selectedLine.number | lineColor">
+          {{ selectedLine.number }}
         </span>
         {{ selectedLine.title }}
       </p>
 
-      @if (!isCircularLine()) {
-        <app-direction-switch [directionLabel]="selectedDirection().label" (switchDirection)="switchDirection()" />
+      @if (!isCircularLine() && selectedDirection(); as selectedDirection) {
+        <app-direction-switch [directionLabel]="selectedDirection.label" (switchDirection)="switchDirection()" />
       }
 
-      <app-bus-stop-search [busStops]="selectedDirectionBusStops()" [(selectedBusStop)]="selectedBusStop" />
+      <app-bus-stop-search [busStops]="selectedDirection()?.busStops ?? []" [(selectedBusStop)]="selectedBusStop" />
 
       <button
         type="button"
