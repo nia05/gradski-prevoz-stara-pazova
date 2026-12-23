@@ -1,33 +1,30 @@
-import { Component, computed, model, signal } from '@angular/core';
+import { Component, computed, inject, model, signal } from '@angular/core';
 import { ICONS } from '../../../shared/constants/icons';
-import { LINE_OPTIONS } from '../../../shared/constants/line-options';
-import { LineOption } from '../../../shared/models/line-option.model';
-import { createLineColor } from '../../../shared/utils/line-color';
+import { KEY } from '../../../shared/constants/keyboard';
+import { TimetableService } from '../../../timetable/timetable.service';
+import { Line } from '../../../shared/models/timetable.model';
+import { LineColorPipe } from '../../../shared/pipes/line-color.pipe';
 import { getNextOptionIndex, getPreviousOptionIndex, scrollOptionIntoView } from '../../../shared/utils/listbox-navigation';
 
 @Component({
   selector: 'app-line-select',
+  imports: [LineColorPipe],
   templateUrl: './line-select.component.html',
   styleUrl: './line-select.component.scss',
 })
 export class LineSelectComponent {
-  readonly selectedLine = model<LineOption | null>(null);
+  readonly selectedLine = model<Line | null>(null);
 
   readonly icons = ICONS;
-  readonly lineOptions = LINE_OPTIONS;
-  readonly createLineColor = createLineColor;
+  readonly lines = inject(TimetableService).lines;
+  readonly optionIdPrefix = 'line-option-';
 
   readonly isOptionListOpen = signal(false);
   readonly highlightedOptionIndex = signal(-1);
 
-  readonly highlightedOptionId = computed(() => {
-    const highlightedIndex = this.highlightedOptionIndex();
-    return this.isOptionListOpen() && highlightedIndex >= 0 ? this.createOptionId(highlightedIndex) : null;
-  });
-
-  createOptionId(optionIndex: number): string {
-    return `line-option-${optionIndex}`;
-  }
+  readonly highlightedOptionId = computed(() =>
+    this.isOptionListOpen() && this.highlightedOptionIndex() >= 0 ? this.optionIdPrefix + this.highlightedOptionIndex() : null,
+  );
 
   toggleOptionList(): void {
     if (this.isOptionListOpen()) {
@@ -41,16 +38,16 @@ export class LineSelectComponent {
     this.isOptionListOpen.set(false);
   }
 
-  selectLine(lineOption: LineOption): void {
-    this.selectedLine.set(lineOption);
+  selectLine(line: Line): void {
+    this.selectedLine.set(line);
     this.closeOptionList();
   }
 
   navigateLineOptionsWithKeyboard(event: KeyboardEvent): void {
     const highlightedIndex = this.highlightedOptionIndex();
-    const optionCount = this.lineOptions.length;
+    const optionCount = this.lines().length;
     switch (event.key) {
-      case 'ArrowDown':
+      case KEY.arrowDown:
         event.preventDefault();
         if (this.isOptionListOpen()) {
           this.highlightOption(getNextOptionIndex(highlightedIndex, optionCount));
@@ -58,7 +55,7 @@ export class LineSelectComponent {
           this.openOptionList();
         }
         break;
-      case 'ArrowUp':
+      case KEY.arrowUp:
         event.preventDefault();
         if (this.isOptionListOpen()) {
           this.highlightOption(getPreviousOptionIndex(highlightedIndex, optionCount));
@@ -66,14 +63,14 @@ export class LineSelectComponent {
           this.openOptionList();
         }
         break;
-      case 'Enter':
-      case ' ':
-        if (this.isOptionListOpen() && highlightedIndex >= 0) {
+      case KEY.enter:
+      case KEY.space:
+        if (this.isOptionListOpen() && this.lines()[highlightedIndex]) {
           event.preventDefault();
-          this.selectLine(this.lineOptions[highlightedIndex]);
+          this.selectLine(this.lines()[highlightedIndex]);
         }
         break;
-      case 'Escape':
+      case KEY.escape:
         this.closeOptionList();
         break;
     }
@@ -81,11 +78,14 @@ export class LineSelectComponent {
 
   private openOptionList(): void {
     this.isOptionListOpen.set(true);
-    this.highlightOption(this.lineOptions.findIndex((lineOption) => lineOption === this.selectedLine()));
+    const selectedLineIndex = this.lines().findIndex(
+      (line: Line) => line === this.selectedLine()
+    );
+    this.highlightOption(selectedLineIndex);
   }
 
   private highlightOption(optionIndex: number): void {
     this.highlightedOptionIndex.set(optionIndex);
-    scrollOptionIntoView(this.createOptionId(optionIndex));
+    scrollOptionIntoView(this.optionIdPrefix + optionIndex);
   }
 }
