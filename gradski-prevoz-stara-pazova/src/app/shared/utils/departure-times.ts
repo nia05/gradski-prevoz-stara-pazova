@@ -1,19 +1,7 @@
 import { DayType } from '../constants/day-type';
 import { DepartureHour } from '../models/departure-hour.model';
 import { NextDeparture } from '../models/next-departure.model';
-import { Departure } from '../models/timetable.model';
 import { getDayType, getNextDay } from './day-type';
-
-export function getDepartureTimesByDayType(
-  schedule: Record<DayType, Departure[]>,
-  busStopIndexes: number[]
-): Record<DayType, string[]> {
-  return {
-    weekday: getDepartureTimesAtBusStops(schedule.weekday, busStopIndexes),
-    saturday: getDepartureTimesAtBusStops(schedule.saturday, busStopIndexes),
-    sunday: getDepartureTimesAtBusStops(schedule.sunday, busStopIndexes),
-  };
-}
 
 export function findNextDeparture(
   departureTimesByDayType: Record<DayType, string[]>,
@@ -58,22 +46,6 @@ export function groupTimesByHour(
 
 export function getHour(time: string): string {
   return time.split(':')[0];
-}
-
-function getDepartureTimesAtBusStops(
-  departures: Departure[],
-  busStopIndexes: number[]
-): string[] {
-  const departureTimes: string[] = [];
-  for (const departure of departures) {
-    for (const busStopIndex of busStopIndexes) {
-      const time = departure.times[busStopIndex];
-      if (time && !departureTimes.includes(time)) {
-        departureTimes.push(time);
-      }
-    }
-  }
-  return departureTimes.sort();
 }
 
 function convertToMinutes(time: string): number {

@@ -9,9 +9,11 @@ import { NEWS_URL } from '../shared/constants/data-urls';
 export class NewsService {
   private readonly http = inject(HttpClient);
 
-  readonly newsArticles = toSignal(
-    this.http.get<NewsFeed>(NEWS_URL).pipe(
-      map((newsFeed) => newsFeed.news)),
-      { initialValue: [] as NewsArticle[] },
+  private readonly newsArticlesFromServer = this.http.get<NewsFeed>(NEWS_URL).pipe(
+    map(
+      (newsFeed: NewsFeed) => newsFeed.news
+    )
   );
+
+  readonly newsArticles = toSignal(this.newsArticlesFromServer, { initialValue: [] as NewsArticle[] });
 }

@@ -1,4 +1,3 @@
-import { DirectionCode } from '../constants/direction';
 import { DayType } from '../constants/day-type';
 
 export interface Timetable {
@@ -7,21 +6,21 @@ export interface Timetable {
 
 export interface Line {
   number: number;
+  title: string;
+  subtitle?: string;
   directions: Direction[];
 }
 
 export interface Direction {
-  code: DirectionCode;
-  stops: BusStop[];
-  schedule: Record<DayType, Departure[]>;
+  label: string;
+  slug: string;
+  busStops: BusStop[];
 }
 
 export interface BusStop {
   order: number;
   place: string;
   name: string;
-}
-
-export interface Departure {
-  times: (string | null)[];
+  description?: string;
+  departureTimes: Record<DayType, string[]>;
 }

@@ -9,9 +9,11 @@ import { TIMETABLE_URL } from '../shared/constants/data-urls';
 export class TimetableService {
   private readonly http = inject(HttpClient);
 
-  readonly lines = toSignal(
-    this.http.get<Timetable>(TIMETABLE_URL).pipe(
-      map((timetable) => timetable.lines)),
-      { initialValue: [] as Line[] },
+  private readonly linesFromServer = this.http.get<Timetable>(TIMETABLE_URL).pipe(
+    map(
+      (timetable: Timetable) => timetable.lines
+    )
   );
+
+  readonly lines = toSignal(this.linesFromServer, { initialValue: [] as Line[] });
 }
