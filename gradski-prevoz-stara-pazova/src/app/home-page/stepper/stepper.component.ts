@@ -24,7 +24,7 @@ export class StepperComponent {
   readonly selectedLine = signal<Line | null>(null);
   readonly isSecondStepShown = signal(false);
 
-  readonly isCircularLine = computed(() => this.selectedLine()?.directions.length === 1);
+  readonly isCircularLine = computed(() => this.selectedLine()?.isCircular);
   readonly currentStep = computed(() => (this.isSecondStepShown() ? STEPS.directionAndBusStop : STEPS.lineSelection));
 
   readonly selectedDirection = linkedSignal(() => this.selectedLine()?.directions[0]);
