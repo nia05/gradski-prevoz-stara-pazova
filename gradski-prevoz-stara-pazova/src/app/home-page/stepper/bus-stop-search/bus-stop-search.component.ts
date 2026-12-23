@@ -1,11 +1,10 @@
 import { Component, computed, input, linkedSignal, model, signal } from '@angular/core';
 import { ICONS } from '../../../shared/constants/icons';
-import { BusStop } from '../../../shared/models/timetable.model';
-import { getNextOptionIndex, getPreviousOptionIndex, scrollOptionIntoView } from '../../../shared/utils/listbox-navigation';
-import { BusStopOption } from '../../../shared/models/bus-stop-option.model';
-import { createBusStopOptions } from '../../../shared/utils/bus-stop-options';
+import { KEY } from '../../../shared/constants/keyboard';
 import { CHARACTER_NOT_IN_BUS_STOP_NAMES } from '../../../shared/constants/bus-stop-name-characters';
 import { SERBIAN_LATIN_LOCALE_ID } from '../../../shared/constants/locale';
+import { BusStop } from '../../../shared/models/timetable.model';
+import { getNextOptionIndex, getPreviousOptionIndex, scrollOptionIntoView } from '../../../shared/utils/listbox-navigation';
 
 @Component({
   selector: 'app-bus-stop-search',
@@ -14,122 +13,112 @@ import { SERBIAN_LATIN_LOCALE_ID } from '../../../shared/constants/locale';
 })
 export class BusStopSearchComponent {
   readonly busStops = input.required<BusStop[]>();
-  readonly selectedBusStop = model<BusStopOption | null>(null);
+  readonly selectedBusStop = model<BusStop | null>(null);
 
   readonly icons = ICONS;
-
   readonly suggestionIdPrefix = 'bus-stop-suggestion-';
+
   readonly searchText = linkedSignal({ source: this.busStops, computation: () => '' });
   readonly highlightedSuggestionIndex = signal(-1);
   readonly isInputFocused = signal(false);
   private readonly isSuggestionListClosedWithEscape = signal(false);
 
-  private readonly busStopOptions = computed(() => createBusStopOptions(this.busStops()));
+  readonly trimmedSearchText = computed(() => this.searchText().trim());
+  private readonly searchQuery = computed(() => normalizeName(this.searchText()));
 
-  private readonly matchingBusStopOptions = computed(() => {
-    const searchText = trimAndLowercase(this.searchText());
-    if (!searchText) {
+  private readonly matchingBusStops = computed(() => {
+    if (!this.searchQuery()) {
       return [];
     }
-    return this.busStopOptions().filter((busStopOption) =>
-      getSearchableNames(busStopOption).some((name) => name.includes(searchText)),
+    return this.busStops().filter(
+      (busStop: BusStop) => getNames(busStop).some(
+        (name: string) => name.includes(this.searchQuery())
+      )
     );
   });
-
-  readonly trimmedSearchText = computed(() => this.searchText().trim());
-  private readonly isSearchTextEntered = computed(() => this.trimmedSearchText() !== '');
 
   readonly hasCharacterNotInBusStopNames = computed(() => CHARACTER_NOT_IN_BUS_STOP_NAMES.test(this.searchText()));
 
   private readonly isSuggestionListOpen = computed(
     () =>
       this.isInputFocused() &&
-      !this.hasCharacterNotInBusStopNames() &&
-      this.isSearchTextEntered() &&
+      this.searchQuery() !== '' &&
       !this.selectedBusStop() &&
+      !this.hasCharacterNotInBusStopNames() &&
       !this.isSuggestionListClosedWithEscape(),
   );
 
-  readonly busStopSuggestions = computed(() => (this.isSuggestionListOpen() ? this.matchingBusStopOptions() : []));
-
-  readonly hasNoMatchingBusStops = computed(
-    () => this.isSuggestionListOpen() && this.matchingBusStopOptions().length === 0,
-  );
-
-  readonly isBusStopMissing = computed(
-    () => !this.isInputFocused() && this.isSearchTextEntered() && !this.selectedBusStop(),
-  );
-
+  readonly busStopSuggestions = computed(() => (this.isSuggestionListOpen() ? this.matchingBusStops() : []));
+  readonly hasNoMatchingBusStops = computed(() => this.isSuggestionListOpen() && this.matchingBusStops().length === 0);
+  readonly isBusStopMissing = computed(() => !this.isInputFocused() && this.searchQuery() !== '' && !this.selectedBusStop());
   readonly isSearchTextInvalid = computed(() => this.hasCharacterNotInBusStopNames() || this.isBusStopMissing());
 
-  readonly highlightedSuggestionId = computed(() => {
-    const highlightedIndex = this.highlightedSuggestionIndex();
-    return highlightedIndex >= 0 ? this.suggestionIdPrefix + highlightedIndex : null;
-  });
+  readonly highlightedSuggestionId = computed(() =>
+    this.highlightedSuggestionIndex() >= 0 ? this.suggestionIdPrefix + this.highlightedSuggestionIndex() : null,
+  );
+
+  updateSearchText(searchText: string): void {
+    this.searchText.set(searchText);
+    const exactMatches = this.matchingBusStops().filter(
+      (busStop: BusStop) => getNames(busStop).includes(this.searchQuery())
+    );
+    this.setSelectedBusStop(exactMatches.length === 1 ? exactMatches[0] : null);
+  }
 
   clearSearchText(busStopSearchInput: HTMLInputElement): void {
     this.updateSearchText('');
     busStopSearchInput.focus();
   }
 
-  updateSearchText(searchText: string): void {
-    this.searchText.set(searchText);
-    const exactName = trimAndLowercase(searchText);
-    const exactMatches = this.matchingBusStopOptions().filter((busStopOption) =>
-      getSearchableNames(busStopOption).includes(exactName),
-    );
-    this.setSelectedBusStop(exactMatches.length === 1 ? exactMatches[0] : null);
-  }
-
-  selectBusStop(busStopOption: BusStopOption): void {
-    this.searchText.set(busStopOption.name);
-    this.setSelectedBusStop(busStopOption);
+  selectBusStop(busStop: BusStop): void {
+    this.searchText.set(busStop.name);
+    this.setSelectedBusStop(busStop);
   }
 
   navigateBusStopSuggestionsWithKeyboard(event: KeyboardEvent): void {
-    const busStopSuggestions = this.busStopSuggestions();
-    if (!busStopSuggestions.length) {
+    const suggestions = this.busStopSuggestions();
+    const highlightedIndex = this.highlightedSuggestionIndex();
+    if (suggestions.length === 0) {
       return;
     }
-    const highlightedIndex = this.highlightedSuggestionIndex();
     switch (event.key) {
-      case 'ArrowDown':
+      case KEY.arrowDown:
         event.preventDefault();
-        this.highlightSuggestion(getNextOptionIndex(highlightedIndex, busStopSuggestions.length));
+        this.highlightSuggestion(getNextOptionIndex(highlightedIndex, suggestions.length));
         break;
-      case 'ArrowUp':
+      case KEY.arrowUp:
         event.preventDefault();
-        this.highlightSuggestion(getPreviousOptionIndex(highlightedIndex, busStopSuggestions.length));
+        this.highlightSuggestion(getPreviousOptionIndex(highlightedIndex, suggestions.length));
         break;
-      case 'Enter':
-        if (highlightedIndex >= 0) {
+      case KEY.enter:
+        if (suggestions[highlightedIndex]) {
           event.preventDefault();
-          this.selectBusStop(busStopSuggestions[highlightedIndex]);
+          this.selectBusStop(suggestions[highlightedIndex]);
         }
         break;
-      case 'Escape':
+      case KEY.escape:
         this.isSuggestionListClosedWithEscape.set(true);
         this.highlightedSuggestionIndex.set(-1);
         break;
     }
   }
 
-  private setSelectedBusStop(busStopOption: BusStopOption | null): void {
-    this.selectedBusStop.set(busStopOption);
-    this.highlightedSuggestionIndex.set(-1);
-    this.isSuggestionListClosedWithEscape.set(false);
-  }
-
   private highlightSuggestion(suggestionIndex: number): void {
     this.highlightedSuggestionIndex.set(suggestionIndex);
     scrollOptionIntoView(this.suggestionIdPrefix + suggestionIndex);
   }
+
+  private setSelectedBusStop(busStop: BusStop | null): void {
+    this.selectedBusStop.set(busStop);
+    this.highlightedSuggestionIndex.set(-1);
+    this.isSuggestionListClosedWithEscape.set(false);
+  }
 }
 
-function getSearchableNames(busStopOption: BusStopOption): string[] {
-  return [busStopOption.name, busStopOption.description ?? ''].map(trimAndLowercase);
+function getNames(busStop: BusStop): string[] {
+  return [busStop.name, busStop.description ?? ''].map(normalizeName);
 }
 
-function trimAndLowercase(text: string): string {
-  return text.trim().toLocaleLowerCase(SERBIAN_LATIN_LOCALE_ID);
+function normalizeName(name: string): string {
+  return name.trim().toLocaleLowerCase(SERBIAN_LATIN_LOCALE_ID);
 }

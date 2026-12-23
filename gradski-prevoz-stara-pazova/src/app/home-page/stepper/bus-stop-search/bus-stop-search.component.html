@@ -47,7 +47,7 @@
 
   @if (busStopSuggestions().length) {
     <ul class="bus-stop-search__dropdown bus-stop-search__suggestions" id="bus-stop-suggestions" role="listbox" aria-label="Predlozi stajališta">
-      @for (busStopOption of busStopSuggestions(); track busStopOption.place + busStopOption.name; let suggestionIndex = $index) {
+      @for (busStop of busStopSuggestions(); track busStop.place + busStop.name; let suggestionIndex = $index) {
         <li
           role="option"
           class="bus-stop-search__suggestion"
@@ -55,14 +55,14 @@
           [class.is-highlighted]="suggestionIndex === highlightedSuggestionIndex()"
           [attr.aria-selected]="suggestionIndex === highlightedSuggestionIndex()"
           (mousedown)="$event.preventDefault()"
-          (click)="selectBusStop(busStopOption)"
+          (click)="selectBusStop(busStop)"
         >
           <span class="bus-stop-search__suggestion-name-row">
-            <span class="bus-stop-search__suggestion-name">{{ busStopOption.name }}</span>
-            <span class="bus-stop-search__suggestion-detail">{{ busStopOption.place }}</span>
+            <span class="bus-stop-search__suggestion-name">{{ busStop.name }}</span>
+            <span class="bus-stop-search__suggestion-detail">{{ busStop.place }}</span>
           </span>
-          @if (busStopOption.description) {
-            <span class="bus-stop-search__suggestion-detail">{{ busStopOption.description }}</span>
+          @if (busStop.description) {
+            <span class="bus-stop-search__suggestion-detail">{{ busStop.description }}</span>
           }
         </li>
       }
