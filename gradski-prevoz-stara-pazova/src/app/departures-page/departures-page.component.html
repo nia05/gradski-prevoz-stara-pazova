@@ -16,7 +16,7 @@
 
       <app-departures-timetable
         class="departures-page__timetable"
-        [departureTimesByDayType]="busStop.departureTimes"
+        [busStop]="busStop"
         [todayDayType]="todayDayType()"
         [currentTime]="currentTime()"
       />

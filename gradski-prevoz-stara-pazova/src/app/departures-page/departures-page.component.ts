@@ -37,45 +37,35 @@ export class DeparturesPageComponent {
   private readonly directionSlug = computed(() => this.routeParams().get(ROUTE_PARAM.direction));
   private readonly busStopOrder = computed(() => Number(this.routeParams().get(ROUTE_PARAM.busStopOrder)));
 
-  readonly line = computed(() =>
-    this.timetableService.lines().find(
+  readonly line = computed(
+    () => this.timetableService.lines().find(
       (line: Line) => line.number === this.lineNumber()
     )
   );
 
-  private readonly direction = computed(() =>
-    this.line()?.directions.find(
+  private readonly direction = computed(
+    () => this.line()?.directions.find(
       (direction: Direction) => direction.slug === this.directionSlug()
     )
   );
 
-  private readonly otherDirection = computed(() =>
-    this.line()?.directions.find(
-      (direction: Direction) => direction.slug !== this.directionSlug()
-    )
-  );
+  readonly directionLabel = computed(() => (this.line()?.isCircular ? null : (this.direction()?.label ?? null)));
 
-  readonly directionLabel = computed(() => (this.otherDirection() ? (this.direction()?.label ?? null) : null));
-
-  readonly busStop = computed(() =>
-    this.direction()?.busStops.find(
+  readonly busStop = computed(
+    () => this.direction()?.busStops.find(
       (busStop: BusStop) => busStop.order === this.busStopOrder()
     )
   );
 
   readonly nextDeparture = computed(() => {
     const busStop = this.busStop();
-    return busStop ? findNextDeparture(busStop.departureTimes, this.now()) : null;
+    return busStop ? findNextDeparture(busStop.departureHours, this.now()) : null;
   });
 
   switchDirection(): void {
-    const otherDirection = this.otherDirection();
-    const sameBusStop = otherDirection?.busStops.find(
-      (busStop: BusStop) => busStop.place === this.busStop()?.place && busStop.name === this.busStop()?.name
-    );
-
-    if (otherDirection && sameBusStop) {
-      this.router.navigate([DEPARTURES_PATH, this.lineNumber(), otherDirection.slug, sameBusStop.order]);
+    const opposite = this.busStop()?.opposite;
+    if (opposite) {
+      this.router.navigate([DEPARTURES_PATH, this.lineNumber(), opposite.directionSlug, opposite.order]);
     } else {
       this.router.navigate(['/']);
     }

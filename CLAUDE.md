@@ -14,8 +14,9 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
     - `home-page/`: home page (stepper + info cards)
       - `line-network-card/`, `notices-card/`: the "Mreža linija" and "Obaveštenja o prevozu" cards; their shared card look is the global `.info-card` class in `src/styles.scss`
       - `stepper/`: the two-step stepper (line, then direction and stop); `step-header/` is the step title + progress bar; `bus-stop-search/` is the bus stop field with suggestions (combobox)
-    - `departures-page/`: departures screen at `/polasci/:lineId/:direction/:busStopOrder` (placeholder, not built yet); `departures-route.ts` holds its path and parameter names
-    - `timetable/`: data model, `TimetableService` (loads `timetable.json`), `line-options.ts` and `bus-stop-display-names.ts`
+    - `departures-page/`: departures screen at `/polasci/:lineId/:direction/:busStopOrder`; `bus-stop-card/` (stop, next departure, actions) and `departures-timetable/` (day tabs + departures by hour)
+    - `core/direction-switch/`: "Smer" + "Promeni" block of the stepper
+    - `timetable/`: `TimetableService` (loads `timetable.json`)
 - `CLAUDE.md`, `README.md`: at the repository root
 
 ## Commands (inside `gradski-prevoz-stara-pazova/`)
@@ -28,14 +29,14 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
 
 - **Code, data, comments, commit messages and docs: English.**
 - **UI text the user sees: Serbian (Latin script).** Example: "Sledeći polazak", "Radni dan", "Subota", "Nedelja i praznici".
-- Proper names (stop names, places, operator) stay as in the source timetables. Changes in the UI only: the road-side suffix `- d` / `- l` is hidden ("Kuća fudbala - d" is shown as "Kuća fudbala"), and abbreviated stop names get clearer display names (see "Stop options in the search").
+- Proper names (stop names, places, operator) stay as in the source timetables. Changes in the UI only: the road-side suffix `- d` / `- l` is hidden ("Kuća fudbala - d" is shown as "Kuća fudbala"), and abbreviated stop names get clearer display names (see "UI data in the JSON").
 
 ## Screens (from Figma)
 
 | Screen | Route | Status |
 |---|---|---|
 | Home page with stepper | `/` | built |
-| Departures from a stop | `/polasci/:lineId/:direction/:busStopOrder` | placeholder (empty page) |
+| Departures from a stop | `/polasci/:lineId/:direction/:busStopOrder` | built |
 | Line network (map per line) | – | not built |
 | Transport notices | – | not built |
 
@@ -48,20 +49,34 @@ UX portfolio project: a mobile-first web app showing public bus timetables for t
    - Stop search field: typing shows matching stops of the selected line and direction; picking one fills the field. It is an ARIA combobox (listbox of options): arrow keys move through suggestions, Enter picks, Escape closes the list. Only stops from `timetable.json` are accepted: a stop is picked from the list, or by typing its exact name (UI name or timetable name) when that name is unique in the direction. Text that matches no stop is an error: red field border (`--color-error`) and the message "Ne postoji stajalište sa tim nazivom." under the field (`role="alert"`, linked with `aria-describedby`), plus `aria-invalid`. This error state is not in Figma yet. Changing the direction clears the stop.
    - "Prikaži polaske" is disabled until a stop is picked. Then it opens `/polasci/:lineId/:direction/:busStopOrder`, e.g. `/polasci/2/prema-krnjesevcima/12`:
      - `lineId`: line number.
-     - `direction`: slug of the direction label ("Prema Krnješevcima" → `prema-krnjesevcima`); `kruzna` for circular lines.
+     - `direction`: the direction's `slug` from `timetable.json` ("Prema Krnješevcima" → `prema-krnjesevcima`); `kruzna` for circular lines.
      - `busStopOrder`: the stop's `order` in that direction in `timetable.json` (unique, unlike names: "Centar" is in both Vojka and Krnješevci). When both road sides are one option, the first one's order is used.
 - Progress: "Korak X od 2" plus two bars under the title.
 - Below the stepper: cards "Mreža linija" and "Obaveštenja o prevozu". They have no links yet; their screens are not built.
 
+### Departures screen
+
+- "Nazad" link goes to the home page.
+- Bus stop card: line badge + title, stop name (h2), "place | direction" (place only for circular lines), countdown box, then two buttons: "Promeni smer" (hidden for circular lines; opens the same stop in the other direction, or the home page when that direction has no stop with the same place + name) and "Stajalište na mapi" (link to `/mreza-linija/:lineId`).
+- Countdown: the first departure today later than the current time (refreshed every 30 s), shown as "12:45  Za 12 min" ("Za 1 h 25 min" from one hour on). When there is none today: "sutra  05:00" with the first departure of the next day.
+- Departures of a stop include both road sides of the stop (same `place` + name without suffix).
+- Timetable: day tabs Radni dan / Subota / Nedelja (buttons with `aria-pressed`), default is today. For today, the list starts at the hour of the next departure; departures in earlier hours are hidden behind the toggle "Raniji polasci (N)" (expanded: "Sakrij ranije polaske"). Past minutes are muted and the next departure is highlighted; when none are left, "Danas više nema polazaka." Other days show all departures. Rows are grouped by hour; each row shows the minutes.
+
 ### Stop options in the search
 
-- One option per `place` + stop name, with the road-side suffix removed, so both road sides of a stop are one option.
-- Each suggestion shows the stop name on the left and its place on the right (smaller text). The picked stop shows the same way inside the field.
-- `timetable/bus-stop-display-names.ts` maps abbreviated stop names to clearer UI names ("Stara Pazova AS" → "Autobuska stanica", "N. Pazovi" → "Novoj Pazovi"). The UI shows the clearer name; search matches both names.
+- One option per entry in the direction's `busStops` (both road sides of a stop are already one entry).
+- Each suggestion shows the stop name on the left and its place on the right (smaller text), plus the optional description. The picked stop shows the same way inside the field. Search matches name and description.
 
-### Line options
+### UI data in the JSON
 
-`timetable/line-options.ts` (`LINE_OPTIONS`) holds UI text per line: title, optional subtitle and direction labels (Serbian). Line colours are CSS variables `--color-line-1` … `--color-line-8` in `src/styles/_tokens.scss`. Timetable data itself stays in `timetable.json`.
+The app reads only the UI fields of `timetable.json` and does no data processing: everything it shows is written in the JSON.
+
+- Line: `title`, optional `subtitle` (Serbian).
+- Direction: `label` ("Prema Krnješevcima", `Kružna` for circular lines) and URL `slug`. Circular lines have one direction.
+- Direction `busStops[]`: `{ order, place, name, description?, departureTimes: { weekday[], saturday[], sunday[] } }`. One entry per `place` + name without road-side suffix (both road sides merged); `name` is the clear UI name ("Stara Pazova AS" → "Autobuska stanica"); `departureTimes` are the sorted, unique times of both road sides; `order` is the first road side's `order` in `stops[]`.
+- Prefer adding fields to the JSON over computing them in code (MVP).
+
+Line colours are CSS variables `--color-line-1` … `--color-line-8` in `src/styles/_tokens.scss`.
 
 ### Day type
 
@@ -71,8 +86,8 @@ The user chooses the day type. Default is based on the calendar (Mon–Fri `week
 
 ```
 operator, dayTypes, notes[], corrections[],
-lines[] → { number, name, type ("city" | "suburban"), registrationDate, decisionNumber, note?,
-  directions[] → { code ("A" | "B" | "circular"), from, to,
+lines[] → { number, title, subtitle?, name, type ("city" | "suburban"), registrationDate, decisionNumber, note?,
+  directions[] → { code ("A" | "B" | "circular"), label, slug, busStops[], from, to,
     stops[] → { order, place, name, km },
     schedule: { weekday[], saturday[], sunday[] } → departures:
       { number, vehicleCode, departure, arrival, from, to, note?, times[] } } }
@@ -85,7 +100,7 @@ lines[] → { number, name, type ("city" | "suburban"), registrationDate, decisi
 - Connected departures: some buses finish one line and then keep driving as another line, so passengers can stay on board. Example (weekday): the 04:05 Line 4 bus from Stara Pazova reaches Surduk at 04:45 and continues as Line 8 at 04:50. In the evening, the 21:30 Line 8 bus reaches Novi Banovci at 22:05 and continues as Line 5 back to Stara Pazova. Only these departures have a `note` field, which describes the connection.
 - Stop suffixes `- d` / `- l` mean the right / left side of the road. The same stop name can appear in several lines and directions. Match stops by `place` + `name`.
 - `corrections[]` lists typos in the source PDFs that were fixed during transcription.
-- The JSON is generated by `generate-timetable.mjs` (transcribed tables plus validation). That script is not in the repo yet; it is planned for `scripts/`. Do not hand-edit times in the JSON without updating the generator.
+- The JSON is generated by `generate-timetable.mjs` (transcribed tables plus validation). That script is not in the repo yet; it is planned for `scripts/`. Do not hand-edit times in the JSON without updating the generator. The UI fields (`title`, `subtitle`, `label`, `slug`, `busStops`) were added to the JSON after generation; the generator must produce them too.
 
 ## Tech and conventions
 
