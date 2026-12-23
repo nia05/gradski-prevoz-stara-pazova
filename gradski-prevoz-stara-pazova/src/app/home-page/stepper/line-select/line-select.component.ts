@@ -22,8 +22,8 @@ export class LineSelectComponent {
   readonly isOptionListOpen = signal(false);
   readonly highlightedOptionIndex = signal(-1);
 
-  readonly highlightedOptionId = computed(() =>
-    this.isOptionListOpen() && this.highlightedOptionIndex() >= 0 ? this.optionIdPrefix + this.highlightedOptionIndex() : null,
+  readonly highlightedOptionId = computed(
+    () => this.isOptionListOpen() && this.highlightedOptionIndex() >= 0 ? this.optionIdPrefix + this.highlightedOptionIndex() : null
   );
 
   toggleOptionList(): void {
