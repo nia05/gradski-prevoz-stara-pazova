@@ -1,25 +1,29 @@
 :root {
-  --color-navy: #12305a;
-  --color-text-secondary: #46526a;
-  --color-text-muted: #5a6577;
+  --color-navy: #24365f;
+  --color-text-secondary: #465475;
+  --color-text-muted: #737373;
   --color-text-on-dark: #ffffff;
-  --color-surface-page: #fafafa;
-  --color-surface-panel: #f1f2f4;
+  --color-surface-page: #e4eaf6;
+  --color-surface-panel: #d5def0;
   --color-surface-card: #ffffff;
-  --color-surface-tabs: #f4f4f4;
-  --color-surface-hover: rgb(18 48 90 / 6%);
-  --color-surface-pressed: rgb(18 48 90 / 12%);
+  --color-surface-tabs: #eaeff8;
+  --color-surface-hero: #364c84;
+  --color-surface-footer: rgb(36 54 95 / 5%);
+  --color-surface-hover: rgb(36 54 95 / 6%);
+  --color-surface-pressed: rgb(36 54 95 / 12%);
+  --color-surface-on-dark-hover: #4d639b;
+  --color-surface-on-dark-pressed: #2d4072;
+  --color-button-on-dark: #5a74b4;
+  --color-button-on-dark-hover: #4f68a6;
+  --color-button-on-dark-pressed: #2d4072;
   --color-track: #e2e8f2;
-  --color-border-field: #7e8aa0;
+  --color-border-field: #7c8bb5;
   --color-border-card: #d5dce6;
   --color-divider: #e3e8ef;
-  --color-disabled: #7e8690;
   --color-error: #b3261e;
-  --color-yellow: #eea90c;
-  --color-yellow-hover: #e09d0a;
-  --color-yellow-pressed: #cf9109;
-  --color-yellow-light: #fff4d6;
-  --color-yellow-border: #b07800;
+  --color-yellow: #e7f1a8;
+  --color-yellow-hover: #dce98e;
+  --color-yellow-pressed: #cedd75;
 
   --color-line-1: #1f5faf;
   --color-line-2: #0e7a5f;
@@ -38,14 +42,14 @@
   --space-24: 24px;
   --space-32: 32px;
 
+  --radius-4: 4px;
   --radius-8: 8px;
   --radius-12: 12px;
+  --radius-16: 16px;
   --radius-24: 24px;
   --radius-full: 999px;
 
   --shadow-soft: 0 1px 2px 0 #12305a0f, 0 3px 6px 0 #12305a14;
-  --shadow-button: 0 1px 2px 0 #12305a14;
-  --shadow-tab: 0 1px 1px #12305a14;
 
   --font-family: 'Source Sans 3', system-ui, sans-serif;
   --font-size-small: 14px;
@@ -53,6 +57,11 @@
   --line-height-body: 24px;
   --font-size-title: 24px;
   --line-height-title: 32px;
+  --font-size-page-title: 32px;
+  --line-height-page-title: 40px;
+  --letter-spacing-page-title: -0.02em;
+  --font-size-site-name: 20px;
+  --font-size-item-title: 18px;
   --font-size-timetable-hour: 18px;
   --font-size-timetable-minute: 20px;
   --line-height-timetable: 28px;
@@ -62,8 +71,15 @@
 
   --size-touch-target: 44px;
   --size-line-badge: 32px;
+  --size-line-badge-medium: 36px;
+  --size-line-badge-large: 40px;
   --size-list-item: 48px;
   --height-field: 52px;
   --height-tab: 40px;
   --width-timetable-hour: 32px;
+  --width-page: 480px;
+  --size-hero-overlap: 48px;
+  --size-progress-bar: 4px;
+
+  --opacity-disabled: 0.8;
 }
