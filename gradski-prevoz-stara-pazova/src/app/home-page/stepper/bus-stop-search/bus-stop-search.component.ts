@@ -45,7 +45,7 @@ export class BusStopSearchComponent {
       this.searchQuery() !== '' &&
       !this.selectedBusStop() &&
       !this.hasCharacterNotInBusStopNames() &&
-      !this.isSuggestionListClosedWithEscape(),
+      !this.isSuggestionListClosedWithEscape()
   );
 
   readonly busStopSuggestions = computed(() => (this.isSuggestionListOpen() ? this.matchingBusStops() : []));
@@ -53,8 +53,8 @@ export class BusStopSearchComponent {
   readonly isBusStopMissing = computed(() => !this.isInputFocused() && this.searchQuery() !== '' && !this.selectedBusStop());
   readonly isSearchTextInvalid = computed(() => this.hasCharacterNotInBusStopNames() || this.isBusStopMissing());
 
-  readonly highlightedSuggestionId = computed(() =>
-    this.highlightedSuggestionIndex() >= 0 ? this.suggestionIdPrefix + this.highlightedSuggestionIndex() : null,
+  readonly highlightedSuggestionId = computed(
+    () => this.highlightedSuggestionIndex() >= 0 ? this.suggestionIdPrefix + this.highlightedSuggestionIndex() : null
   );
 
   updateSearchText(searchText: string): void {
