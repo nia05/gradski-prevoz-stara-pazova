@@ -1,7 +1,8 @@
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 import { DAY_TABS, DayType } from '../../shared/constants/day-type';
 import { ICONS } from '../../shared/constants/icons';
-import { getHour, groupTimesByHour } from '../../shared/utils/departure-times';
+import { BusStop, DepartureHour } from '../../shared/models/timetable.model';
+import { findFirstDepartureAfter } from '../../shared/utils/departure-times';
 
 @Component({
   selector: 'app-departures-timetable',
@@ -9,7 +10,7 @@ import { getHour, groupTimesByHour } from '../../shared/utils/departure-times';
   styleUrl: './departures-timetable.component.scss',
 })
 export class DeparturesTimetableComponent {
-  readonly departureTimesByDayType = input.required<Record<DayType, string[]>>();
+  readonly busStop = input.required<BusStop>();
   readonly todayDayType = input.required<DayType>();
   readonly currentTime = input.required<string>();
 
@@ -19,45 +20,41 @@ export class DeparturesTimetableComponent {
   readonly selectedDayType = linkedSignal(() => this.todayDayType());
   readonly isEarlierDeparturesListShown = signal(false);
 
-  private readonly isToday = computed(() => this.selectedDayType() === this.todayDayType());
-  private readonly times = computed(() => this.departureTimesByDayType()[this.selectedDayType()]);
-  private readonly pastTimes = computed(() => {
-    if (!this.isToday()) {
-      return [];
-    }
-    return this.times().filter(
-      (time: string) => time <= this.currentTime()
-    );
-  });
+  readonly isToday = computed(() => this.selectedDayType() === this.todayDayType());
+  private readonly hours = computed(() => this.busStop().departureHours[this.selectedDayType()]);
 
   readonly nextDepartureTime = computed(() => {
     if (!this.isToday()) {
       return undefined;
     }
-    return this.times().find(
-      (time: string) => time > this.currentTime()
-    );
+    return findFirstDepartureAfter(this.hours(), this.currentTime());
   });
+
   readonly hasNoMoreDeparturesToday = computed(() => this.isToday() && !this.nextDepartureTime());
 
-  readonly earlierDepartureTimes = computed(() => {
-    const nextDepartureTime = this.nextDepartureTime();
-    if (!nextDepartureTime) {
-      return this.pastTimes();
+  private readonly earlierHours = computed(() => {
+    if (!this.isToday()) {
+      return [];
     }
-    return this.pastTimes().filter(
-      (time: string) => getHour(time) < getHour(nextDepartureTime)
+    const nextDepartureHour = this.nextDepartureTime()?.slice(0, 2);
+    return this.hours().filter(
+      (departureHour: DepartureHour) => !nextDepartureHour || departureHour.hour < nextDepartureHour
     );
   });
 
-  readonly departureHours = computed(() => {
+  readonly earlierDeparturesCount = computed(
+    () => this.earlierHours().flatMap(
+      (departureHour: DepartureHour) => departureHour.minutes
+    ).length
+  );
+
+  readonly shownHours = computed(() => {
     if (this.isEarlierDeparturesListShown()) {
-      return groupTimesByHour(this.times(), this.pastTimes());
+      return this.hours();
     }
-    const shownTimes = this.times().filter(
-      (time: string) => !this.earlierDepartureTimes().includes(time)
+    return this.hours().filter(
+      (departureHour: DepartureHour) => !this.earlierHours().includes(departureHour)
     );
-    return groupTimesByHour(shownTimes, this.pastTimes());
   });
 
   selectDayType(dayType: DayType): void {
