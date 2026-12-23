@@ -4,8 +4,8 @@ export enum DayType {
   Sunday = 'sunday',
 }
 
-export const DAY_TYPE_LABEL: Record<DayType, string> = {
-  [DayType.Weekday]: 'Radni dan',
-  [DayType.Saturday]: 'Subota',
-  [DayType.Sunday]: 'Nedelja',
-};
+export const DAY_TABS = [
+  { dayType: DayType.Weekday, label: 'Radni dan' },
+  { dayType: DayType.Saturday, label: 'Subota' },
+  { dayType: DayType.Sunday, label: 'Nedelja' },
+];
