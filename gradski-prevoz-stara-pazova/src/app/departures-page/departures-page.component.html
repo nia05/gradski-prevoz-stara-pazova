@@ -4,24 +4,22 @@
     Nazad
   </a>
 
-  @if (lineOption(); as lineOption) {
-    @if (busStopOption(); as busStopOption) {
+  @if (line(); as line) {
+    @if (busStop(); as busStop) {
       <app-bus-stop-card
-        [lineOption]="lineOption"
-        [busStopOption]="busStopOption"
+        [line]="line"
+        [busStop]="busStop"
         [directionLabel]="directionLabel()"
         [nextDeparture]="nextDeparture()"
         (switchDirection)="switchDirection()"
       />
 
-      @if (departureTimesByDayType(); as departureTimesByDayType) {
-        <app-departures-timetable
-          class="departures-page__timetable"
-          [departureTimesByDayType]="departureTimesByDayType"
-          [todayDayType]="todayDayType()"
-          [currentTime]="currentTime()"
-        />
-      }
+      <app-departures-timetable
+        class="departures-page__timetable"
+        [departureTimesByDayType]="busStop.departureTimes"
+        [todayDayType]="todayDayType()"
+        [currentTime]="currentTime()"
+      />
     }
   }
 </div>
