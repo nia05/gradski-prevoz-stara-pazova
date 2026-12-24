@@ -6,4 +6,5 @@ export const ICONS = {
   showEarlierDepartures: { url: 'icons/chevron-down-navy.svg', alt: 'Strelica za prikaz ranijih polazaka' },
   hideEarlierDepartures: { url: 'icons/chevron-up-navy.svg', alt: 'Strelica za skrivanje ranijih polazaka' },
   clear: { url: 'icons/clear.svg', alt: 'Obriši stajalište' },
+  close: { url: 'icons/close.svg', alt: 'Zatvori' },
 } as const;
