@@ -12,10 +12,15 @@
 
   &__next-departure {
     @include mixins.card;
-    gap: var(--space-8);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8) var(--space-24);
   }
 
   &__line {
+    flex: 1;
+    min-width: var(--min-width-next-departure-line);
     margin: 0;
     display: flex;
     align-items: center;
@@ -68,15 +73,11 @@
   &__switch-direction-button {
     @include mixins.secondary-button-on-dark;
     flex-shrink: 0;
-    height: var(--height-field);
-    border-radius: var(--radius-16);
-    box-shadow: var(--shadow-soft);
   }
 
   &__map-link {
     @include mixins.primary-button;
     flex: 1;
     min-width: 0;
-    box-shadow: var(--shadow-soft);
   }
 }

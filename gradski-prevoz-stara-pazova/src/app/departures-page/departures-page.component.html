@@ -2,6 +2,8 @@
   @if (busStop(); as busStop) {
     <section class="page-hero" aria-labelledby="bus-stop-name">
       <div class="departures-page">
+        <app-header />
+
         <a class="departures-page__back-link" [routerLink]="homePath">
           <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
           Nazad

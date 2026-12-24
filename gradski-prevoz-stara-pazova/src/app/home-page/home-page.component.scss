@@ -1,0 +1,11 @@
+@use '../../styles/mixins';
+
+.home-cards {
+  @include mixins.page-content;
+  max-width: calc(var(--width-home-cards) + 2 * var(--space-16));
+
+  @include mixins.desktop {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+}

@@ -1,5 +1,6 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { AppHeaderComponent } from '../../core/app-header/app-header.component';
 import { LineSelectComponent } from './line-select/line-select.component';
 import { BusStopSearchComponent } from './bus-stop-search/bus-stop-search.component';
 import { DEPARTURES_PATH } from '../../shared/constants/route-paths';
@@ -10,7 +11,7 @@ import { LineColorPipe } from '../../shared/pipes/line-color.pipe';
 
 @Component({
   selector: 'app-stepper',
-  imports: [LineSelectComponent, BusStopSearchComponent, LineColorPipe],
+  imports: [AppHeaderComponent, LineSelectComponent, BusStopSearchComponent, LineColorPipe],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
 })

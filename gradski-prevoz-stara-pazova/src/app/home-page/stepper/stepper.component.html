@@ -1,5 +1,7 @@
 <section class="page-hero" aria-labelledby="stepper-title">
   <div class="stepper" [class.is-second-step]="isSecondStepShown()">
+    <app-header />
+
     @if (isSecondStepShown()) {
       <button type="button" class="stepper__back-button" (click)="showFirstStep()">
         <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">

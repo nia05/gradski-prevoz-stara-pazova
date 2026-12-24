@@ -2,10 +2,14 @@
 
 .line-network-card {
   @include mixins.card;
+  height: 100%;
   gap: var(--space-16);
 
   &__title {
     @include mixins.card-title;
+    min-height: var(--size-card-header);
+    display: flex;
+    align-items: center;
   }
 
   &__title-link {
@@ -18,18 +22,18 @@
   }
 
   &__lines {
-    height: 157px;
+    height: var(--height-line-shortcuts);
     display: grid;
-    grid-template-columns: repeat(4, var(--size-list-item));
+    grid-template-columns: repeat(4, var(--size-touch-target));
     align-content: center;
     justify-content: center;
-    gap: var(--space-16) var(--space-8);
+    gap: var(--space-16);
   }
 
   &__line-link {
     @include mixins.hover-and-pressed-overlay(var(--line-color));
-    width: var(--size-list-item);
-    height: var(--size-list-item);
+    width: var(--size-touch-target);
+    height: var(--size-touch-target);
     display: flex;
     align-items: center;
     justify-content: center;

@@ -15,50 +15,52 @@
     }
   </div>
 
-  @if (earlierDeparturesCount() > 0) {
-    <button
-      type="button"
-      class="departures-timetable__earlier-toggle"
-      [attr.aria-expanded]="isEarlierDeparturesListShown()"
-      (click)="toggleEarlierDeparturesList()"
-    >
-      @if (isEarlierDeparturesListShown()) {
-        Sakrij ranije polaske
-        <img [src]="icons.hideEarlierDepartures.url" [alt]="icons.hideEarlierDepartures.alt" width="20" height="20">
-      } @else {
-        Raniji polasci ({{ earlierDeparturesCount() }})
-        <img [src]="icons.showEarlierDepartures.url" [alt]="icons.showEarlierDepartures.alt" width="20" height="20">
-      }
-    </button>
-  }
+  <div class="departures-timetable__departures">
+    @if (earlierDeparturesCount() > 0) {
+      <button
+        type="button"
+        class="departures-timetable__earlier-toggle"
+        [attr.aria-expanded]="isEarlierDeparturesListShown()"
+        (click)="toggleEarlierDeparturesList()"
+      >
+        @if (isEarlierDeparturesListShown()) {
+          Sakrij ranije polaske
+          <img [src]="icons.hideEarlierDepartures.url" [alt]="icons.hideEarlierDepartures.alt" width="20" height="20">
+        } @else {
+          Raniji polasci ({{ earlierDeparturesCount() }})
+          <img [src]="icons.showEarlierDepartures.url" [alt]="icons.showEarlierDepartures.alt" width="20" height="20">
+        }
+      </button>
+    }
 
-  @if (shownHours().length > 0) {
-    <ul class="departures-timetable__hours">
-      @for (departureHour of shownHours(); track departureHour.hour) {
-        <li class="departures-timetable__hour-row">
-          <span class="departures-timetable__hour" aria-hidden="true">{{ departureHour.hour }}</span>
-          <span class="departures-timetable__minutes">
-            @for (minutes of departureHour.minutes; track minutes) {
-              @let time = departureHour.hour + ':' + minutes;
-              <time
-                class="departures-timetable__minute"
-                [class.is-next]="time === nextDepartureTime()"
-                [class.is-past]="isToday() && time <= currentTime()"
-                [attr.datetime]="time"
-              >
-                <span aria-hidden="true">{{ minutes }}</span>
-                <span class="visually-hidden">
-                  {{ time }}@if (time === nextDepartureTime()) {, sledeći polazak}
-                </span>
-              </time>
-            }
-          </span>
-        </li>
-      }
-    </ul>
-  }
+    @if (shownHours().length > 0) {
+      <ul class="departures-timetable__hours">
+        @for (departureHour of shownHours(); track departureHour.hour) {
+          <li class="departures-timetable__hour-row">
+            <span class="departures-timetable__hour" aria-hidden="true">{{ departureHour.hour }}</span>
+            <span class="departures-timetable__minutes">
+              @for (minutes of departureHour.minutes; track minutes) {
+                @let time = departureHour.hour + ':' + minutes;
+                <time
+                  class="departures-timetable__minute"
+                  [class.is-next]="time === nextDepartureTime()"
+                  [class.is-past]="isToday() && time <= currentTime()"
+                  [attr.datetime]="time"
+                >
+                  <span aria-hidden="true">{{ minutes }}</span>
+                  <span class="visually-hidden">
+                    {{ time }}@if (time === nextDepartureTime()) {, sledeći polazak}
+                  </span>
+                </time>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    }
 
-  @if (hasNoMoreDeparturesToday()) {
-    <p class="departures-timetable__no-departures">Danas više nema polazaka.</p>
-  }
+    @if (hasNoMoreDeparturesToday()) {
+      <p class="departures-timetable__no-departures">Danas više nema polazaka.</p>
+    }
+  </div>
 </section>

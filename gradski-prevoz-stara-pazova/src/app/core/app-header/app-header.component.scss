@@ -1,11 +1,11 @@
-.app-header {
-  background: var(--color-surface-hero);
+@use '../../../styles/mixins';
 
+.app-header {
   &__link {
     display: flex;
     align-items: center;
     gap: var(--space-8);
-    padding: var(--space-12) var(--space-24);
+    padding: var(--space-12) var(--space-8);
     font-size: var(--font-size-site-name);
     line-height: var(--line-height-title);
     font-weight: 600;
@@ -15,6 +15,10 @@
     &:focus-visible {
       outline-color: var(--color-text-on-dark);
       outline-offset: -2px;
+    }
+
+    @include mixins.tablet {
+      padding: var(--space-12) 0;
     }
   }
 }

@@ -42,6 +42,11 @@
     }
   }
 
+  &__departures {
+    display: flex;
+    flex-direction: column;
+  }
+
   &__earlier-toggle {
     @include mixins.hover-and-pressed-overlay;
     height: var(--size-list-item);
@@ -102,13 +107,14 @@
       border-radius: var(--radius-8);
       background: var(--color-surface-hero);
       margin: 0 calc(-1 * var(--space-8));
-      font-weight: 800;
+      font-weight: 700;
       color: var(--color-text-on-dark);
     }
   }
 
   &__no-departures {
     margin: 0;
+    padding-top: var(--space-16);
     color: var(--color-text-secondary);
   }
 }

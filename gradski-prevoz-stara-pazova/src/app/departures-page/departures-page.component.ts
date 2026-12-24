@@ -2,6 +2,7 @@ import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TimetableService } from '../timetable/timetable.service';
+import { AppHeaderComponent } from '../core/app-header/app-header.component';
 import { BusStopCardComponent } from './bus-stop-card/bus-stop-card.component';
 import { DeparturesTimetableComponent } from './departures-timetable/departures-timetable.component';
 import { ICONS } from '../shared/constants/icons';
@@ -13,7 +14,7 @@ import { findNextDeparture, formatClockTime } from '../shared/utils/departure-ti
 
 @Component({
   selector: 'app-departures-page',
-  imports: [RouterLink, BusStopCardComponent, DeparturesTimetableComponent],
+  imports: [RouterLink, AppHeaderComponent, BusStopCardComponent, DeparturesTimetableComponent],
   templateUrl: './departures-page.component.html',
   styleUrl: './departures-page.component.scss',
 })

@@ -1,3 +1,18 @@
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+
+@mixin tablet {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
 @mixin clamp-lines($line-count) {
   display: -webkit-box;
   -webkit-line-clamp: $line-count;
@@ -76,10 +91,22 @@
 
 @mixin page-width {
   width: 100%;
-  max-width: var(--width-page);
+  max-width: calc(var(--width-content) + 2 * var(--space-16));
   margin-right: auto;
   margin-left: auto;
   padding: 0 var(--space-16);
+}
+
+@mixin page-content {
+  @include page-width;
+  position: relative;
+  margin-top: calc(-1 * var(--size-hero-overlap));
+  display: grid;
+  gap: var(--space-24);
+}
+
+@mixin content-aligned-padding($min-padding) {
+  padding: var(--space-12) max(#{$min-padding}, (100% - var(--width-content)) / 2);
 }
 
 @mixin back-button {
@@ -118,6 +145,7 @@
   padding: 0 var(--space-24);
   border-radius: var(--radius-16);
   background: var(--color-yellow);
+  box-shadow: var(--shadow-soft);
   font-weight: 500;
   color: var(--color-navy);
   text-decoration: none;
@@ -137,11 +165,14 @@
 }
 
 @mixin secondary-button-on-dark {
+  height: var(--height-field);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 var(--space-16);
+  border-radius: var(--radius-16);
   background: var(--color-button-on-dark);
+  box-shadow: var(--shadow-soft);
   font-weight: 500;
   color: var(--color-text-on-dark);
 

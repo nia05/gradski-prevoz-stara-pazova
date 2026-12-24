@@ -1,9 +1,11 @@
+@use 'mixins';
+
 :root {
   --color-navy: #24365f;
   --color-text-secondary: #465475;
   --color-text-muted: #737373;
   --color-text-on-dark: #ffffff;
-  --color-surface-page: #e4eaf6;
+  --color-surface-page: #eef2fa;
   --color-surface-panel: #d5def0;
   --color-surface-card: #ffffff;
   --color-surface-tabs: #eaeff8;
@@ -65,7 +67,7 @@
   --font-size-timetable-hour: 18px;
   --font-size-timetable-minute: 20px;
   --line-height-timetable: 28px;
-  --font-size-departure-time: 72px;
+  --font-size-departure-time: 56px;
   --line-height-departure-time: 64px;
   --letter-spacing-departure-time: -0.03em;
 
@@ -77,9 +79,24 @@
   --height-field: 52px;
   --height-tab: 40px;
   --width-timetable-hour: 32px;
-  --width-page: 480px;
+  --width-content: 500px;
+  --width-hero: 100%;
+  --width-home-cards: var(--width-content);
+  --min-width-next-departure-line: 280px;
+  --size-card-header: 32px;
+  --height-line-shortcuts: 149px;
   --size-hero-overlap: 48px;
   --size-progress-bar: 4px;
 
   --opacity-disabled: 0.8;
+
+  @include mixins.tablet {
+    --size-card-header: 44px;
+  }
+
+  @include mixins.desktop {
+    --width-content: 588px;
+    --width-home-cards: 712px;
+    --width-hero: 792px;
+  }
 }
