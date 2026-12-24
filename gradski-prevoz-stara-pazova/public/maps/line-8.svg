@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1008" height="1189" viewBox="0 0 1008 1189" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Geometry" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M1008 0H0V1189H1008V0Z" fill="#F7F8F6"/>
+<path id="Vector_2" d="M864 0C960 163.2 960 403.2 894 571.2C780 763.2 630 823.2 594 973.2C576 1063.2 585 1123.2 591 1189.2H1008V0H864Z" fill="#E1EDF3"/>
+<path id="Vector_3" d="M627.6 14.4L806.4 22.8L873.6 86.4L862.2 191.4L776.4 235.2L620.4 216L576 69L627.6 14.4Z" fill="#ECEEEA" stroke="#E2E5DF"/>
+<path id="Vector_4" d="M654 267L838.2 276L907.2 342L895.2 452.4L807 497.4L645.6 476.4L600 324.6L654 267Z" fill="#ECEEEA" stroke="#E2E5DF"/>
+<path id="Vector_5" d="M399.6 547.2L606 565.2L676.8 646.2L663 787.2L567.6 854.4L396 826.2L340.8 624L399.6 547.2Z" fill="#ECEEEA" stroke="#E2E5DF"/>
+<path id="Vector_6" d="M283.2 830.4L451.2 841.2L513.6 915L502.8 1039.2L430.8 1087.2L264 1069.2L234.6 895.2L283.2 830.4Z" fill="#ECEEEA" stroke="#E2E5DF"/>
+<path id="Vector_7" d="M286.2 988.8L457.8 997.2L523.2 1056L512.4 1150.2L431.4 1189.2L277.8 1173L234.6 1040.4L286.2 988.8Z" fill="#ECEEEA" stroke="#E2E5DF"/>
+<path id="Vector_8" d="M652.8 67.2L700.8 115.2L739.2 158.4L758.4 211.2L772.8 292.8L777.6 336L782.4 379.2L787.2 422.4L753.6 465.6L710.4 494.4L662.4 523.2L614.4 552L566.4 585.6L518.4 619.2L470.4 662.4L436.8 705.6L408 748.8L388.8 811.2L384 864L379.2 921.6L374.4 979.2L369.6 1036.8L364.8 1104" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_9" d="M652.8 67.2L700.8 115.2L739.2 158.4L758.4 211.2L772.8 292.8L777.6 336L782.4 379.2L787.2 422.4L753.6 465.6L710.4 494.4L662.4 523.2L614.4 552L566.4 585.6L518.4 619.2L470.4 662.4L436.8 705.6L408 748.8L388.8 811.2L384 864L379.2 921.6L374.4 979.2L369.6 1036.8L364.8 1104" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#5E6670"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="1008" height="1189" fill="white"/>
+</clipPath>
+</defs>
+</svg>
