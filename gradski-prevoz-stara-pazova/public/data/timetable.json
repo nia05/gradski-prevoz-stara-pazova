@@ -6560,7 +6560,80 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-1.svg",
+        "width": 864,
+        "height": 864,
+        "center": {
+          "x": 421,
+          "y": 437
+        },
+        "labels": [
+          {
+            "text": "Stara Pazova",
+            "x": 54,
+            "y": 24
+          },
+          {
+            "text": "Nova Pazova",
+            "x": 577.2,
+            "y": 469.2
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 1,
+            "x": 140,
+            "y": 56,
+            "labelPosition": "right",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 2,
+            "x": 201.8,
+            "y": 146,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 3,
+            "x": 269,
+            "y": 237.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 400.4,
+            "y": 417.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 465.8,
+            "y": 506.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 512,
+            "y": 570.8,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 550.4,
+            "y": 622.4,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 656,
+            "y": 767,
+            "labelPosition": "bottom",
+            "isTerminus": true
+          }
+        ]
+      }
     },
     {
       "number": 2,
@@ -14680,7 +14753,121 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-2.svg",
+        "width": 1042,
+        "height": 1134,
+        "center": {
+          "x": 589,
+          "y": 516
+        },
+        "labels": [
+          {
+            "text": "Stara Pazova",
+            "x": 511.8,
+            "y": 19.8
+          },
+          {
+            "text": "Vojka",
+            "x": 352.8,
+            "y": 379.8
+          },
+          {
+            "text": "Krnješevci",
+            "x": 159.8,
+            "y": 804.6
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 1,
+            "x": 632,
+            "y": 75.8,
+            "labelPosition": "left",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 2,
+            "x": 684.2,
+            "y": 128,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 3,
+            "x": 730.4,
+            "y": 185.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 701,
+            "y": 245.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 660.8,
+            "y": 307.4,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 635.6,
+            "y": 359.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 612.2,
+            "y": 411.2,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 587.6,
+            "y": 463.4,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 9,
+            "x": 568.4,
+            "y": 519.2,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 10,
+            "x": 545,
+            "y": 579.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 11,
+            "x": 396.2,
+            "y": 818,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 12,
+            "x": 417.8,
+            "y": 872,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 13,
+            "x": 416.6,
+            "y": 935.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 14,
+            "x": 348.2,
+            "y": 1013.6,
+            "labelPosition": "right",
+            "isTerminus": true
+          }
+        ]
+      }
     },
     {
       "number": 3,
@@ -18988,7 +19175,74 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-3.svg",
+        "width": 1200,
+        "height": 624,
+        "center": {
+          "x": 551,
+          "y": 270
+        },
+        "labels": [
+          {
+            "text": "Golubinci",
+            "x": 92.9,
+            "y": 93.6
+          },
+          {
+            "text": "Stara Pazova",
+            "x": 876,
+            "y": 90
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 1,
+            "x": 1016,
+            "y": 231.8,
+            "labelPosition": "top",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 2,
+            "x": 938,
+            "y": 247.4,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 3,
+            "x": 842,
+            "y": 259.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 386,
+            "y": 297.2,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 269.6,
+            "y": 256.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 176,
+            "y": 227,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 74,
+            "y": 215.6,
+            "labelPosition": "top",
+            "isTerminus": true
+          }
+        ]
+      }
     },
     {
       "number": 4,
@@ -29542,7 +29796,186 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-4.svg",
+        "width": 1194,
+        "height": 971,
+        "center": {
+          "x": 736,
+          "y": 567
+        },
+        "labels": [
+          {
+            "text": "Stara Pazova",
+            "x": 51.6,
+            "y": 657
+          },
+          {
+            "text": "Stari Banovci",
+            "x": 644.9,
+            "y": 853.2
+          },
+          {
+            "text": "Belegiš",
+            "x": 858.2,
+            "y": 421.2
+          },
+          {
+            "text": "Surduk",
+            "x": 820.4,
+            "y": 9
+          },
+          {
+            "text": "Dunav",
+            "x": 1130.5,
+            "y": 445.8,
+            "isRiver": true
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 1,
+            "x": 36.8,
+            "y": 745.4,
+            "labelPosition": "bottom",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 2,
+            "x": 112.4,
+            "y": 745.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 3,
+            "x": 186.8,
+            "y": 745.4,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 261.2,
+            "y": 745.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 335.6,
+            "y": 745.4,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 410.6,
+            "y": 745.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 622.4,
+            "y": 745.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 681.2,
+            "y": 745.4,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 9,
+            "x": 740,
+            "y": 745.4,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 10,
+            "x": 777.8,
+            "y": 708.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 11,
+            "x": 814.4,
+            "y": 671,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 12,
+            "x": 852.2,
+            "y": 633.8,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 13,
+            "x": 889.4,
+            "y": 596,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 14,
+            "x": 926.6,
+            "y": 558.8,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 15,
+            "x": 964.4,
+            "y": 522.2,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 16,
+            "x": 989,
+            "y": 479,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 17,
+            "x": 989,
+            "y": 431,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 18,
+            "x": 989,
+            "y": 383,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 19,
+            "x": 989,
+            "y": 335,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 20,
+            "x": 989,
+            "y": 212.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 21,
+            "x": 989,
+            "y": 153.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 22,
+            "x": 964.4,
+            "y": 95.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 23,
+            "x": 916.4,
+            "y": 47.6,
+            "labelPosition": "left",
+            "isTerminus": true
+          }
+        ]
+      }
     },
     {
       "number": 5,
@@ -37467,7 +37900,143 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-5.svg",
+        "width": 1275,
+        "height": 902,
+        "center": {
+          "x": 804,
+          "y": 404
+        },
+        "labels": [
+          {
+            "text": "Stara Pazova",
+            "x": 45.6,
+            "y": 14.4
+          },
+          {
+            "text": "Nova Pazova",
+            "x": 379.2,
+            "y": 684.6
+          },
+          {
+            "text": "Stari Banovci",
+            "x": 874.1,
+            "y": 85.8
+          },
+          {
+            "text": "Banovci-Dunav",
+            "x": 840.9,
+            "y": 418.2
+          },
+          {
+            "text": "Novi Banovci",
+            "x": 919.7,
+            "y": 870
+          },
+          {
+            "text": "Dunav",
+            "x": 1216.3,
+            "y": 429,
+            "isRiver": true
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 1,
+            "x": 142.4,
+            "y": 110.6,
+            "labelPosition": "left",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 2,
+            "x": 213.8,
+            "y": 195.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 3,
+            "x": 302,
+            "y": 299.6,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 456.2,
+            "y": 477.2,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 584,
+            "y": 413.6,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 812.6,
+            "y": 275,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 897.2,
+            "y": 222.2,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 987.8,
+            "y": 169.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 9,
+            "x": 1030.4,
+            "y": 269.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 10,
+            "x": 1034.6,
+            "y": 344,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 11,
+            "x": 1039.4,
+            "y": 423.8,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 12,
+            "x": 1046,
+            "y": 503.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 13,
+            "x": 1051.4,
+            "y": 583.4,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 14,
+            "x": 1056.2,
+            "y": 662.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 15,
+            "x": 1072.4,
+            "y": 785,
+            "labelPosition": "left",
+            "isTerminus": true
+          }
+        ]
+      }
     },
     {
       "number": 6,
@@ -43029,7 +43598,135 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-6.svg",
+        "width": 1290,
+        "height": 912,
+        "center": {
+          "x": 571,
+          "y": 513
+        },
+        "labels": [
+          {
+            "text": "Stara Pazova",
+            "x": 58.8,
+            "y": 47.4
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 2,
+            "x": 136.4,
+            "y": 593,
+            "labelPosition": "left",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 3,
+            "x": 101.6,
+            "y": 444.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 96.8,
+            "y": 245.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 230.6,
+            "y": 122,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 380,
+            "y": 57.8,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 528.2,
+            "y": 186.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 552.8,
+            "y": 339.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 9,
+            "x": 582.8,
+            "y": 563,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 10,
+            "x": 806,
+            "y": 582.8,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 11,
+            "x": 929.6,
+            "y": 469.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 12,
+            "x": 1083.8,
+            "y": 469.4,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 13,
+            "x": 1138.4,
+            "y": 642.8,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 14,
+            "x": 969.2,
+            "y": 681.8,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 9,
+            "x": 622.4,
+            "y": 702.2,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 543.2,
+            "y": 697.4,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 483.8,
+            "y": 687.2,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 1,
+            "x": 419,
+            "y": 667.4,
+            "labelPosition": "top",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 19,
+            "x": 270.2,
+            "y": 681.8,
+            "labelPosition": "bottom"
+          }
+        ]
+      }
     },
     {
       "number": 7,
@@ -47910,7 +48607,98 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-7.svg",
+        "width": 1182,
+        "height": 978,
+        "center": {
+          "x": 596,
+          "y": 425
+        },
+        "labels": [
+          {
+            "text": "Nova Pazova",
+            "x": 730.8,
+            "y": 38.4
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 1,
+            "x": 270.2,
+            "y": 90.2,
+            "labelPosition": "left",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 2,
+            "x": 439.4,
+            "y": 264.8,
+            "labelPosition": "bottom"
+          },
+          {
+            "busStopOrder": 3,
+            "x": 642.2,
+            "y": 225.8,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 867.2,
+            "y": 113.6,
+            "labelPosition": "top"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 929,
+            "y": 225.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 821.6,
+            "y": 405.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 720.8,
+            "y": 573.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 659,
+            "y": 816.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 9,
+            "x": 540.8,
+            "y": 816.8,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 10,
+            "x": 450.8,
+            "y": 608,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 11,
+            "x": 332.6,
+            "y": 416.6,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 12,
+            "x": 219.8,
+            "y": 276.2,
+            "labelPosition": "left"
+          }
+        ]
+      }
     },
     {
       "number": 8,
@@ -56381,7 +57169,423 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "imageUrl": "maps/line-8.svg",
+        "width": 1008,
+        "height": 1189,
+        "center": {
+          "x": 581,
+          "y": 568
+        },
+        "labels": [
+          {
+            "text": "Surduk",
+            "x": 546.8,
+            "y": 17.4
+          },
+          {
+            "text": "Belegiš",
+            "x": 533,
+            "y": 242.4
+          },
+          {
+            "text": "Stari Banovci",
+            "x": 225.5,
+            "y": 520.8
+          },
+          {
+            "text": "Banovci-Dunav",
+            "x": 115.5,
+            "y": 852
+          },
+          {
+            "text": "Novi Banovci",
+            "x": 143.3,
+            "y": 1135.2
+          },
+          {
+            "text": "Dunav",
+            "x": 889.9,
+            "y": 511.2,
+            "isRiver": true
+          }
+        ],
+        "busStops": [
+          {
+            "busStopOrder": 1,
+            "x": 630.8,
+            "y": 45.2,
+            "labelPosition": "left",
+            "isTerminus": true
+          },
+          {
+            "busStopOrder": 2,
+            "x": 678.8,
+            "y": 93.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 3,
+            "x": 717.2,
+            "y": 136.4,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 4,
+            "x": 736.4,
+            "y": 189.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 5,
+            "x": 750.8,
+            "y": 270.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 6,
+            "x": 755.6,
+            "y": 314,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 7,
+            "x": 760.4,
+            "y": 357.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 8,
+            "x": 765.2,
+            "y": 400.4,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 9,
+            "x": 731.6,
+            "y": 443.6,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 10,
+            "x": 688.4,
+            "y": 472.4,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 11,
+            "x": 640.4,
+            "y": 501.2,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 12,
+            "x": 592.4,
+            "y": 530,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 13,
+            "x": 544.4,
+            "y": 563.6,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 14,
+            "x": 496.4,
+            "y": 597.2,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 15,
+            "x": 448.4,
+            "y": 640.4,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 16,
+            "x": 414.8,
+            "y": 683.6,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 17,
+            "x": 386,
+            "y": 726.8,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 18,
+            "x": 366.8,
+            "y": 789.2,
+            "labelPosition": "left"
+          },
+          {
+            "busStopOrder": 19,
+            "x": 362,
+            "y": 842,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 20,
+            "x": 357.2,
+            "y": 899.6,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 21,
+            "x": 352.4,
+            "y": 957.2,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 22,
+            "x": 347.6,
+            "y": 1014.8,
+            "labelPosition": "right"
+          },
+          {
+            "busStopOrder": 23,
+            "x": 342.8,
+            "y": 1082,
+            "labelPosition": "right",
+            "isTerminus": true
+          }
+        ]
+      }
+    }
+  ],
+  "networkMap": {
+    "imageUrl": "maps/all-lines.svg",
+    "width": 640,
+    "height": 491,
+    "center": {
+      "x": 320,
+      "y": 238
+    },
+    "labels": [
+      {
+        "text": "Dunav",
+        "x": 566.5,
+        "y": 228,
+        "isRiver": true
+      }
+    ],
+    "lineBadges": [
+      {
+        "lineNumber": 1,
+        "x": 361.1,
+        "y": 356.1
+      },
+      {
+        "lineNumber": 2,
+        "x": 163.9,
+        "y": 364.6
+      },
+      {
+        "lineNumber": 3,
+        "x": 104.3,
+        "y": 181.4
+      },
+      {
+        "lineNumber": 4,
+        "x": 315.8,
+        "y": 175.8
+      },
+      {
+        "lineNumber": 5,
+        "x": 393.6,
+        "y": 233.6
+      },
+      {
+        "lineNumber": 6,
+        "x": 175.5,
+        "y": 100.2
+      },
+      {
+        "lineNumber": 7,
+        "x": 323.9,
+        "y": 413.6
+      },
+      {
+        "lineNumber": 8,
+        "x": 499.9,
+        "y": 56.8
+      }
+    ],
+    "places": [
+      {
+        "name": "Stara Pazova",
+        "dot": {
+          "x": 184.9,
+          "y": 190.8
+        },
+        "label": {
+          "x": 88.9,
+          "y": 165.8
+        }
+      },
+      {
+        "name": "Golubinci",
+        "dot": {
+          "x": 81.1,
+          "y": 182.7
+        },
+        "label": {
+          "x": 54.1,
+          "y": 199.7
+        }
+      },
+      {
+        "name": "Vojka",
+        "dot": {
+          "x": 168.9,
+          "y": 334.6
+        },
+        "label": {
+          "x": 122.9,
+          "y": 325.6
+        }
+      },
+      {
+        "name": "Krnješevci",
+        "dot": {
+          "x": 136.8,
+          "y": 428
+        },
+        "label": {
+          "x": 55.8,
+          "y": 423
+        }
+      },
+      {
+        "name": "Nova Pazova",
+        "dot": {
+          "x": 334.3,
+          "y": 299.9
+        },
+        "label": {
+          "x": 240.3,
+          "y": 274.9
+        }
+      },
+      {
+        "name": "Aerodrom",
+        "dot": {
+          "x": 398.3,
+          "y": 414.6
+        },
+        "label": {
+          "x": 419.3,
+          "y": 409.6
+        }
+      },
+      {
+        "name": "Stari Banovci",
+        "dot": {
+          "x": 457.1,
+          "y": 177.4
+        },
+        "label": {
+          "x": 361.1,
+          "y": 152.4
+        }
+      },
+      {
+        "name": "Belegiš",
+        "dot": {
+          "x": 502.1,
+          "y": 89.3
+        },
+        "label": {
+          "x": 444.1,
+          "y": 84.3
+        }
+      },
+      {
+        "name": "Surduk",
+        "dot": {
+          "x": 499.6,
+          "y": 22.7
+        },
+        "label": {
+          "x": 440.6,
+          "y": 17.7
+        }
+      },
+      {
+        "name": "Banovci-Dunav",
+        "dot": {
+          "x": 464.9,
+          "y": 275.8
+        },
+        "label": {
+          "x": 350.9,
+          "y": 270.8
+        }
+      },
+      {
+        "name": "Novi Banovci",
+        "dot": {
+          "x": 467.4,
+          "y": 345.2
+        },
+        "label": {
+          "x": 488.4,
+          "y": 340.2
+        }
+      }
+    ]
+  },
+  "busStopDetails": [
+    {
+      "place": "Stara Pazova",
+      "name": "Autobuska stanica",
+      "street": "Ćirila i Metodija 22",
+      "photoUrl": "bus-stops/stara-pazova-as.png"
+    },
+    {
+      "place": "Stara Pazova",
+      "name": "Dunav",
+      "street": "Karađorđeva 100",
+      "photoUrl": "bus-stops/stara-pazova-izlaz-ka-n-pazovi-dunav-a.png"
+    },
+    {
+      "place": "Stara Pazova",
+      "name": "Energoprojekt",
+      "street": "Karađorđeva 154",
+      "photoUrl": "bus-stops/stara-pazova-energoprojekt-d.png"
+    },
+    {
+      "place": "Nova Pazova",
+      "name": "Bazeni",
+      "street": "Cara Dušana 154",
+      "photoUrl": "bus-stops/nova-pazova-bazeni-d.jpg"
+    },
+    {
+      "place": "Nova Pazova",
+      "name": "Ulaz",
+      "street": "Cara Dušana 95",
+      "photoUrl": "bus-stops/nova-pazova-ulaz-a.png"
+    },
+    {
+      "place": "Nova Pazova",
+      "name": "Centar",
+      "street": "Kralja Petra I Karađorđevića 10",
+      "photoUrl": "bus-stops/nova-pazova-centar-a.png"
+    },
+    {
+      "place": "Nova Pazova",
+      "name": "Elektrometal",
+      "street": "Kralja Petra I Karađorđevića 108",
+      "photoUrl": "bus-stops/nova-pazova-izlaz-elektrometal-a.png"
+    },
+    {
+      "place": "Nova Pazova",
+      "name": "Aerodrom",
+      "street": "Pukovnika Milenka Pavlovića, preko puta vojnog aerodroma",
+      "photoUrl": "bus-stops/nova-pazova-aerodrom-glavni-ulaz-okretnica-a.png"
     }
   ]
 }
