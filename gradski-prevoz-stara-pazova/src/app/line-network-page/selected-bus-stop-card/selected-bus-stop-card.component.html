@@ -8,7 +8,12 @@
   (click)="startClosingOnBackdropClick($event)"
 >
   <div class="selected-bus-stop-card__header">
-    <h2 id="selected-bus-stop-card-title" class="selected-bus-stop-card__title">{{ busStop().name }}</h2>
+    <div class="selected-bus-stop-card__heading">
+      <h2 id="selected-bus-stop-card-title" class="selected-bus-stop-card__title">{{ busStop().name }}</h2>
+      @if (busStop().description; as description) {
+        <p class="selected-bus-stop-card__description">{{ description }}</p>
+      }
+    </div>
     <button type="button" class="selected-bus-stop-card__close-button" (click)="startClosing()">
       <img [src]="icons.close.url" [alt]="icons.close.alt" width="20" height="20">
     </button>
