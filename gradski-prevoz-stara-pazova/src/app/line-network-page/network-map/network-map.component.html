@@ -8,6 +8,10 @@
     (touchmove)="movePinch($event)"
     (touchend)="endPinch()"
     (touchcancel)="endPinch()"
+    (mousedown)="startDrag($event)"
+    (mousemove)="moveDrag($event)"
+    (mouseup)="endDrag()"
+    (mouseleave)="endDrag()"
   >
     <div #canvas class="network-map__canvas" [class.is-whole-route]="isWholeRoute()" [style.zoom]="scale()">
       <img

@@ -7,9 +7,15 @@
     overflow: auto;
     overscroll-behavior: contain;
     touch-action: pan-x pan-y;
+    scrollbar-width: none;
+    cursor: grab;
     border: 1px solid var(--color-divider);
     border-radius: var(--radius-12);
     background: var(--color-map-background);
+
+    &:active {
+      cursor: grabbing;
+    }
   }
 
   &__canvas {

@@ -30,6 +30,7 @@ export class NetworkMapComponent {
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
   private readonly canvas = viewChild.required<ElementRef<HTMLElement>>('canvas');
   private pinch: Pinch | null = null;
+  private isDragging = false;
 
   readonly scale = linkedSignal({
     source: this.map,
@@ -89,6 +90,23 @@ export class NetworkMapComponent {
 
   endPinch(): void {
     this.pinch = null;
+  }
+
+  startDrag(event: MouseEvent): void {
+    event.preventDefault();
+    this.isDragging = true;
+  }
+
+  moveDrag(event: MouseEvent): void {
+    if (this.isDragging) {
+      const viewport = this.viewport().nativeElement;
+      viewport.scrollLeft -= event.movementX;
+      viewport.scrollTop -= event.movementY;
+    }
+  }
+
+  endDrag(): void {
+    this.isDragging = false;
   }
 
   emitSelectBusStop(busStop: BusStop): void {
