@@ -41,11 +41,8 @@ export class LineNetworkPageComponent {
     computation: () => null
   });
 
-  selectBusStop(busStopOrder: number): void {
-    const busStop = this.selectedLine()?.directions[0].busStops.find(
-      (busStop: BusStop) => busStop.order === busStopOrder
-    );
-    this.selectedBusStop.set(busStop ?? null);
+  selectBusStop(busStop: BusStop): void {
+    this.selectedBusStop.set(busStop);
   }
 
   clearSelectedBusStop(): void {

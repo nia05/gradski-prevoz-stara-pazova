@@ -50,14 +50,14 @@
       <app-network-map
         [map]="line.map"
         [line]="line"
-        [selectedBusStopOrder]="selectedBusStop()?.order ?? null"
+        [selectedBusStop]="selectedBusStop()"
         (selectBusStop)="selectBusStop($event)"
       />
     } @else {
       @if (networkMap(); as allLinesMap) {
         <div class="line-network-page__map-texts">
           <h2 id="map-card-title" class="line-network-page__map-title">Sve linije</h2>
-          <p class="line-network-page__map-subtitle">{{ lines().length }} linija, {{ allLinesMap.settlements?.length }} naselja</p>
+          <p class="line-network-page__map-subtitle">{{ lines().length }} linija, {{ allLinesMap.places?.length }} naselja</p>
           <p class="line-network-page__map-hint">Izaberi liniju za prikaz stajališta.</p>
         </div>
 
