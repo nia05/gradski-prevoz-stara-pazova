@@ -43,7 +43,7 @@ export interface NetworkMap {
   labels: MapLabel[];
   busStops?: MapBusStop[];
   lineBadges?: MapLineBadge[];
-  settlements?: MapSettlement[];
+  places?: MapPlace[];
 }
 
 interface MapPoint {
@@ -66,7 +66,7 @@ interface MapLineBadge extends MapPoint {
   lineNumber: number;
 }
 
-interface MapSettlement {
+interface MapPlace {
   name: string;
   dot: MapPoint;
   label: MapPoint;

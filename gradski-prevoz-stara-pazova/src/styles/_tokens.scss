@@ -26,6 +26,9 @@
   --color-yellow: #e7f1a8;
   --color-yellow-hover: #dce98e;
   --color-yellow-pressed: #cedd75;
+  --color-map-background: #f7f8f6;
+  --color-map-halo: #f7f7f5;
+  --color-scrim: #12305a66;
 
   --color-line-1: #1f5faf;
   --color-line-2: #0e7a5f;
@@ -53,6 +56,10 @@
 
   --shadow-soft: 0 1px 2px 0 #12305a0f, 0 3px 6px 0 #12305a14;
 
+  --duration-selected-bus-stop-card: 300ms;
+  --easing-selected-bus-stop-card: ease-in;
+  --easing-selected-bus-stop-card-close: ease-out;
+
   --font-family: 'Source Sans 3', system-ui, sans-serif;
   --font-size-small: 14px;
   --font-size-body: 16px;
@@ -70,6 +77,7 @@
   --font-size-departure-time: 56px;
   --line-height-departure-time: 64px;
   --letter-spacing-departure-time: -0.03em;
+  --letter-spacing-map-label: 0.04em;
 
   --size-touch-target: 44px;
   --size-line-badge: 32px;
@@ -87,16 +95,28 @@
   --height-line-shortcuts: 149px;
   --size-hero-overlap: 48px;
   --size-progress-bar: 4px;
+  --height-map: 448px;
+  --size-map-stop: 12px;
+  --size-map-terminus: 18px;
+  --size-map-line-badge: 24px;
+  --size-place-dot: 14px;
+  --width-line-picker: 232px;
+  --width-selected-bus-stop-card: 100%;
+  --height-selected-bus-stop-card-photo: 168px;
 
   --opacity-disabled: 0.8;
 
   @include mixins.tablet {
     --size-card-header: 44px;
+    --width-line-picker: none;
+    --width-selected-bus-stop-card: var(--width-content);
   }
 
   @include mixins.desktop {
     --width-content: 588px;
     --width-home-cards: 712px;
     --width-hero: 792px;
+    --width-selected-bus-stop-card: var(--width-hero);
+    --height-selected-bus-stop-card-photo: 304px;
   }
 }

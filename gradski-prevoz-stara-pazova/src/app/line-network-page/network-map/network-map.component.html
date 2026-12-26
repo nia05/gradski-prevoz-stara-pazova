@@ -1,0 +1,76 @@
+@let networkMap = map();
+@let selectedLine = line();
+<div class="network-map">
+  <div
+    #viewport
+    class="network-map__viewport"
+    (touchstart)="startPinch($event)"
+    (touchmove)="movePinch($event)"
+    (touchend)="endPinch()"
+    (touchcancel)="endPinch()"
+  >
+    <div #canvas class="network-map__canvas" [class.is-whole-route]="isWholeRoute()" [style.zoom]="scale()">
+      <img
+        class="network-map__image"
+        [src]="networkMap.imageUrl"
+        [alt]="selectedLine ? 'Mapa linije ' + selectedLine.number : 'Mapa svih linija'"
+        [width]="networkMap.width"
+        [height]="networkMap.height"
+      >
+
+      @for (label of networkMap.labels; track label.text) {
+        <span class="network-map__label" [class.is-river]="label.isRiver" [style.left.px]="label.x" [style.top.px]="label.y">
+          {{ label.text }}
+        </span>
+      }
+
+      @for (place of networkMap.places; track place.name) {
+        <span class="network-map__place-dot" [style.left.px]="place.dot.x" [style.top.px]="place.dot.y"></span>
+        <span class="network-map__place-name" [style.left.px]="place.label.x" [style.top.px]="place.label.y">
+          {{ place.name }}
+        </span>
+      }
+
+      @for (lineBadge of networkMap.lineBadges; track lineBadge.lineNumber) {
+        <span
+          class="network-map__line-badge"
+          [style.background-color]="lineBadge.lineNumber | lineColor"
+          [style.left.px]="lineBadge.x"
+          [style.top.px]="lineBadge.y"
+        >
+          <span class="visually-hidden">Linija</span>
+          {{ lineBadge.lineNumber }}
+        </span>
+      }
+
+      @if (selectedLine) {
+        @for (mapBusStop of busStops(); track $index) {
+          <button
+            type="button"
+            class="network-map__bus-stop"
+            [class]="'is-label-' + mapBusStop.labelPosition"
+            [class.is-terminus]="mapBusStop.isTerminus"
+            [class.is-selected]="mapBusStop.busStop === selectedBusStop()"
+            [style.--line-color]="selectedLine.number | lineColor"
+            [style.left.px]="mapBusStop.x"
+            [style.top.px]="mapBusStop.y"
+            (click)="emitSelectBusStop(mapBusStop.busStop)"
+          >
+            <span class="network-map__bus-stop-name">{{ mapBusStop.busStop.name }}</span>
+          </button>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="network-map__zoom">
+    <button type="button" class="network-map__zoom-button" [disabled]="!canZoomIn()" (click)="zoomIn()">
+      <span aria-hidden="true">+</span>
+      <span class="visually-hidden">Uvećaj mapu</span>
+    </button>
+    <button type="button" class="network-map__zoom-button" [disabled]="isWholeRoute()" (click)="zoomOut()">
+      <span aria-hidden="true">−</span>
+      <span class="visually-hidden">Umanji mapu</span>
+    </button>
+  </div>
+</div>

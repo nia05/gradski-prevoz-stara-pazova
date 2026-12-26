@@ -1,0 +1,196 @@
+.network-map {
+  position: relative;
+
+  &__viewport {
+    height: var(--height-map);
+    display: grid;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-12);
+    background: var(--color-map-background);
+  }
+
+  &__canvas {
+    position: relative;
+    margin: auto;
+  }
+
+  &__image {
+    display: block;
+  }
+
+  &__label,
+  &__place-name,
+  &__place-dot,
+  &__line-badge,
+  &__bus-stop {
+    position: absolute;
+  }
+
+  &__label,
+  &__place-name,
+  &__bus-stop-name {
+    white-space: nowrap;
+    text-shadow: 0 0 3px var(--color-map-halo);
+  }
+
+  &__label {
+    font-weight: 600;
+    letter-spacing: var(--letter-spacing-map-label);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+
+    &.is-river {
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    .is-whole-route & {
+      display: none;
+    }
+  }
+
+  &__place-dot {
+    width: var(--size-place-dot);
+    height: var(--size-place-dot);
+    border: 3px solid var(--color-navy);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-card);
+  }
+
+  &__place-name {
+    font-weight: 700;
+  }
+
+  &__line-badge {
+    width: var(--size-map-line-badge);
+    height: var(--size-map-line-badge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--color-surface-card);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    color: var(--color-text-on-dark);
+  }
+
+  &__bus-stop {
+    width: var(--size-touch-target);
+    height: var(--size-touch-target);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--size-map-stop);
+      height: var(--size-map-stop);
+      border: 3px solid var(--line-color);
+      border-radius: var(--radius-full);
+      background: var(--color-surface-card);
+      translate: -50% -50%;
+    }
+
+    &.is-terminus::before {
+      width: var(--size-map-terminus);
+      height: var(--size-map-terminus);
+      border-width: 4px;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__bus-stop-name {
+    position: absolute;
+    padding: var(--space-4);
+    border-radius: var(--radius-8);
+    font-weight: 500;
+
+    .is-label-right & {
+      top: 50%;
+      left: var(--space-32);
+      translate: 0 -50%;
+    }
+
+    .is-label-left & {
+      top: 50%;
+      right: var(--space-32);
+      translate: 0 -50%;
+    }
+
+    .is-label-top & {
+      bottom: calc(100% - var(--space-12));
+      left: 50%;
+      translate: -50% 0;
+    }
+
+    .is-label-bottom & {
+      top: calc(100% - var(--space-12));
+      left: 50%;
+      translate: -50% 0;
+    }
+
+    .is-terminus &,
+    .is-selected & {
+      font-weight: 700;
+    }
+
+    .network-map__bus-stop:hover & {
+      background: var(--color-surface-hover);
+    }
+
+    .network-map__bus-stop:focus-visible & {
+      outline: 2px solid var(--color-navy);
+    }
+
+    .is-whole-route & {
+      display: none;
+    }
+  }
+
+  &__zoom {
+    position: absolute;
+    top: var(--space-12);
+    right: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-8);
+    background: var(--color-surface-card);
+    overflow: hidden;
+  }
+
+  &__zoom-button {
+    width: var(--size-touch-target);
+    height: var(--size-touch-target);
+    font-size: var(--font-size-title);
+    line-height: var(--line-height-title);
+    font-weight: 600;
+
+    & + & {
+      border-top: 1px solid var(--color-border-card);
+    }
+
+    &:hover:enabled {
+      background: var(--color-surface-hover);
+    }
+
+    &:active:enabled {
+      background: var(--color-surface-pressed);
+    }
+
+    &:disabled {
+      color: var(--color-border-field);
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
