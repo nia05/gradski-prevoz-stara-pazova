@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TimetableService } from '../timetable/timetable.service';
 import { AppHeaderComponent } from '../core/app-header/app-header.component';
 import { NetworkMapComponent } from './network-map/network-map.component';
-import { BusStopSheetComponent } from './bus-stop-sheet/bus-stop-sheet.component';
+import { SelectedBusStopCardComponent } from './selected-bus-stop-card/selected-bus-stop-card.component';
 import { ICONS } from '../shared/constants/icons';
 import { HOME_PATH, LINE_NETWORK_PATH, ROUTE_PARAM } from '../shared/constants/route-paths';
 import { BusStop, Line } from '../shared/models/timetable.model';
@@ -12,7 +12,7 @@ import { LineColorPipe } from '../shared/pipes/line-color.pipe';
 
 @Component({
   selector: 'app-line-network-page',
-  imports: [RouterLink, AppHeaderComponent, NetworkMapComponent, BusStopSheetComponent, LineColorPipe],
+  imports: [RouterLink, AppHeaderComponent, NetworkMapComponent, SelectedBusStopCardComponent, LineColorPipe],
   templateUrl: './line-network-page.component.html',
   styleUrl: './line-network-page.component.scss',
 })

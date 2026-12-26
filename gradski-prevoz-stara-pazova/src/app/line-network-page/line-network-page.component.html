@@ -69,6 +69,6 @@
 
 @if (selectedLine(); as line) {
   @if (selectedBusStop(); as busStop) {
-    <app-bus-stop-sheet [line]="line" [busStop]="busStop" (closeSheet)="clearSelectedBusStop()" />
+    <app-selected-bus-stop-card [line]="line" [busStop]="busStop" (closeCard)="clearSelectedBusStop()" />
   }
 }
