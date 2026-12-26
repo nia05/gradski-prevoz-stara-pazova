@@ -1,0 +1,74 @@
+<section class="page-hero" aria-labelledby="line-network-title">
+  <div class="line-network-page">
+    <app-header />
+
+    <a class="line-network-page__back-link" [routerLink]="homePath">
+      <img [src]="icons.chevronLeft.url" [alt]="icons.chevronLeft.alt" width="20" height="20">
+      Nazad
+    </a>
+
+    <div class="line-network-page__heading">
+      <h1 id="line-network-title" class="page-hero__title">Mapa linija</h1>
+    </div>
+
+    <nav aria-label="Izbor linije">
+      <ul class="line-network-page__lines">
+        @for (line of lines(); track line.number) {
+          @let isSelected = line === selectedLine();
+          <li>
+            <a
+              class="line-network-page__line-link"
+              [class.is-selected]="isSelected"
+              [style.--line-color]="line.number | lineColor"
+              [routerLink]="isSelected ? ['/', lineNetworkPath] : ['/', lineNetworkPath, line.number]"
+              [attr.aria-current]="isSelected ? 'page' : null"
+            >
+              <span class="visually-hidden">Linija</span>
+              {{ line.number }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<div class="page-content">
+  <section class="line-network-page__map-card" aria-labelledby="map-card-title">
+    @if (selectedLine(); as line) {
+      <div class="line-network-page__map-texts">
+        <h2 id="map-card-title" class="line-network-page__map-title">{{ line.title }}</h2>
+        @if (line.subtitle) {
+          <p class="line-network-page__map-subtitle">{{ line.subtitle }}</p>
+        }
+        <p class="line-network-page__map-hint">
+          Dodirni stajalište za detalje.<br>
+          Za sve linije ponovo dodirni broj {{ line.number }}.
+        </p>
+      </div>
+
+      <app-network-map
+        [map]="line.map"
+        [line]="line"
+        [selectedBusStopOrder]="selectedBusStop()?.order ?? null"
+        (selectBusStop)="selectBusStop($event)"
+      />
+    } @else {
+      @if (networkMap(); as allLinesMap) {
+        <div class="line-network-page__map-texts">
+          <h2 id="map-card-title" class="line-network-page__map-title">Sve linije</h2>
+          <p class="line-network-page__map-subtitle">{{ lines().length }} linija, {{ allLinesMap.settlements?.length }} naselja</p>
+          <p class="line-network-page__map-hint">Izaberi liniju za prikaz stajališta.</p>
+        </div>
+
+        <app-network-map [map]="allLinesMap" />
+      }
+    }
+  </section>
+</div>
+
+@if (selectedLine(); as line) {
+  @if (selectedBusStop(); as busStop) {
+    <app-bus-stop-sheet [line]="line" [busStop]="busStop" (closeSheet)="clearSelectedBusStop()" />
+  }
+}
