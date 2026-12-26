@@ -1,7 +1,6 @@
 <section class="line-network-card">
-  <h2 class="line-network-card__title">
-    <a class="line-network-card__title-link" [routerLink]="['/', lineNetworkPath]">Mapa linija</a>
-  </h2>
+  <h2 class="line-network-card__title" id="line-network-card-title">Mapa linija</h2>
+  <a class="line-network-card__link" [routerLink]="['/', lineNetworkPath]" aria-labelledby="line-network-card-title"></a>
 
   <ul class="line-network-card__lines">
     @for (line of lines(); track line.number) {
