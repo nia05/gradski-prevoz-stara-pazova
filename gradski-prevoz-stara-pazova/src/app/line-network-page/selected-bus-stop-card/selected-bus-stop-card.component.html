@@ -1,0 +1,46 @@
+<dialog
+  #dialog
+  class="selected-bus-stop-card"
+  aria-labelledby="selected-bus-stop-card-title"
+  [class.is-closing]="isClosing()"
+  (cancel)="startClosingOnCancel($event)"
+  (animationend)="finishClosing()"
+  (click)="startClosingOnBackdropClick($event)"
+>
+  <div class="selected-bus-stop-card__header">
+    <h2 id="selected-bus-stop-card-title" class="selected-bus-stop-card__title">{{ busStop().name }}</h2>
+    <button type="button" class="selected-bus-stop-card__close-button" (click)="startClosing()">
+      <img [src]="icons.close.url" [alt]="icons.close.alt" width="20" height="20">
+    </button>
+  </div>
+
+  <div class="selected-bus-stop-card__details">
+    @if (details()?.photoUrl; as photoUrl) {
+      <img class="selected-bus-stop-card__photo" [src]="photoUrl" [alt]="'Stajalište ' + busStop().name + ', ' + busStop().place">
+    }
+
+    <div class="selected-bus-stop-card__facts">
+      <section>
+        <h3 class="field-label">Adresa</h3>
+        @if (details()?.street; as street) {
+          <p class="selected-bus-stop-card__fact-value">{{ street }}</p>
+        }
+        <p class="selected-bus-stop-card__fact-value">{{ busStop().place }}</p>
+      </section>
+
+      <section>
+        <h3 class="field-label">Linije na ovom stajalištu</h3>
+        <ul class="selected-bus-stop-card__lines">
+          @for (lineNumber of lineNumbers(); track lineNumber) {
+            <li class="selected-bus-stop-card__line-badge" [style.background-color]="lineNumber | lineColor">
+              <span class="visually-hidden">Linija</span>
+              {{ lineNumber }}
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <a class="selected-bus-stop-card__departures-link" [routerLink]="departuresLink()">Polasci sa ovog stajališta</a>
+</dialog>

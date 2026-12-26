@@ -1,0 +1,133 @@
+@use '../../../styles/mixins';
+
+.selected-bus-stop-card {
+  width: 100%;
+  max-width: var(--width-selected-bus-stop-card);
+  max-height: 100%;
+  margin: auto auto 0;
+  padding: var(--space-16) var(--space-16) var(--space-24);
+  border: 0;
+  border-radius: var(--radius-24) var(--radius-24) 0 0;
+  background: var(--color-surface-page);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-navy);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    animation: selected-bus-stop-card-slide-up var(--duration-selected-bus-stop-card) var(--easing-selected-bus-stop-card);
+  }
+
+  &::backdrop {
+    background: var(--color-scrim);
+  }
+
+  &[open]::backdrop {
+    animation: selected-bus-stop-card-fade-in var(--duration-selected-bus-stop-card) var(--easing-selected-bus-stop-card);
+  }
+
+  &.is-closing {
+    animation: selected-bus-stop-card-slide-down var(--duration-selected-bus-stop-card) var(--easing-selected-bus-stop-card-close) forwards;
+  }
+
+  &.is-closing::backdrop {
+    animation: selected-bus-stop-card-fade-out var(--duration-selected-bus-stop-card) var(--easing-selected-bus-stop-card-close) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[open],
+    &[open]::backdrop,
+    &.is-closing,
+    &.is-closing::backdrop {
+      animation-duration: 0s;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding-left: var(--space-4);
+  }
+
+  &__title {
+    @include mixins.card-title;
+    flex: 1;
+  }
+
+  &__close-button {
+    @include mixins.hover-and-pressed-overlay;
+    width: var(--size-list-item);
+    height: var(--size-list-item);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+  }
+
+  &__details {
+    @include mixins.card;
+    gap: var(--space-16);
+  }
+
+  &__photo {
+    width: 100%;
+    height: var(--height-selected-bus-stop-card-photo);
+    border-radius: var(--radius-8);
+    object-fit: cover;
+  }
+
+  &__facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  &__fact-value {
+    margin: 0;
+  }
+
+  &__lines {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+
+  &__line-badge {
+    @include mixins.line-badge(var(--size-line-badge-large));
+  }
+
+  &__departures-link {
+    @include mixins.primary-button;
+
+    &:focus-visible {
+      outline-color: var(--color-navy);
+    }
+  }
+}
+
+@keyframes selected-bus-stop-card-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes selected-bus-stop-card-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes selected-bus-stop-card-slide-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes selected-bus-stop-card-fade-out {
+  to {
+    opacity: 0;
+  }
+}
